@@ -1,0 +1,14 @@
+'use strict';
+const http=require('node:http');
+const fs=require('node:fs');
+const path=require('node:path');
+const routes={'/':'KidsBuzzQuiz.html','/KidsBuzzQuiz.html':'KidsBuzzQuiz.html','/style.css':'style.css','/buzz.js':'buzz.js','/app.js':'app.js'};
+const types={'.html':'text/html','.css':'text/css','.js':'text/javascript'};
+http.createServer((req,res)=>{
+  const name=routes[req.url];
+  if(typeof name!=='string'||!Object.hasOwn(routes,req.url)){res.writeHead(404);res.end('Not found');return;}
+  fs.readFile(path.join(__dirname,name),(err,data)=>{
+    if(err){res.writeHead(500);res.end('File unavailable');return;}
+    res.writeHead(200,{'Content-Type':types[path.extname(name)]+'; charset=utf-8','Cache-Control':'no-store'});res.end(data);
+  });
+}).listen(8765,'127.0.0.1',()=>console.log('KidsBuzzQuiz: http://localhost:8765'));
