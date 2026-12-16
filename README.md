@@ -2,16 +2,29 @@
 
 Magyar nyelvű, offline PC-s játékgyűjtemény gyerekeknek, PS2 Buzz kontrollerekhez.
 
+## Sprint 2 – Kalandválasztó
+
+A játék a négy korosztály színes főmenüjére indul:
+
+- Kék (2–4 év): Állatbarátok
+- Narancs (3–5 év): Erdei kaland
+- Zöld (5–7 év): Állati detektívek
+- Sárga (7–9 év): Junior felfedezők
+
+Az 1. játékos színes gombbal választ, majd a piros Buzz gombbal megerősíti a választást. Az 1–5 billentyűk ugyanígy működnek; egérrel is használható. A bemutató után a piros gomb visszavisz a főmenübe. A tényleges játékok a 3–6. sprintben készülnek el.
+
+A korábbi kalibrálás és gombteszt a **Kontroller beállítása** gomb mögött található. A mentett beállítás megmarad.
+
 ## Sprint 1 – technikai alapok
 
 1. Nyisd meg a **KidsBuzzQuiz.html** fájlt asztali Chrome-ban vagy Edge-ben.
-2. Csatlakoztass egy USB-s Buzz készletet (1–4 játékos), majd nyomj meg egy gombot.
+2. Nyisd meg a **Kontroller beállítása** képernyőt, csatlakoztass egy USB-s Buzz készletet (1–4 játékos), majd nyomj meg egy gombot.
 3. Válaszd ki a játékosok számát, és kattints a **Gombok beállítása** lehetőségre.
 4. A képernyőn kért kék, narancs, zöld, sárga, piros gombokat egyenként nyomd le és engedd fel.
 5. Ellenőrizd a játékoskártyákon az összes gombot. A beállítás a böngésző helyi tárolójába kerül, nem a BuzzQuiz fájljaiba.
 6. Opcionálisan engedélyezd a piros fényeket, és válaszd ki a Sony Buzz eszközt a böngésző engedélykérő ablakában. Egy fizikai piros gombnyomás kb. 0,9 másodpercig kapcsolja be az adott fényt.
 
-A fényvezérlés WebHID-hozzáférést igényel; engedély nélkül is működik a gombteszt. Ha a file:// megnyitásnál nem érhető el az API, indítsd helyben a `node server.js` parancsot, majd nyisd meg a http://localhost:8765 címet. A hálózat nélküli megnyitáshoz elég a két JS-fájl, a CSS és a HTML ugyanabban a mappában.
+A fényvezérlés WebHID-hozzáférést igényel; engedély nélkül is működik a gombteszt. Ha a file:// megnyitásnál nem érhető el az API, indítsd helyben a `node server.js` parancsot, majd nyisd meg a http://localhost:8765 címet. A hálózat nélküli megnyitáshoz elég a három JS-fájl, a CSS és a HTML ugyanabban a mappában.
 
 ### Billentyűzetes próba
 
@@ -22,12 +35,14 @@ A fényvezérlés WebHID-hozzáférést igényel; engedély nélkül is működi
 | 3 | A | S | D | F | G |
 | 4 | Z | X | C | V | B |
 
-A képernyőn egérrel is megnyomhatók a gombok. A fizikai fényt csak valódi Buzz-gombnyomás teszteli. A Sprint 1 nem tartalmazza a korosztályos játékokat.
+A képernyőn egérrel is megnyomhatók a gombok. A fizikai fényt csak valódi Buzz-gombnyomás teszteli. A Sprint 2 a korosztályos játékok menüjét tartalmazza, tényleges feladatok nélkül.
 
 ## Szerkezet
 
 - `buzz.js`: Gamepad API, színes gombok hozzárendelése, ismétlésszűrés, billentyűzet, WebHID.
-- `app.js`: kalibrálás, tárolás, tesztképernyő.
+- `app.js`: kalibrálás, tárolás, tesztképernyő és menüvezérlés.
+- `menu.js`: a korosztályok és a menü állapotgépe.
+- `tests/menu.test.js`: menünavigációs tesztek.
 - `KidsBuzzQuiz.html`, `style.css`: gyerekbarát, élénk tesztfelület.
 - `server.js`: opcionális helyi kiszolgáló, külső függőség nélkül.
 - `tests/buzz.test.js`: szimulált bemeneti tesztek, futtatás: `node --test`.
