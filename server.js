@@ -2,7 +2,7 @@
 const http=require('node:http');
 const fs=require('node:fs');
 const path=require('node:path');
-const routes={'/':'KidsBuzzQuiz.html','/KidsBuzzQuiz.html':'KidsBuzzQuiz.html','/style.css':'style.css','/buzz.js':'buzz.js','/app.js':'app.js','/menu.js':'menu.js'};
+const routes={'/':'KidsBuzzQuiz.html','/KidsBuzzQuiz.html':'KidsBuzzQuiz.html','/style.css':'style.css','/buzz.js':'buzz.js','/app.js':'app.js','/menu.js':'menu.js','/animal-friends.js':'animal-friends.js','/animal-media.js':'animal-media.js'};
 const types={'.html':'text/html','.css':'text/css','.js':'text/javascript'};
 http.createServer((req,res)=>{
   const name=routes[req.url];
