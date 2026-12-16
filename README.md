@@ -2,6 +2,15 @@
 
 Magyar nyelvű, offline PC-s játékgyűjtemény gyerekeknek, PS2 Buzz kontrollerekhez.
 
+## Sprint 3.1 – Kaland a farmon (2–4 évesek)
+
+A kék korosztálykártya immár egy vidám, animált farmvilágot nyit meg.
+A piros Buzz gomb indít, újrajátssza a hangot vagy az instrukciót, illetve sikeres feladat után továbblép.
+
+Hat minijáték egy kalandban: pajtaajtós hangfelismerés, etetés, színes kisvonat, tojásból kikelés, hazatalálás és négy lépéses malacfürdetés. Nincs azonosképes párosítás, időkorlát vagy pontlevonás. Minden játékos próbálkozhat, helyes válaszért csillag jár. Az egér a következő még nem válaszolt játékos nevében működik.
+
+A képek, saját generált farmháttér és valódi állathangok offline elérhetők. A magyar beszéd a böngésző és a telepített magyar beszédhang elérhetőségétől függ. Az állathangok beszédhang nélkül is lejátszhatók. Ha az első hang nem indul, kattints a hangszóró gombra. [Eszközforrások és licencek.](ASSETS.md)
+
 ## Sprint 2 – Kalandválasztó
 
 A játék a négy korosztály színes főmenüjére indul:
@@ -11,7 +20,7 @@ A játék a négy korosztály színes főmenüjére indul:
 - Zöld (5–7 év): Állati detektívek
 - Sárga (7–9 év): Junior felfedezők
 
-Az 1. játékos színes gombbal választ, majd a piros Buzz gombbal megerősíti a választást. Az 1–5 billentyűk ugyanígy működnek; egérrel is használható. A bemutató után a piros gomb visszavisz a főmenübe. A tényleges játékok a 3–6. sprintben készülnek el.
+Az 1. játékos színes gombbal választ, majd a piros Buzz gombbal megerősíti a választást. Az 1–5 billentyűk ugyanígy működnek; egérrel is használható. A bemutató után a piros gomb visszavisz a főmenübe. Az Állatbarátok játék már elérhető; a többi korosztály játéka a 4–6. sprintben készül el.
 
 A korábbi kalibrálás és gombteszt a **Kontroller beállítása** gomb mögött található. A mentett beállítás megmarad.
 
@@ -24,7 +33,7 @@ A korábbi kalibrálás és gombteszt a **Kontroller beállítása** gomb mögö
 5. Ellenőrizd a játékoskártyákon az összes gombot. A beállítás a böngésző helyi tárolójába kerül, nem a BuzzQuiz fájljaiba.
 6. Opcionálisan engedélyezd a piros fényeket, és válaszd ki a Sony Buzz eszközt a böngésző engedélykérő ablakában. Egy fizikai piros gombnyomás kb. 0,9 másodpercig kapcsolja be az adott fényt.
 
-A fényvezérlés WebHID-hozzáférést igényel; engedély nélkül is működik a gombteszt. Ha a file:// megnyitásnál nem érhető el az API, indítsd helyben a `node server.js` parancsot, majd nyisd meg a http://localhost:8765 címet. A hálózat nélküli megnyitáshoz elég a három JS-fájl, a CSS és a HTML ugyanabban a mappában.
+A fényvezérlés WebHID-hozzáférést igényel; engedély nélkül is működik a gombteszt. Ha a file:// megnyitásnál nem érhető el az API, indítsd helyben a `node server.js` parancsot, majd nyisd meg a http://localhost:8765 címet. A hálózat nélküli megnyitáshoz elég az összes JS-fájl, a CSS és a HTML ugyanabban a mappában.
 
 ### Billentyűzetes próba
 
@@ -35,13 +44,17 @@ A fényvezérlés WebHID-hozzáférést igényel; engedély nélkül is működi
 | 3 | A | S | D | F | G |
 | 4 | Z | X | C | V | B |
 
-A képernyőn egérrel is megnyomhatók a gombok. A fizikai fényt csak valódi Buzz-gombnyomás teszteli. A Sprint 2 a korosztályos játékok menüjét tartalmazza, tényleges feladatok nélkül.
+A képernyőn egérrel is megnyomhatók a gombok. A fizikai fényt csak valódi Buzz-gombnyomás teszteli. Az Állatbarátok játékkal a 2–4 éves korosztály már játszhat.
 
 ## Szerkezet
 
 - `buzz.js`: Gamepad API, színes gombok hozzárendelése, ismétlésszűrés, billentyűzet, WebHID.
 - `app.js`: kalibrálás, tárolás, tesztképernyő és menüvezérlés.
 - `menu.js`: a korosztályok és a menü állapotgépe.
+- `animal-friends.js`: farmfeladatok, válaszok és jutalmak.
+- `farm-ui.js`: animált farmjelenetek és hangvezérlés.
+- `farm-bg-1.js`–`farm-bg-4.js`: saját generált, helyben tárolt farmháttér.
+- `animal-media.js`: beágyazott illusztrációk és hangfelvételek.
 - `tests/menu.test.js`: menünavigációs tesztek.
 - `KidsBuzzQuiz.html`, `style.css`: gyerekbarát, élénk tesztfelület.
 - `server.js`: opcionális helyi kiszolgáló, külső függőség nélkül.

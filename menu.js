@@ -10,11 +10,11 @@
   function transition(state,action){
     if(action.type==='home')return initial();
     if(action.type==='setup')return {...state,screen:'setup'};
-    if(state.screen==='setup')return state;
+    if(state.screen==='setup'||state.screen==='animals')return state;
     if(action.type==='select'&&state.screen==='home'&&worlds.some(w=>w.id===action.id))return {...state,selected:action.id};
     if(action.type==='confirm'){
       if(state.screen==='preview')return initial();
-      if(state.screen==='home'&&state.selected)return {...state,screen:'preview'};
+      if(state.screen==='home'&&state.selected)return {...state,screen:state.selected==='animal-friends'?'animals':'preview'};
     }
     if(action.type==='input'&&action.player===0){
       if(action.color==='red')return transition(state,{type:'confirm'});

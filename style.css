@@ -23,3 +23,103 @@
 @media(max-width:900px){.world-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.world-card{min-height:245px}}
 @media(max-width:450px){.menu-intro{padding:20px 16px}.menu-mascot{display:none}.world-grid{gap:12px}.world-card{padding:14px 6px;min-height:218px}.world-icon{font-size:3.5rem}.menu-footer{flex-wrap:wrap}.menu-footer .confirm{width:100%}.header-actions button{font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){.world-card.selected{transform:none}}
+
+
+/* Sprint 3.1 – Original interactive farm world */
+#animals-screen{margin-top:20px}
+.farm-stage{--farm-blue:#176eea;--farm-orange:#f48113;--farm-green:#16a94e;--farm-yellow:#ffd125;position:relative;isolation:isolate;overflow:hidden;border:5px solid #fff;border-radius:32px;min-height:clamp(580px,78vh,810px);padding:16px 24px 20px;background:#a9e33b radial-gradient(ellipse at 70% 0%,#43d6f7 0 30%,transparent 31%);background-size:cover;background-position:center;box-shadow:0 10px 0 #83b33a,0 16px 30px #245d2530;display:flex;flex-direction:column}
+.farm-top{display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:2}
+.farm-title{display:flex;align-items:center;gap:10px;padding:8px 18px;background:#fef8d5;border:3px solid #9a6523;border-radius:21px;box-shadow:0 5px 0 #92551966;color:#51320a}
+.farm-title span{font-size:2rem}.farm-title h2{font-size:clamp(1.3rem,3vw,2rem);font-weight:900;text-shadow:0 2px #fff}
+.farm-small,.farm-speaker{border-radius:50%;background:#ffdf57;color:#462708;border:3px solid #9b670d;box-shadow:0 5px 0 #a96d14;display:grid;place-items:center;padding:0;width:58px;height:58px;font-size:1.75rem}
+.farm-intro,.farm-finish{margin:auto;align-self:center;text-align:center;padding:16px 26px 26px;max-width:760px;background:#fff9decc;border:4px solid #fff;border-radius:35px;box-shadow:0 8px 0 #48772455;backdrop-filter:blur(3px)}
+.farm-welcome-animals{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,2vw,24px)}
+.farm-welcome-animals img{width:clamp(58px,11vw,120px);height:auto;filter:drop-shadow(0 3px 1px #46341e) drop-shadow(0 6px 6px #795c1f55);animation:farm-float 2.8s ease-in-out infinite}
+.farm-welcome-animals img:nth-child(2){animation-delay:.3s}.farm-welcome-animals img:nth-child(3){animation-delay:.7s}.farm-welcome-animals img:nth-child(4){animation-delay:1.1s}
+.farm-intro h3,.farm-finish h3{font-size:clamp(1.65rem,4vw,2.7rem);color:#40321a;margin:15px 0 20px;font-weight:900}.farm-intro p{margin:14px 0 0;color:#68512c;font-weight:700}
+.farm-red{border:3px solid #a72525;background:linear-gradient(#ff705a,#e8333d);box-shadow:0 6px 0 #a92427;color:white;font-size:clamp(1.15rem,2.8vw,1.7rem);border-radius:999px;padding:13px 30px;text-shadow:0 2px #a22325;font-weight:900}
+#farm-play{display:flex;flex-direction:column;flex:1;min-height:0;margin-top:8px}
+.farm-task-bar{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px}
+.farm-progress{display:flex;gap:9px;justify-content:center}
+.farm-progress-dot{border:2px solid #fff6cf;background:#fff9dcdf;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;font-size:1.1rem;opacity:.7;box-shadow:0 2px 0 #6c811955}
+.farm-progress-dot.current{opacity:1;background:#ffdf61;border:3px solid #a67000;transform:scale(1.15)}.farm-progress-dot.done{opacity:1;background:#fff2b0}
+.farm-instruction{display:flex;align-items:center;justify-content:center;gap:20px;background:#fff9deeF;border:3px solid #a87634;border-radius:24px;padding:8px 16px;box-shadow:0 4px 0 #85571f66;text-align:center;max-width:100%}
+.farm-instruction h3{font-size:clamp(1.3rem,3vw,1.95rem);font-weight:950;color:#613911;margin:0}
+.farm-instruction p{font-size:clamp(.85rem,1.7vw,1.15rem);font-weight:750;color:#694520;margin:2px 0 0}
+.farm-speaker{flex-shrink:0;width:50px;height:50px;font-size:1.5rem;background:#fff0a7}
+.farm-scene{position:relative;display:grid;place-items:center;min-height:180px;flex:1;overflow:visible;margin:6px auto 0;width:100%;isolation:isolate}
+.farm-hero{position:relative;display:grid;place-items:center;width:clamp(145px,20vw,245px);height:clamp(142px,22vh,230px);z-index:1}
+.farm-halo{position:absolute;width:92%;height:90%;border-radius:50%;background:radial-gradient(ellipse,#ffe895 30%,#ffb952 67%,#cb7f2499 69%,transparent 71%);opacity:.95;border:0}
+.farm-animal{position:relative;width:min(78%,170px);height:auto;object-fit:contain;filter:drop-shadow(1px 2px 0 #573817) drop-shadow(-1px -1px 0 #573817) drop-shadow(0 7px 5px #69441555);animation:farm-float 2.8s ease-in-out infinite}
+.farm-hero:after{content:'';position:absolute;bottom:2px;width:62%;height:12px;border-radius:50%;background:#436e1d55;z-index:-1}
+@keyframes farm-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.farm-listen-sign{position:relative;background:#fff4b5;border:5px solid #8e5623;width:150px;height:150px;display:grid;place-items:center;transform:rotate(-5deg);border-radius:36px;box-shadow:0 7px 0 #8e562355}
+.farm-listen-icon{font-size:5.2rem;line-height:1}.farm-note{position:absolute;color:#a52bbd;font-size:2.5rem;font-weight:900;animation:farm-float 1.8s ease infinite}.note-one{top:-15px;left:-32px}.note-two{right:-33px;top:3px;animation-delay:.4s}
+.farm-bowl,.farm-home-thought,.farm-train-engine,.farm-wash-cue{position:absolute;font-size:clamp(2.5rem,5vw,4.6rem);left:calc(50% + clamp(85px,14vw,160px));bottom:18%;filter:drop-shadow(0 4px 1px #4c60294d)}
+.farm-hunger{position:absolute;right:0;top:0;background:#fff2b0;border-radius:50%;color:#e83e59;font-size:2rem;padding:0 10px;animation:farm-float 2s infinite}
+.farm-scarf{position:absolute;bottom:20%;width:72px;height:24px;border:3px solid #452b12;border-radius:9px;transform:rotate(-6deg);box-shadow:0 3px 0 #57351833}
+.wagon-blue{background:var(--farm-blue)}.wagon-orange{background:var(--farm-orange)}.wagon-green{background:var(--farm-green)}.wagon-yellow{background:var(--farm-yellow)}
+.farm-train-engine{left:calc(50% - clamp(155px,26vw,305px));font-size:clamp(4rem,8vw,7.4rem);bottom:3%;animation:farm-float 3s infinite}
+.farm-nest{position:relative;display:grid;place-items:center;width:180px;height:154px}
+.farm-nest-twigs{width:170px;height:56px;position:absolute;bottom:8px;border-radius:0 0 50% 50%;background:repeating-linear-gradient(15deg,#9b5528 0 7px,#e6a14e 8px 14px,#79451f 15px 19px);border:4px solid #633718;z-index:2;box-shadow:0 6px 0 #6b762a55}
+.farm-egg{width:105px;height:138px;border:4px solid #a77a31;background:radial-gradient(ellipse at 35% 25%,#fffde8,#ffe3a2 60%,#e0ad4a);border-radius:50% 50% 46% 46% / 65% 65% 38% 38%;position:absolute;bottom:30px;z-index:1;animation:farm-wiggle 2.2s ease infinite}
+.farm-hatchling{position:absolute;z-index:3;width:120px;bottom:39px;opacity:0;transform:scale(.3);filter:drop-shadow(0 4px #62401c77)}
+.scene-egg.farm-solved .farm-egg{animation:farm-crack .6s ease forwards}.scene-egg.farm-solved .farm-hatchling{animation:farm-pop .65s ease .18s forwards}
+@keyframes farm-crack{100%{transform:translateY(35px) scale(.5);opacity:0}}
+@keyframes farm-pop{0%{opacity:0;transform:scale(.3) translateY(20px)}70%{opacity:1;transform:scale(1.16) translateY(-10px)}100%{opacity:1;transform:scale(1)}}
+.farm-tub{position:absolute;bottom:0;left:-10%;width:120%;height:40%;z-index:2;border:4px solid #164f97;background:linear-gradient(#86dcf9 0 20%,#3198e2 21% 75%,#2370b9);border-radius:10% 12% 35% 35%;box-shadow:0 5px 0 #24522255}
+.farm-tub:before{content:'';position:absolute;width:90%;left:5%;top:6px;border-radius:50%;height:12px;background:#bcf5ff;color:#fff}
+.farm-wash-effects{position:absolute;inset:0;pointer-events:none;z-index:3}
+.farm-dirt{position:absolute;background:#885321;border:2px solid #60370f;border-radius:50% 35% 55% 40%;width:27px;height:17px;transform:rotate(25deg)}
+.dirt-one{left:25%;top:25%}.dirt-two{right:25%;top:41%}.dirt-three{left:40%;top:51%;width:17px;height:15px}
+.farm-drop{position:absolute;font-size:1.7rem;display:none}.drop-one{top:12%;left:10%}.drop-two{top:32%;right:14%}
+.farm-bubble{position:absolute;display:none;width:36px;height:36px;background:#ecfcff;border:2px solid #9acde8;border-radius:50%;box-shadow:inset 4px 4px #fff}
+.bubble-one{left:16%;bottom:21%}.bubble-two{right:12%;bottom:25%;width:42px;height:42px}.bubble-three{left:38%;bottom:29%;width:25px;height:25px}
+.farm-shine{display:none;position:absolute;right:14%;top:10%;font-size:2.5rem}
+.wash-step-1 .farm-drop,.wash-step-0.farm-solved .farm-drop{display:block;animation:farm-float 1s infinite}
+.wash-step-2 .farm-bubble,.wash-step-1.farm-solved .farm-bubble{display:block;animation:farm-float 1.5s infinite}
+.wash-step-2 .farm-dirt,.wash-step-3 .farm-dirt,.wash-step-1.farm-solved .farm-dirt{display:none}
+.wash-step-2.farm-solved .farm-bubble{display:none}
+.wash-step-3 .farm-shine,.wash-step-2.farm-solved .farm-shine,.wash-step-3.farm-solved .farm-shine{display:block;animation:farm-float 1.3s infinite}
+.farm-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,24px);width:min(100%,1000px);align-self:center;margin:8px 0 12px}
+.farm-choice{--choice:#fff;--dark:#535353;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:clamp(105px,19vh,165px);background:linear-gradient(#ffffff33,transparent 55%),var(--choice);border:4px solid var(--dark);border-radius:24px;padding:8px 8px 17px;box-shadow:0 7px 0 var(--dark),0 10px 13px #344c1c44;color:#fff;text-shadow:0 2px 1px #3338;transition:transform .12s}
+.choice-blue{--choice:var(--farm-blue);--dark:#104b9f}.choice-orange{--choice:var(--farm-orange);--dark:#a74b04}.choice-green{--choice:var(--farm-green);--dark:#0b6a36}.choice-yellow{--choice:var(--farm-yellow);--dark:#a47700;color:#47300c;text-shadow:0 1px #fff}
+.farm-choice:disabled{opacity:1;cursor:default}.farm-choice:focus-visible{outline:5px solid #fff;outline-offset:3px}
+.farm-choice img{pointer-events:none}.farm-option-animal{width:clamp(65px,9vw,116px);height:auto;background:#ffe9ac;border:3px solid #7d5429;border-radius:50%;padding:7px;filter:drop-shadow(0 4px #38230f55)}
+.farm-prop{font-size:clamp(3rem,7vw,5.6rem);line-height:1.08;filter:drop-shadow(0 3px 1px #4c351877)}
+.farm-prop-label{font-size:clamp(.75rem,1.6vw,1.05rem);font-weight:900}
+.farm-color-dot{position:absolute;bottom:-6px;left:calc(50% - 13px);width:26px;height:26px;border-radius:50%;border:3px solid #fff;background:var(--choice);box-shadow:0 2px 0 var(--dark)}
+.farm-door-frame{position:relative;width:min(90%,117px);height:clamp(90px,16vh,138px);border:4px solid #643a19;border-radius:8px 8px 2px 2px;background:#56371d;perspective:400px;display:grid;place-items:center}
+.farm-door-reveal{width:80%;background:#ffc66e;border-radius:50%;padding:5px}
+.farm-door-panel{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 16%,#0002 17% 19%),linear-gradient(100deg,#ffffff33,#0001),var(--choice);border:3px solid #fff5d6;transform-origin:left center;transition:transform .55s;display:grid;place-items:center}
+.farm-door-cross{position:absolute;width:100%;height:4px;transform:rotate(-42deg);background:#fff0c4aa}
+.farm-door-badge{width:68%;border:3px solid #67411c;border-radius:50%;padding:5px;background:#ffe2a0;filter:drop-shadow(0 1px #523918)}
+.farm-door-knob{position:absolute;right:6px;top:66%;width:10px;height:10px;border-radius:50%;background:#754b16;border:2px solid #fff3a7}
+.farm-win .farm-door-panel{transform:rotateY(-86deg)}.farm-wrong .farm-door-panel{animation:farm-knock .4s ease}
+@keyframes farm-knock{0%,100%{transform:rotateY(0)}50%{transform:rotateY(-28deg)}}
+.choice-type-train{background:transparent;box-shadow:none;border:0;padding:0 0 12px}
+.farm-wagon{width:95%;height:100%;position:relative;min-height:100px;display:flex;align-items:center;justify-content:center}
+.farm-wagon-bed{position:absolute;inset:17% 1% 26%;background:linear-gradient(#ffffff55,transparent 50%),var(--choice);border:4px solid var(--dark);border-radius:12px 12px 22px 22px;box-shadow:0 5px 0 var(--dark)}
+.farm-wagon-bed:before{content:'';position:absolute;left:12%;right:12%;top:14%;height:5px;border-radius:4px;background:#ffffff88}
+.farm-wheel{position:absolute;bottom:9%;height:34px;width:34px;border-radius:50%;background:radial-gradient(circle,#ffe577 0 25%,#8c5115 27% 38%,#252b37 41% 65%,#131520 67%);border:2px solid #20180d}
+.wheel-one{left:15%}.wheel-two{right:15%}.farm-wagon-passenger{position:absolute;width:64px;bottom:45%;left:calc(50% - 32px);z-index:2;animation:farm-pop .3s ease}
+.farm-home-arrival{position:absolute;width:47px;bottom:12px;right:8px;background:#ffdf86;border-radius:50%;padding:3px;animation:farm-pop .3s ease}
+.farm-pressed{animation:farm-pop-choice .45s ease}.farm-wrong{animation:farm-wiggle .4s ease}.farm-win{outline:5px solid #fff5ae;outline-offset:4px}
+@keyframes farm-pop-choice{0%,100%{transform:scale(1)}45%{transform:scale(1.08)}}
+@keyframes farm-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.farm-starburst{position:absolute;z-index:5;pointer-events:none;font-size:clamp(2rem,4vw,3.8rem);top:3%;left:50%;transform:translateX(-50%);white-space:nowrap;animation:farm-stars .8s ease both;filter:drop-shadow(0 3px 1px #8f6119)}
+@keyframes farm-stars{0%{opacity:0;transform:translate(-50%,35px) scale(.5)}60%{opacity:1;transform:translate(-50%,-14px) scale(1.1)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+.farm-solved .farm-animal{animation:farm-happy .7s ease 2}.scene-home.farm-solved .farm-animal,.scene-train.farm-solved .farm-animal{opacity:.27}
+@keyframes farm-happy{0%,100%{transform:translateY(0)}45%{transform:translateY(-18px) rotate(7deg)}}
+.farm-flying-prop,.farm-flying-animal{position:absolute;z-index:10;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 1px #523b2555)}.farm-flying-prop{font-size:4rem}.farm-flying-animal{width:110px}
+.farm-status-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;min-height:56px}
+.farm-players{display:flex;flex-wrap:wrap;gap:6px}.farm-player{display:inline-block;padding:6px 10px;background:#fff7d9;border:2px solid #9a702c;border-radius:20px;color:#563c1c;font-size:.95rem;font-weight:850;box-shadow:0 3px 0 #815b2c55}
+.farm-player.solved{background:#ffdf66;border-color:#a86a07}
+#farm-feedback{font-size:1.2rem;font-weight:900;background:#fff8ccdf;border-radius:16px;padding:4px 10px;color:#67410b;margin:0;min-height:0}#farm-feedback:empty{display:none}
+.farm-status-row .farm-red{padding:9px 22px;font-size:1.22rem}
+.farm-audio-status{margin:9px auto 0;background:#fff8dd;border-radius:15px;padding:5px 12px;font-weight:700;color:#68471d}
+.farm-trophy{font-size:clamp(4rem,10vw,8rem);display:block;animation:farm-float 2s infinite}
+#farm-final-stars{margin-bottom:20px;font-size:clamp(1rem,2.5vw,1.6rem);font-weight:900;color:#6b4615}
+@media(max-width:850px){.farm-stage{padding:12px;min-height:590px}.farm-choice{border-radius:19px;min-height:115px}.farm-hero{height:170px}.farm-scene{min-height:175px}.farm-choice .farm-prop{font-size:3.75rem}}
+@media(max-width:550px){#animals-screen{margin-top:12px}.farm-stage{border-radius:23px;min-height:720px}.farm-title{padding:6px 11px}.farm-title span{font-size:1.5rem}.farm-small{width:44px;height:44px;font-size:1.3rem}.farm-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.farm-choice{min-height:94px;padding:5px 6px 10px}.farm-door-frame{height:80px;width:66px}.farm-door-badge{padding:2px}.farm-option-animal{width:66px}.farm-choice .farm-prop{font-size:2.7rem}.farm-wagon{min-height:90px}.farm-hero{width:140px;height:142px}.farm-scene{min-height:145px}.farm-listen-sign{width:105px;height:105px}.farm-listen-icon{font-size:3.3rem}.farm-nest{height:130px}.farm-egg{height:100px;width:80px}.farm-hatchling{width:95px}.farm-progress-dot{width:30px;height:30px;font-size:.9rem}.farm-status-row{min-height:45px}.farm-player{font-size:.8rem}.farm-bg{background-position:center}.farm-instruction{gap:7px;padding:6px 10px}.farm-speaker{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){.farm-stage *{animation:none!important;transition:none!important}.scene-egg.farm-solved .farm-egg{opacity:0}.scene-egg.farm-solved .farm-hatchling{opacity:1;transform:none}.farm-starburst{opacity:1}}

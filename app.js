@@ -57,6 +57,7 @@ function onPress(event,source){
   if(event.color==='red' && source==='Buzz'){
     flashes.set(event.player,performance.now()+900);updateLights();
   }
+  if(menu.screen==='animals'){farm.input(event);return;}
   if(menu.screen!=='setup'){
     navigate({type:'input',...event});return;
   }
@@ -135,16 +136,18 @@ function poll(){
   renderStatus();requestAnimationFrame(poll);
 }
 window.addEventListener('pagehide',()=>{if(lights.device)void lights.device.sendReport(0,new Uint8Array(7)).catch(()=>{});});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){flashes.clear();void lights.clear();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){flashes.clear();void lights.clear();farm.stopAudio();}});
 function navigate(action){
   const previous=menu;
   menu=KidsMenu.transition(menu,action);
   if(previous===menu)return;
   if(previous.screen==='setup'&&menu.screen!=='setup'&&calibration)endCalibration();
+  if(previous.screen==='animals'&&menu.screen!=='animals')farm.stopAudio();
+  if(previous.screen!=='animals'&&menu.screen==='animals')farm.reset();
   renderMenu(previous.screen!==menu.screen);
 }
 function renderMenu(focus=false){
-  for(const screen of ['home','preview','setup'])$(screen+'-screen').hidden=menu.screen!==screen;
+  for(const screen of ['home','preview','setup','animals'])$(screen+'-screen').hidden=menu.screen!==screen;
   $('open-setup').hidden=menu.screen==='setup';
   const world=KidsMenu.worlds.find(w=>w.id===menu.selected);
   for(const card of $('worlds').children){
@@ -162,6 +165,7 @@ function renderMenu(focus=false){
   if(focus){
     if(menu.screen==='preview')$('preview-title').focus();
     else if(menu.screen==='setup')$('setup-title').focus();
+    else if(menu.screen==='animals')$('animal-title').focus();
     else $('worlds').firstElementChild?.focus();
   }
 }
@@ -189,4 +193,5 @@ function buildMenu(){
   });
   renderMenu();
 }
+const farm=FarmUI.create({count,onHome:()=>navigate({type:'home'})});
 buildMenu();renderPlayers();poll();
