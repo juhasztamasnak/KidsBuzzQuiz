@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KidsBuzzQuiz – Játékok</title>
 <link rel="stylesheet" href="style.css">
-<script src="buzz.js" defer></script><script src="menu.js" defer></script><script src="animal-friends.js" defer></script><script src="animal-media.js" defer></script><script src="app.js" defer></script>
+<script src="buzz.js" defer></script><script src="menu.js" defer></script><script src="animal-friends.js" defer></script><script src="animal-media.js" defer></script><script src="farm-bg-1.js" defer></script><script src="farm-bg-2.js" defer></script><script src="farm-bg-3.js" defer></script><script src="farm-bg-4.js" defer></script><script src="farm-ui.js" defer></script><script src="app.js" defer></script>
 </head>
 <body>
 <main>
@@ -22,33 +22,35 @@
   <button id="preview-back" class="confirm">🔴 Vissza a kalandokhoz</button>
 </section>
 <section id="animals-screen" hidden aria-labelledby="animal-title">
-  <div class="animal-top"><h2 id="animal-title" tabindex="-1">🐾 Állatbarátok</h2><button class="secondary" id="animal-home">← Főmenü</button></div>
-  <div id="animal-intro" class="animal-intro">
-    <h3>Mit játsszunk?</h3>
-    <div class="animal-modes" id="animal-modes">
-      <button class="blue" data-mode="picture" aria-pressed="false"><span aria-hidden="true">🖼️</span>Képek</button>
-      <button class="orange" data-mode="sound" aria-pressed="false"><span aria-hidden="true">🔊</span>Hangok</button>
-      <button class="green" data-mode="mixed" aria-pressed="true"><span aria-hidden="true">🖼️ 🔊</span>Vegyes</button>
+  <div class="farm-stage" id="farm-stage">
+    <div class="farm-top">
+      <div class="farm-title"><span aria-hidden="true">🐾</span><h2 id="animal-title" tabindex="-1">Kaland a farmon</h2></div>
+      <button class="farm-small" id="animal-home" aria-label="Vissza a főmenübe">🏠</button>
     </div>
-    <button id="animal-start" class="confirm">🔴 Kezdhetjük!</button>
-    <p class="keyboard-hint">Az 1. játékos választhat. Hangos játéknál szükség lehet az egérrel indításra.</p>
-  </div>
-  <div id="animal-play" hidden>
-    <div class="animal-progress" id="animal-progress" aria-label="Haladás"></div>
-    <div class="animal-clue" id="animal-clue">
-      <h3 id="animal-prompt"></h3>
-      <img id="animal-target" alt="" hidden>
-      <button id="animal-speaker" class="animal-speaker" aria-label="Állathang lejátszása"><span aria-hidden="true">🔊</span></button>
-      <p id="animal-audio-status" role="status"></p>
-      <button id="animal-hint" class="secondary" hidden>Mutasd a képet</button>
+    <div class="farm-intro" id="farm-intro">
+      <div class="farm-welcome-animals" id="farm-welcome-animals"></div>
+      <h3>Segíts az állatoknak!</h3>
+      <button id="farm-start" class="farm-red">▶ Kalandra fel!</button>
+      <p>Indítás: piros Buzz gomb</p>
     </div>
-    <div id="animal-choices" class="animal-choices" aria-label="Válaszok"></div>
-    <div id="animal-players" class="animal-players" aria-label="Játékosok csillagai"></div>
-    <div class="animal-bottom"><p id="animal-feedback" role="status"></p><button id="animal-next" class="confirm" hidden>🔴 Tovább</button></div>
-  </div>
-  <div id="animal-finish" class="animal-finish" hidden>
-    <span aria-hidden="true">🏆</span><h3>Ügyes állatbarátok!</h3><div id="animal-stars"></div>
-    <button id="animal-replay" class="confirm">🔴 Új játék</button>
+    <div id="farm-play" hidden>
+      <div class="farm-task-bar">
+        <div class="farm-progress" id="farm-progress"></div>
+        <div class="farm-instruction">
+          <div><h3 id="farm-task-title"></h3><p id="farm-prompt"></p></div>
+          <button id="farm-speak" class="farm-speaker" aria-label="Instrukció vagy állathang lejátszása">🔊</button>
+        </div>
+      </div>
+      <div id="farm-scene" class="farm-scene" aria-label="Interaktív jelenet"></div>
+      <div id="farm-choices" class="farm-choices" aria-label="Színes Buzz válaszok"></div>
+      <div class="farm-status-row"><div id="farm-players" class="farm-players"></div><p id="farm-feedback" role="status"></p><button id="farm-next" class="farm-red" hidden>▶ Tovább</button></div>
+      <p id="farm-audio-status" class="farm-audio-status" role="status" hidden></p>
+    </div>
+    <div id="farm-finish" class="farm-finish" hidden>
+      <span class="farm-trophy" aria-hidden="true">🏆</span><h3>Nagyszerű állatbarátok!</h3>
+      <div id="farm-final-stars"></div>
+      <button id="farm-replay" class="farm-red">🔴 Új kaland</button>
+    </div>
   </div>
 </section>
 <section id="setup-screen" hidden aria-labelledby="setup-title">
