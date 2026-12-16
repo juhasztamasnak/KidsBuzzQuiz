@@ -57,7 +57,7 @@ function onPress(event,source){
   if(event.color==='red' && source==='Buzz'){
     flashes.set(event.player,performance.now()+900);updateLights();
   }
-  if(menu.screen==='animals'){animalInput(event);return;}
+  if(menu.screen==='animals'){farm.input(event);return;}
   if(menu.screen!=='setup'){
     navigate({type:'input',...event});return;
   }
@@ -136,14 +136,14 @@ function poll(){
   renderStatus();requestAnimationFrame(poll);
 }
 window.addEventListener('pagehide',()=>{if(lights.device)void lights.device.sendReport(0,new Uint8Array(7)).catch(()=>{});});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){flashes.clear();void lights.clear();stopAnimalAudio();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){flashes.clear();void lights.clear();farm.stopAudio();}});
 function navigate(action){
   const previous=menu;
   menu=KidsMenu.transition(menu,action);
   if(previous===menu)return;
   if(previous.screen==='setup'&&menu.screen!=='setup'&&calibration)endCalibration();
-  if(previous.screen==='animals'&&menu.screen!=='animals')stopAnimalAudio();
-  if(previous.screen!=='animals'&&menu.screen==='animals')resetAnimalIntro();
+  if(previous.screen==='animals'&&menu.screen!=='animals')farm.stopAudio();
+  if(previous.screen!=='animals'&&menu.screen==='animals')farm.reset();
   renderMenu(previous.screen!==menu.screen);
 }
 function renderMenu(focus=false){
@@ -193,144 +193,5 @@ function buildMenu(){
   });
   renderMenu();
 }
-let animalMode='mixed',animalGame=null,animalAudio=null,animalAudioToken=0,animalShowHint=false;
-const animalById=id=>AnimalFriends.animals.find(a=>a.id===id);
-const mediaFor=id=>AnimalMedia[id];
-function stopAnimalAudio(){
-  animalAudioToken++;
-  if(animalAudio){animalAudio.pause();animalAudio=null;}
-}
-function playAnimalSound(){
-  if(!animalGame||animalGame.phase!=='question')return;
-  stopAnimalAudio();
-  const token=animalAudioToken;
-  const round=animalGame.rounds[animalGame.index];
-  $('animal-audio-status').textContent='';
-  $('animal-hint').hidden=true;
-  const unavailable=()=>{
-    if(token!==animalAudioToken)return;
-    $('animal-audio-status').textContent='A hang nem indult el. Kattints a hangszóróra!';
-    $('animal-hint').hidden=round.mode!=='sound';
-  };
-  try{
-    animalAudio=new Audio(mediaFor(round.id).sound);
-    animalAudio.volume=.6;
-    animalAudio.addEventListener('error',unavailable,{once:true});
-    const result=animalAudio.play();
-    if(result&&typeof result.catch==='function')result.catch(unavailable);
-  }catch{unavailable();}
-}
-function setAnimalMode(mode){
-  if(!AnimalFriends.modes.includes(mode))return;
-  animalMode=mode;
-  for(const button of $('animal-modes').querySelectorAll('button')){
-    button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
-  }
-}
-function resetAnimalIntro(){
-  stopAnimalAudio();animalGame=null;animalShowHint=false;
-  $('animal-intro').hidden=false;$('animal-play').hidden=true;$('animal-finish').hidden=true;
-  setAnimalMode('mixed');
-}
-function startAnimalGame(){
-  animalGame=AnimalFriends.newGame(count(),animalMode);animalShowHint=false;
-  renderAnimal(true);
-}
-function showAnimalTarget(id){
-  const target=$('animal-target');target.src=mediaFor(id).image;target.alt=animalById(id).name;target.hidden=false;
-}
-function renderAnimal(newRound=false){
-  if(!animalGame)return;
-  $('animal-intro').hidden=true;
-  $('animal-play').hidden=animalGame.phase==='finished';
-  $('animal-finish').hidden=animalGame.phase!=='finished';
-  if(animalGame.phase==='finished'){
-    stopAnimalAudio();$('animal-stars').replaceChildren();
-    animalGame.stars.forEach((stars,i)=>{
-      const p=document.createElement('p');p.textContent=(i+1)+'. játékos   '+'⭐'.repeat(stars);$('animal-stars').append(p);
-    });
-    $('animal-replay').focus();return;
-  }
-  const round=animalGame.rounds[animalGame.index];
-  const celebrate=animalGame.phase==='celebrate';
-  if(newRound){
-    $('animal-audio-status').textContent='';$('animal-hint').hidden=true;
-    $('animal-progress').replaceChildren();
-    for(let i=0;i<animalGame.rounds.length;i++){
-      const dot=document.createElement('span');dot.className=i<animalGame.index?'done':i===animalGame.index?'current':'';
-      dot.textContent=i<animalGame.index?'★':'●';dot.setAttribute('aria-hidden','true');$('animal-progress').append(dot);
-    }
-    $('animal-progress').setAttribute('aria-label',(animalGame.index+1)+'. feladat, összesen '+animalGame.rounds.length);
-    $('animal-choices').replaceChildren();
-    round.choices.forEach((id,i)=>{
-      const b=document.createElement('button');b.type='button';b.className='animal-choice '+AnimalFriends.colors[i];
-      b.dataset.id=id;b.dataset.color=AnimalFriends.colors[i];b.setAttribute('aria-label',animalById(id).name+' – '+labels[i]);
-      const img=document.createElement('img');img.src=mediaFor(id).image;img.alt=animalById(id).name;
-      b.append(img);
-      b.addEventListener('click',()=>{
-        const player=animalGame.correct.findIndex(c=>!c);if(player>=0)answerAnimal(player,b.dataset.color);
-      });
-      $('animal-choices').append(b);
-    });
-  }
-  $('animal-prompt').textContent=celebrate?'Ügyes vagy!':round.mode==='picture'?'Keresd meg ugyanezt!':'Melyik állatot hallod?';
-  $('animal-clue').classList.toggle('celebrate',celebrate);
-  const reveal=celebrate||round.mode==='picture'||animalShowHint;
-  $('animal-target').hidden=!reveal;
-  if(reveal)showAnimalTarget(round.id);
-  $('animal-speaker').hidden=celebrate;
-  $('animal-next').hidden=!celebrate;
-  $('animal-players').replaceChildren();
-  animalGame.stars.forEach((stars,i)=>{
-    const p=document.createElement('div');p.className='animal-player'+(animalGame.correct[i]?' solved':'');
-    const who=document.createElement('span');who.textContent=(i+1)+'. játékos';
-    const star=document.createElement('strong');star.textContent='⭐ '+stars;
-    const mood=document.createElement('span');mood.textContent=animalGame.correct[i]?'😊':animalGame.feedback[i]==='try'?'🙂':'🐾';
-    p.append(who,star,mood);$('animal-players').append(p);
-  });
-  for(const b of $('animal-choices').children){
-    b.disabled=celebrate;b.classList.toggle('right-choice',celebrate&&b.dataset.id===round.id);
-  }
-  if(celebrate){
-    stopAnimalAudio();$('animal-audio-status').textContent='';$('animal-hint').hidden=true;
-    $('animal-feedback').textContent='Szuper! Csillagot gyűjtöttetek!';$('animal-next').focus();
-  }else if(newRound){
-    $('animal-feedback').textContent='';
-    if(round.mode==='sound')playAnimalSound();
-  }
-}
-function answerAnimal(player,color){
-  const previous=animalGame;animalGame=AnimalFriends.answer(animalGame,player,color);
-  if(animalGame===previous)return;
-  renderAnimal();
-  if(animalGame.phase==='question'){
-    $('animal-feedback').textContent=animalGame.feedback[player]==='good'?'Nagyszerű! ⭐':'Semmi baj, próbáld újra! 🙂';
-  }
-}
-function advanceAnimal(){
-  if(!animalGame||animalGame.phase!=='celebrate')return;
-  stopAnimalAudio();animalGame=AnimalFriends.next(animalGame);animalShowHint=false;renderAnimal(true);
-}
-function animalInput({player,color}){
-  if(!animalGame){
-    if(player!==0)return;
-    if(color==='red')startAnimalGame();
-    else {const mode={blue:'picture',orange:'sound',green:'mixed'}[color];if(mode)setAnimalMode(mode);}
-    return;
-  }
-  if(color==='red'){
-    if(animalGame.phase==='celebrate')advanceAnimal();
-    else if(animalGame.phase==='finished'&&player===0)resetAnimalIntro();
-    else if(animalGame.phase==='question')playAnimalSound();
-    return;
-  }
-  answerAnimal(player,color);
-}
-for(const button of $('animal-modes').querySelectorAll('button'))button.addEventListener('click',()=>setAnimalMode(button.dataset.mode));
-$('animal-start').addEventListener('click',startAnimalGame);
-$('animal-speaker').addEventListener('click',playAnimalSound);
-$('animal-hint').addEventListener('click',()=>{animalShowHint=true;renderAnimal();});
-$('animal-next').addEventListener('click',advanceAnimal);
-$('animal-replay').addEventListener('click',resetAnimalIntro);
-$('animal-home').addEventListener('click',()=>navigate({type:'home'}));
+const farm=FarmUI.create({count,onHome:()=>navigate({type:'home'})});
 buildMenu();renderPlayers();poll();
