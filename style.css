@@ -23,3 +23,31 @@
 @media(max-width:900px){.world-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.world-card{min-height:245px}}
 @media(max-width:450px){.menu-intro{padding:20px 16px}.menu-mascot{display:none}.world-grid{gap:12px}.world-card{padding:14px 6px;min-height:218px}.world-icon{font-size:3.5rem}.menu-footer{flex-wrap:wrap}.menu-footer .confirm{width:100%}.header-actions button{font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){.world-card.selected{transform:none}}
+
+/* Sprint 3 - Állatbarátok */
+.animal-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 14px}
+.animal-intro,.animal-finish{background:white;border-radius:28px;text-align:center;padding:clamp(16px,4vw,36px);box-shadow:0 6px 0 #c6e8f3}
+.animal-intro h3,.animal-finish h3{margin:0 0 22px;font-size:clamp(1.7rem,4vw,2.4rem)}
+.animal-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:26px}
+.animal-modes button{min-height:145px;border:4px solid transparent;font-size:clamp(1rem,3vw,1.5rem);border-radius:24px;padding:12px}
+.animal-modes button span{display:block;font-size:clamp(2rem,4vw,3rem);margin-bottom:8px}
+.animal-modes button[aria-pressed=true]{border-color:white;outline:4px solid #29334e;outline-offset:3px}
+.animal-progress{display:flex;justify-content:center;gap:10px;margin-bottom:12px;color:#b9dbe9;font-size:1.35rem}
+.animal-progress .current{color:#4b61d5}.animal-progress .done{color:#d39b03}
+.animal-clue{background:white;border-radius:26px;text-align:center;padding:14px 20px;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 5px 0 #c6e8f3}
+.animal-clue h3{font-size:clamp(1.2rem,2.8vw,1.8rem);margin:0}.animal-clue img{width:clamp(90px,13vh,140px);height:auto;object-fit:contain;filter:drop-shadow(0 5px 0 #0001)}
+.animal-speaker{font-size:clamp(1.2rem,3vw,2rem);background:#4b61d5;border-radius:50%;width:70px;height:70px;padding:0;display:grid;place-items:center}
+.animal-clue:has(img:not([hidden])) .animal-speaker{width:48px;height:48px;font-size:1.35rem}
+.animal-clue.celebrate{background:#e5f9d9}.animal-clue.celebrate img{animation:animal-bounce .5s ease}
+@keyframes animal-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px) scale(1.07)}}
+#animal-audio-status{margin:0;color:#7a4d05;font-size:.95rem}#animal-audio-status:empty{display:none}
+.animal-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:20px 0}
+.animal-choice{border-radius:24px;min-height:clamp(120px,24vh,200px);padding:16px 10px;border:5px solid transparent;display:grid;place-items:center;box-shadow:0 6px 0 #0003}
+.animal-choice img{width:clamp(76px,10vw,138px);max-width:100%;height:auto;filter:drop-shadow(0 5px 0 #0002)}
+.animal-choice.blue{background:#d9ecff;border-color:#2865d8}.animal-choice.orange{background:#ffe5cb;border-color:#c85c0b}.animal-choice.green{background:#d7f6d5;border-color:#16804b}.animal-choice.yellow{background:#fff0b5;border-color:#e4b517}
+.animal-choice:disabled{opacity:.55}.animal-choice.right-choice{opacity:1;outline:4px solid #24854a;outline-offset:3px}
+.animal-players{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.animal-player{display:flex;align-items:center;gap:12px;background:white;border-radius:18px;padding:10px 15px;border:2px solid #d5e4ec}.animal-player.solved{background:#e5f9d9;border-color:#69c88b}.animal-player strong{font-size:1.15rem}
+.animal-bottom{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:18px;min-height:50px}.animal-bottom p{font-size:1.15rem;font-weight:700;margin:0}
+.animal-finish>span{display:block;font-size:5rem}.animal-finish #animal-stars p{font-size:clamp(1rem,3vw,1.6rem);overflow-wrap:anywhere;margin:12px 0}.animal-finish button{margin-top:24px}
+@media(max-width:650px){.animal-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.animal-choice{min-height:112px}.animal-choice img{width:84px}.animal-modes{gap:9px}.animal-modes button{min-height:105px;padding:6px}.animal-bottom{flex-wrap:wrap}.animal-clue{min-height:150px}.animal-top{margin-top:18px}}
+@media(prefers-reduced-motion:reduce){.animal-clue.celebrate img{animation:none}}
