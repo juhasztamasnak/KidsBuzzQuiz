@@ -15,3 +15,5 @@ The seven animal recordings are individual CC0 source clips selected from [ESC-5
 | Malac | [1-208757-A-2.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-208757-A-2.wav) / [Freesound 208757](https://freesound.org/s/208757/) | felix.blume |
 
 Individual recordings: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). All media packed into `animal-media.js`; no remote requests at runtime.
+
+The farm landscape is an original AI-generated illustration commissioned for KidsBuzzQuiz Sprint 3.1. It is embedded in the four `farm-bg-*.js` files. Other scenery and animations are original CSS, with platform emoji for props.
