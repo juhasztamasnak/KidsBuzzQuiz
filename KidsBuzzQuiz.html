@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KidsBuzzQuiz – Játékok</title>
 <link rel="stylesheet" href="style.css">
-<script src="buzz.js" defer></script><script src="menu.js" defer></script><script src="app.js" defer></script>
+<script src="buzz.js" defer></script><script src="menu.js" defer></script><script src="animal-friends.js" defer></script><script src="animal-media.js" defer></script><script src="app.js" defer></script>
 </head>
 <body>
 <main>
@@ -20,6 +20,36 @@
   <p id="preview-age" class="preview-age"></p><h2 id="preview-title" tabindex="-1"></h2>
   <p id="preview-detail"></p><p class="coming-soon">Ez a játék a következő sprintek egyikében érkezik.</p>
   <button id="preview-back" class="confirm">🔴 Vissza a kalandokhoz</button>
+</section>
+<section id="animals-screen" hidden aria-labelledby="animal-title">
+  <div class="animal-top"><h2 id="animal-title" tabindex="-1">🐾 Állatbarátok</h2><button class="secondary" id="animal-home">← Főmenü</button></div>
+  <div id="animal-intro" class="animal-intro">
+    <h3>Mit játsszunk?</h3>
+    <div class="animal-modes" id="animal-modes">
+      <button class="blue" data-mode="picture" aria-pressed="false"><span aria-hidden="true">🖼️</span>Képek</button>
+      <button class="orange" data-mode="sound" aria-pressed="false"><span aria-hidden="true">🔊</span>Hangok</button>
+      <button class="green" data-mode="mixed" aria-pressed="true"><span aria-hidden="true">🖼️ 🔊</span>Vegyes</button>
+    </div>
+    <button id="animal-start" class="confirm">🔴 Kezdhetjük!</button>
+    <p class="keyboard-hint">Az 1. játékos választhat. Hangos játéknál szükség lehet az egérrel indításra.</p>
+  </div>
+  <div id="animal-play" hidden>
+    <div class="animal-progress" id="animal-progress" aria-label="Haladás"></div>
+    <div class="animal-clue" id="animal-clue">
+      <h3 id="animal-prompt"></h3>
+      <img id="animal-target" alt="" hidden>
+      <button id="animal-speaker" class="animal-speaker" aria-label="Állathang lejátszása"><span aria-hidden="true">🔊</span></button>
+      <p id="animal-audio-status" role="status"></p>
+      <button id="animal-hint" class="secondary" hidden>Mutasd a képet</button>
+    </div>
+    <div id="animal-choices" class="animal-choices" aria-label="Válaszok"></div>
+    <div id="animal-players" class="animal-players" aria-label="Játékosok csillagai"></div>
+    <div class="animal-bottom"><p id="animal-feedback" role="status"></p><button id="animal-next" class="confirm" hidden>🔴 Tovább</button></div>
+  </div>
+  <div id="animal-finish" class="animal-finish" hidden>
+    <span aria-hidden="true">🏆</span><h3>Ügyes állatbarátok!</h3><div id="animal-stars"></div>
+    <button id="animal-replay" class="confirm">🔴 Új játék</button>
+  </div>
 </section>
 <section id="setup-screen" hidden aria-labelledby="setup-title">
 <div class="intro"><div><h2 id="setup-title" tabindex="-1">Próbáljuk ki a Buzz gombokat!</h2><p>Csatlakoztasd a kontrollert, állítsd be a gombokat, és nyomd meg őket.</p></div><button id="setup-back" class="secondary">← Főmenü</button></div>
