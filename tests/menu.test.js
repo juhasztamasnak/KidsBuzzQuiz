@@ -13,9 +13,11 @@ test('each color selects a world; red confirms and returns',()=>{
   for(const world of worlds){
     let state=input(initial(),world.color);
     assert.deepEqual(state,{screen:'home',selected:world.id});
-    state=input(state,'red');assert.deepEqual(state,{screen:'preview',selected:world.id});
+    state=input(state,'red');assert.deepEqual(state,{screen:world.id==='animal-friends'?'animals':'preview',selected:world.id});
     assert.deepEqual(input(state,'blue'),state);
-    assert.deepEqual(input(state,'red'),initial());
+    if(world.id==='animal-friends')assert.deepEqual(input(state,'red'),state);
+    else assert.deepEqual(input(state,'red'),initial());
+    assert.deepEqual(transition(state,{type:'home'}),initial());
   }
 });
 test('red without selection and other players do not navigate',()=>{
