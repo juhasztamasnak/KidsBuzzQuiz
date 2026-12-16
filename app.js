@@ -3,6 +3,7 @@ const {colors,labels,keyboard,validMapping,lookup,keyboardInput,BuzzInput,BuzzLi
 const $=id=>document.getElementById(id);
 const input=new BuzzInput();
 const storage='kidsbuzzquiz.controls.v1';
+let menu=KidsMenu.initial();
 let mapping=[], calibration=null, hits=[], flashes=new Map(), lastDevice='', lastStatus='', storageWarning='';
 try{
   const saved=JSON.parse(localStorage.getItem(storage)||'[]');
@@ -53,11 +54,14 @@ function updateLights(){
 }
 function onPress(event,source){
   if(calibration||event.player>=count())return;
-  hits[event.player]=event.color;
-  displayHit(event.player,event.color,source);
   if(event.color==='red' && source==='Buzz'){
     flashes.set(event.player,performance.now()+900);updateLights();
   }
+  if(menu.screen!=='setup'){
+    navigate({type:'input',...event});return;
+  }
+  hits[event.player]=event.color;
+  displayHit(event.player,event.color,source);
 }
 function renderStatus(){
   const d=input.pads.length?input.pads.length+' elérhető USB-játékvezérlő':'Nyomj meg egy gombot a felismeréshez.';
@@ -132,4 +136,57 @@ function poll(){
 }
 window.addEventListener('pagehide',()=>{if(lights.device)void lights.device.sendReport(0,new Uint8Array(7)).catch(()=>{});});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){flashes.clear();void lights.clear();}});
-renderPlayers();poll();
+function navigate(action){
+  const previous=menu;
+  menu=KidsMenu.transition(menu,action);
+  if(previous===menu)return;
+  if(previous.screen==='setup'&&menu.screen!=='setup'&&calibration)endCalibration();
+  renderMenu(previous.screen!==menu.screen);
+}
+function renderMenu(focus=false){
+  for(const screen of ['home','preview','setup'])$(screen+'-screen').hidden=menu.screen!==screen;
+  $('open-setup').hidden=menu.screen==='setup';
+  const world=KidsMenu.worlds.find(w=>w.id===menu.selected);
+  for(const card of $('worlds').children){
+    const selected=card.dataset.world===menu.selected;
+    card.setAttribute('aria-pressed',String(selected));card.classList.toggle('selected',selected);
+  }
+  $('confirm-world').disabled=!world;
+  $('menu-status').textContent=world?world.name+' kiválasztva!':'Válassz egy kalandot!';
+  if(menu.screen==='preview'&&world){
+    $('preview-age').textContent=world.age;
+    $('preview-icon').textContent=world.icon;
+    $('preview-title').textContent=world.name;
+    $('preview-detail').textContent=world.description;
+  }
+  if(focus){
+    if(menu.screen==='preview')$('preview-title').focus();
+    else if(menu.screen==='setup')$('setup-title').focus();
+    else $('worlds').firstElementChild?.focus();
+  }
+}
+function buildMenu(){
+  for(const world of KidsMenu.worlds){
+    const card=document.createElement('button');
+    card.type='button';card.className='world-card '+world.color;card.dataset.world=world.id;
+    card.setAttribute('aria-pressed','false');
+    for(const [cls,value] of [['world-age',world.age],['world-icon',world.icon],['world-name',world.name],['world-detail',world.detail]]){
+      const span=document.createElement('span');span.className=cls;span.textContent=value;
+      if(cls==='world-icon')span.setAttribute('aria-hidden','true');
+      card.append(span);
+    }
+    card.addEventListener('click',()=>navigate({type:'select',id:world.id}));
+    $('worlds').append(card);
+  }
+  $('confirm-world').addEventListener('click',()=>navigate({type:'confirm'}));
+  $('preview-back').addEventListener('click',()=>navigate({type:'home'}));
+  $('setup-back').addEventListener('click',()=>navigate({type:'home'}));
+  $('open-setup').addEventListener('click',()=>navigate({type:'setup'}));
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&menu.screen!=='home'&&!document.fullscreenElement){
+      e.preventDefault();navigate({type:'home'});
+    }
+  });
+  renderMenu();
+}
+buildMenu();renderPlayers();poll();

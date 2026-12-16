@@ -2,14 +2,27 @@
 <html lang="hu">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KidsBuzzQuiz – Buzz próba</title>
+<title>KidsBuzzQuiz – Játékok</title>
 <link rel="stylesheet" href="style.css">
-<script src="buzz.js" defer></script><script src="app.js" defer></script>
+<script src="buzz.js" defer></script><script src="menu.js" defer></script><script src="app.js" defer></script>
 </head>
 <body>
 <main>
-<header><div class="brand"><span class="logo" aria-hidden="true">★</span><h1>Kids<span>Buzz</span>Quiz</h1></div><button id="fullscreen" class="secondary">Teljes képernyő</button></header>
-<section class="intro"><div><h2>Próbáljuk ki a Buzz gombokat!</h2><p>Csatlakoztasd a kontrollert, állítsd be a gombokat, és nyomd meg őket.</p></div><div class="color-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></section>
+<header><div class="brand"><span class="logo" aria-hidden="true">★</span><h1>Kids<span>Buzz</span>Quiz</h1></div><div class="header-actions"><button id="open-setup" class="secondary">🎮 Kontroller beállítása</button><button id="fullscreen" class="secondary">Teljes képernyő</button></div></header>
+<section id="home-screen" aria-labelledby="home-title">
+  <div class="menu-intro"><div><h2 id="home-title">Melyik kalandra indulsz?</h2><p>Válassz korosztályt a színes gombokkal, majd nyomd meg a piros Buzz gombot!</p></div><span class="menu-mascot" aria-hidden="true">🐾</span></div>
+  <div id="worlds" class="world-grid"></div>
+  <div class="menu-footer"><p id="menu-status" role="status">Válassz egy kalandot!</p><button id="confirm-world" class="confirm" disabled>🔴 Buzz – Tovább</button></div>
+  <p class="keyboard-hint">Az 1. játékos vezérli a menüt. Egérrel vagy az 1–5 billentyűkkel is választhatsz.</p>
+</section>
+<section id="preview-screen" class="preview-screen" hidden aria-labelledby="preview-title">
+  <span id="preview-icon" class="preview-icon" aria-hidden="true"></span>
+  <p id="preview-age" class="preview-age"></p><h2 id="preview-title" tabindex="-1"></h2>
+  <p id="preview-detail"></p><p class="coming-soon">Ez a játék a következő sprintek egyikében érkezik.</p>
+  <button id="preview-back" class="confirm">🔴 Vissza a kalandokhoz</button>
+</section>
+<section id="setup-screen" hidden aria-labelledby="setup-title">
+<div class="intro"><div><h2 id="setup-title" tabindex="-1">Próbáljuk ki a Buzz gombokat!</h2><p>Csatlakoztasd a kontrollert, állítsd be a gombokat, és nyomd meg őket.</p></div><button id="setup-back" class="secondary">← Főmenü</button></div>
 <section class="setup" aria-label="Kontroller beállítás">
  <div><label for="count">Játékosok</label><select id="count"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
  <div><label>USB-kontroller</label><p id="device" role="status">Nyomj meg egy gombot a felismeréshez.</p></div>
@@ -24,5 +37,6 @@
 <section class="players" id="players" aria-label="Játékosok gombjai"></section>
 <div class="footer"><p id="mapping-status" role="status"></p><button class="secondary" id="reset">Teszt törlése</button></div>
 <p class="keyboard-hint">Kontroller nélkül is kipróbálható egérrel vagy billentyűzettel.</p>
+</section>
 </main>
 </body></html>
