@@ -1,0 +1,135 @@
+'use strict';
+const {colors,labels,keyboard,validMapping,lookup,keyboardInput,BuzzInput,BuzzLights}=KidsBuzz;
+const $=id=>document.getElementById(id);
+const input=new BuzzInput();
+const storage='kidsbuzzquiz.controls.v1';
+let mapping=[], calibration=null, hits=[], flashes=new Map(), lastDevice='', lastStatus='', storageWarning='';
+try{
+  const saved=JSON.parse(localStorage.getItem(storage)||'[]');
+  if(validMapping(saved)) mapping=saved;
+}catch{}
+input.setMapping(mapping);
+if(mapping.length) $('count').value=String(mapping.length/5);
+const count=()=>Number($('count').value);
+const lights=new BuzzLights(navigator.hid,status=>{
+  $('light-status').textContent=({ready:'A piros fények engedélyezve.',disconnected:'A fényvezérlő lecsatlakozott.',error:'A fényvezérlés nem sikerült. Próbáld újra.'})[status];
+  $('lights').disabled=status==='ready';
+});
+if(!navigator.hid){$('lights').disabled=true;$('light-status').textContent='A fényvezérléshez asztali Chrome vagy Edge szükséges.';}
+function save(){
+  try{localStorage.setItem(storage,JSON.stringify(mapping));return true;}catch{return false;}
+}
+function renderPlayers(){
+  hits=Array.from({length:count()},()=>null);
+  $('players').replaceChildren();
+  hits.forEach((_,player)=>{
+    const card=document.createElement('article');
+    card.className='player';
+    const title=document.createElement('h3');title.textContent=(player+1)+'. játékos';
+    const state=document.createElement('p');state.className='state';state.textContent='Nyomj meg egy gombot!';
+    const buttons=document.createElement('div');buttons.className='buttons';
+    colors.forEach((color,i)=>{
+      const b=document.createElement('button');b.type='button';b.dataset.color=color;
+      b.className=color==='red'?'buzz':color;
+      b.textContent=color==='red'?'BUZZ':labels[i];
+      b.title='Billentyű: '+keyboard[player][i].toUpperCase();
+      b.setAttribute('aria-label',(player+1)+'. játékos: '+labels[i]);
+      b.addEventListener('click',()=>onPress({player,color},'Egér'));
+      if(color==='red')card.append(b);
+      else buttons.append(b);
+    });
+    card.prepend(title,state);card.append(buttons);$('players').append(card);
+  });
+}
+function displayHit(player,color,source){
+  const card=$('players').children[player];if(!card)return;
+  card.classList.add('active');
+  for(const b of card.querySelectorAll('button'))b.classList.toggle('hit',b.dataset.color===color);
+  card.querySelector('.state').textContent=labels[colors.indexOf(color)]+' • '+source;
+}
+function updateLights(){
+  const now=performance.now();
+  void lights.set(mapping,[...flashes].filter(([p,until])=>p<count()&&until>now).map(([p])=>p));
+}
+function onPress(event,source){
+  if(calibration||event.player>=count())return;
+  hits[event.player]=event.color;
+  displayHit(event.player,event.color,source);
+  if(event.color==='red' && source==='Buzz'){
+    flashes.set(event.player,performance.now()+900);updateLights();
+  }
+}
+function renderStatus(){
+  const d=input.pads.length?input.pads.length+' elérhető USB-játékvezérlő':'Nyomj meg egy gombot a felismeréshez.';
+  if(d!==lastDevice){$('device').textContent=d;lastDevice=d;}
+  const complete=mapping.length>=count()*5;
+  const connected=complete&&mapping.slice(0,count()*5).every(x=>input.connected(x));
+  const status=connected?'A gombkiosztás kész, minden kiválasztott játékos csatlakozik.':complete?'Mentett kiosztás; csatlakoztasd a megfelelő kontrollert.':'A Buzz használatához állítsd be a kiosztást.';
+  const display=status+storageWarning;
+  if(display!==lastStatus){$('mapping-status').textContent=display;lastStatus=display;}
+}
+function prompt(){
+  const i=calibration.length;
+  $('prompt').textContent=(Math.floor(i/5)+1)+'. játékos – '+labels[i%5];
+  $('prompt').style.color=({blue:'#2865d8',orange:'#b34b00',green:'#147a48',yellow:'#876500',red:'#c32843'})[colors[i%5]];
+  $('progress').value=i;
+  $('hint').textContent='Nyomd le, majd engedd fel a kért gombot.';
+}
+function endCalibration(){
+  calibration=null;$('calibration').hidden=true;$('count').disabled=false;
+  $('calibrate').disabled=false;renderStatus();
+}
+function resetTest(){
+  flashes.clear();updateLights();renderPlayers();
+}
+$('count').addEventListener('change',()=>{resetTest();renderStatus();});
+$('calibrate').addEventListener('click',()=>{
+  resetTest();calibration=[];$('count').disabled=true;$('calibrate').disabled=true;
+  $('calibration').hidden=false;$('progress').max=count()*5;prompt();
+});
+$('cancel').addEventListener('click',endCalibration);
+$('reset').addEventListener('click',()=>{if(calibration)endCalibration();resetTest();});
+$('lights').addEventListener('click',async()=>{
+  $('lights').disabled=true;
+  if(await lights.connect()){await lights.clear();}
+  $('lights').disabled=Boolean(lights.device);
+});
+$('fullscreen').addEventListener('click',async()=>{
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{}
+});
+document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Kilépés a teljes képernyőből':'Teljes képernyő';});
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.target.matches('input,select,textarea'))return;
+  const event=keyboardInput(e.key);
+  if(event&&!calibration){e.preventDefault();onPress(event,'Billentyűzet');}
+});
+function poll(){
+  const {edges,wasHeld,held}=input.sample();
+  if(calibration){
+    if(edges.length===1&&!wasHeld&&held.size===1){
+      const x=edges[0];
+      if(calibration.some(y=>y.pad===x.pad&&y.id===x.id&&y.button===x.button)){
+        $('hint').textContent='Ezt a gombot már beállítottad. Próbálj másikat!';
+      }else if(calibration.length && (x.pad!==calibration[0].pad||x.id!==calibration[0].id)){
+        $('hint').textContent='Ehhez a próbához egyetlen Buzz USB-készletet használj.';
+      }else{
+        calibration.push(x);
+        if(calibration.length===count()*5){
+          mapping=calibration;input.setMapping(mapping);
+          endCalibration();
+          storageWarning=save()?'':' A böngésző nem engedi a beállítás mentését.';
+          renderStatus();
+        }else prompt();
+      }
+    }
+  }else{
+    for(const x of edges){const event=lookup(mapping,x);if(event)onPress(event,'Buzz');}
+  }
+  let changed=false;
+  for(const [p,until] of flashes){if(until<=performance.now()){flashes.delete(p);changed=true;}}
+  if(changed)updateLights();
+  renderStatus();requestAnimationFrame(poll);
+}
+window.addEventListener('pagehide',()=>{if(lights.device)void lights.device.sendReport(0,new Uint8Array(7)).catch(()=>{});});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){flashes.clear();void lights.clear();}});
+renderPlayers();poll();

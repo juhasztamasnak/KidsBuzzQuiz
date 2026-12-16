@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KidsBuzzQuiz – Buzz próba</title>
+<link rel="stylesheet" href="style.css">
+<script src="buzz.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<main>
+<header><div class="brand"><span class="logo" aria-hidden="true">★</span><h1>Kids<span>Buzz</span>Quiz</h1></div><button id="fullscreen" class="secondary">Teljes képernyő</button></header>
+<section class="intro"><div><h2>Próbáljuk ki a Buzz gombokat!</h2><p>Csatlakoztasd a kontrollert, állítsd be a gombokat, és nyomd meg őket.</p></div><div class="color-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></section>
+<section class="setup" aria-label="Kontroller beállítás">
+ <div><label for="count">Játékosok</label><select id="count"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+ <div><label>USB-kontroller</label><p id="device" role="status">Nyomj meg egy gombot a felismeréshez.</p></div>
+ <button id="calibrate">Gombok beállítása</button>
+ <button class="secondary" id="lights">Piros fények engedélyezése</button>
+ <p id="light-status" role="status"></p>
+</section>
+<section id="calibration" class="calibration" hidden>
+ <div><h2 id="prompt"></h2><p id="hint" role="status">Nyomd le, majd engedd fel a kért gombot.</p><progress id="progress" max="5" value="0"></progress></div>
+ <button class="secondary" id="cancel">Mégse</button>
+</section>
+<section class="players" id="players" aria-label="Játékosok gombjai"></section>
+<div class="footer"><p id="mapping-status" role="status"></p><button class="secondary" id="reset">Teszt törlése</button></div>
+<p class="keyboard-hint">Kontroller nélkül is kipróbálható egérrel vagy billentyűzettel.</p>
+</main>
+</body></html>
