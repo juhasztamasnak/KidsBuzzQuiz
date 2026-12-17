@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KidsBuzzQuiz – Játékok</title>
 <link rel="stylesheet" href="style.css">
-<script src="buzz.js" defer></script><script src="menu.js" defer></script><script src="animal-friends.js" defer></script><script src="animal-media.js" defer></script><script src="farm-bg-1.js" defer></script><script src="farm-bg-2.js" defer></script><script src="farm-bg-3.js" defer></script><script src="farm-bg-4.js" defer></script><script src="farm-ui.js" defer></script><script src="forest-adventure.js" defer></script><script src="forest-ui.js" defer></script><script src="app.js" defer></script>
+<script src="buzz.js" defer></script><script src="menu.js" defer></script><script src="animal-friends.js" defer></script><script src="animal-media.js" defer></script><script src="farm-bg-1.js" defer></script><script src="farm-bg-2.js" defer></script><script src="farm-bg-3.js" defer></script><script src="farm-bg-4.js" defer></script><script src="farm-ui.js" defer></script><script src="forest-adventure.js" defer></script><script src="forest-ui.js" defer></script><script src="animal-detectives.js" defer></script><script src="detective-ui.js" defer></script><script src="app.js" defer></script>
 </head>
 <body>
 <main>
@@ -72,6 +72,19 @@
     <div id="forest-finish" class="forest-intro" hidden><div class="forest-friends" aria-hidden="true">🏆</div><h3>Ügyes erdei felfedezők!</h3><div id="forest-final-stars"></div><button id="forest-replay" class="forest-red">🔴 Új kaland</button></div>
   </div>
 </section>
+<section id="detectives-screen" hidden aria-labelledby="detective-title">
+<div class="detective-stage">
+<div class="detective-top"><h2 id="detective-title" tabindex="-1">🔎 Állati detektívek</h2><button id="detective-home" class="detective-round" aria-label="Vissza a főmenübe">🏠</button></div>
+<div id="detective-intro" class="detective-intro"><div class="detective-mascot" aria-hidden="true">🦉 🔎 🐾</div><h3>Nyolc titkos ügy vár!</h3><p>Jegyezd meg a nyomokat, fedezd fel a mintát, és számolj az állatokkal.</p><button id="detective-start" class="detective-red">🔴 Kezdjük a nyomozást!</button></div>
+<div id="detective-play" hidden>
+<div id="detective-progress" aria-label="Nyolc detektívügy"></div>
+<div class="detective-instruction"><div><h3 id="detective-title-task"></h3><p id="detective-prompt"></p></div><button id="detective-speak" class="detective-round" aria-label="Feladat felolvasása">🔊</button></div>
+<div id="detective-scene" class="detective-scene" aria-label="Nyomok"></div>
+<div id="detective-choices" class="detective-choices" aria-label="Színes Buzz válaszok"></div>
+<div class="detective-footer"><div id="detective-players"></div><p id="detective-feedback" role="status"></p><button id="detective-next" class="detective-red" hidden>🔴 Tovább</button></div>
+<p id="detective-audio-note" role="status" hidden>Magyar felolvasóhang nem érhető el. Kérj segítséget egy felnőttől!</p></div>
+<div id="detective-finish" class="detective-intro" hidden><div class="detective-mascot" aria-hidden="true">🏆 🕵️</div><h3>Minden ügyet megoldottatok!</h3><div id="detective-results"></div><button id="detective-replay" class="detective-red">🔴 Új nyomozás</button></div>
+</div></section>
 <section id="setup-screen" hidden aria-labelledby="setup-title">
 <div class="intro"><div><h2 id="setup-title" tabindex="-1">Próbáljuk ki a Buzz gombokat!</h2><p>Csatlakoztasd a kontrollert, állítsd be a gombokat, és nyomd meg őket.</p></div><button id="setup-back" class="secondary">← Főmenü</button></div>
 <section class="setup" aria-label="Kontroller beállítás">

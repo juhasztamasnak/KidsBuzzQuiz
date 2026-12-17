@@ -13,9 +13,9 @@ test('each color selects a world; red confirms and returns',()=>{
   for(const world of worlds){
     let state=input(initial(),world.color);
     assert.deepEqual(state,{screen:'home',selected:world.id});
-    state=input(state,'red');assert.deepEqual(state,{screen:world.id==='animal-friends'?'animals':world.id==='forest-adventure'?'forest':'preview',selected:world.id});
+    state=input(state,'red');assert.deepEqual(state,{screen:world.id==='animal-friends'?'animals':world.id==='forest-adventure'?'forest':world.id==='animal-detectives'?'detectives':'preview',selected:world.id});
     assert.deepEqual(input(state,'blue'),state);
-    if(['animal-friends','forest-adventure'].includes(world.id))assert.deepEqual(input(state,'red'),state);
+    if(['animal-friends','forest-adventure','animal-detectives'].includes(world.id))assert.deepEqual(input(state,'red'),state);
     else assert.deepEqual(input(state,'red'),initial());
     assert.deepEqual(transition(state,{type:'home'}),initial());
   }
@@ -27,7 +27,7 @@ test('red without selection and other players do not navigate',()=>{
 });
 test('mouse uses the same state transitions',()=>{
   const selected=transition(initial(),{type:'select',id:worlds[2].id});
-  assert.equal(transition(selected,{type:'confirm'}).screen,'preview');
+  assert.equal(transition(selected,{type:'confirm'}).screen,'detectives');
   assert.deepEqual(transition(selected,{type:'home'}),initial());
   assert.deepEqual(transition(initial(),{type:'select',id:'unknown'}),initial());
 });
