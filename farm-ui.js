@@ -8,10 +8,12 @@
   const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
   function create({count,onHome}){
     let game=null,audio=null,audioToken=0,advanceAt=0,feedbackTimer=0;
+    const narrator=KidsNarration.create();
     const stage=$('farm-stage'),scene=$('farm-scene'),choices=$('farm-choices');
     if(root.FarmBackdrop)stage.style.backgroundImage='url("'+root.FarmBackdrop+'")';
     function stopAudio(){
       audioToken++;
+      narrator.stop();
       if(audio){audio.pause();audio=null;}
       try{root.speechSynthesis?.cancel();}catch{}
     }
@@ -29,20 +31,14 @@
         audio.addEventListener('error',fail,{once:true});const result=audio.play();result?.catch?.(fail);
       }catch{fail();}
     }
-    function speak(text,report=false){
-      stopAudio();clearAudioNotice();
-      try{
-        const synth=root.speechSynthesis;
-        const voice=synth?.getVoices().find(v=>/^hu(?:[-_]|$)/i.test(v.lang));
-        if(!voice){if(report)notice('Magyar felolvasóhang nincs telepítve. Az állathangok ettől még működnek.');return;}
-        const u=new SpeechSynthesisUtterance(text);u.lang='hu-HU';u.voice=voice;u.rate=.88;u.pitch=1.1;u.volume=.85;synth.speak(u);
-      }catch{if(report)notice('A felolvasás nem érhető el.');}
-    }
     function playPrompt(report=false){
       if(!game||game.phase!=='question')return;
-      const r=game.rounds[game.index];
-      if(r.type==='sound'||r.type==='egg')playSound(r.animal);
-      else speak(r.prompt,report);
+      const r=game.rounds[game.index];stopAudio();clearAudioNotice();
+      const animalSound=r.type==='sound'||r.type==='egg';
+      narrator.play(r.prompt,{
+        onUnavailable:()=>{if(report&&!animalSound)notice('Magyar felolvasóhang nincs telepítve. Az állathangok ettől még működnek.');},
+        onEnd:()=>{if(animalSound)playSound(r.animal);}
+      });
     }
     function reset(){
       stopAudio();clearTimeout(feedbackTimer);game=null;advanceAt=0;clearAudioNotice();

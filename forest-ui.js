@@ -8,19 +8,13 @@
   function dots(n){const d=el('span','forest-dots');for(let i=0;i<n;i++)d.append(el('i'));return d;}
   function create({count,onHome}){
     let game=null,advanceAt=0,timer=0;
+    const narrator=KidsNarration.create();
     const scene=$('forest-scene'),choices=$('forest-choices'),status=$('forest-feedback');
-    function stopAudio(){clearTimeout(timer);try{root.speechSynthesis?.cancel();}catch{}}
+    function stopAudio(){clearTimeout(timer);narrator.stop();}
     function speak(report=false){
       if(!game||game.phase!=='question')return;
       $('forest-audio-note').hidden=true;
-      try{
-        const synth=root.speechSynthesis;
-        const voice=synth?.getVoices().find(v=>/^hu(?:[-_]|$)/i.test(v.lang));
-        if(!voice){if(report)$('forest-audio-note').hidden=false;return;}
-        synth.cancel();
-        const u=new SpeechSynthesisUtterance(game.rounds[game.index].prompt);
-        u.voice=voice;u.lang='hu-HU';u.rate=.85;u.pitch=1.08;u.volume=.9;synth.speak(u);
-      }catch{if(report)$('forest-audio-note').hidden=false;}
+      narrator.play(game.rounds[game.index].prompt,{onUnavailable:()=>{if(report)$('forest-audio-note').hidden=false;}});
     }
     function reset(){
       stopAudio();game=null;advanceAt=0;

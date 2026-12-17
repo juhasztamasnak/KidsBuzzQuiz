@@ -64,8 +64,16 @@
     if(state.index===state.rounds.length-1)return {...state,phase:'finished'};
     return {...state,index:state.index+1,correct:Array(state.players).fill(false),last:null,phase:'question'};
   }
-  const api={colors,colorNames,stages,makeRounds,newGame,answer,next};
+  const narrationPrompts=()=>[
+    ...recognition.map(r=>r.prompt),...foods.map(r=>r.prompt),...homes.map(r=>r.prompt),
+    'Melyik gomba ugyanolyan színű, mint a zászló?',
+    'Melyik darab illik a híd nyílásába?',
+    'Hány állat van a tisztáson?',
+    'Melyik állattal találkozhatunk az erdőben?'
+  ];
+  const api={colors,colorNames,stages,makeRounds,newGame,answer,next,narrationPrompts};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ForestAdventure=api;
 })(globalThis);
+
 
 

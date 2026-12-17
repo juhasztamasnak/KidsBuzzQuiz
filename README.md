@@ -2,6 +2,26 @@
 
 Magyar nyelvű, offline PC-s játékgyűjtemény gyerekeknek, PS2 Buzz kontrollerekhez.
 
+## Sprint 4.1 – Magyar narráció
+
+A farm és az erdő minden utasításához használható előre elkészített MP3-felvétel. A lejátszás elsőként a helyi `narration-clips.js` csomagot használja, majd magyar böngészőhangra vált, ha nincs felvétel. A piros Buzz ismétli az instrukciót. Az állathangok megmaradnak, a felolvasás után szólalnak meg.
+
+**Fontos:** a forráskód üres narrációs csomagot tartalmaz; a prémium hangokat külön kell generálni. A játék futtatásához nem kell internet és nem kell API-kulcs.
+
+### Hangok elkészítése (egyszeri művelet)
+
+Node.js 18+ szükséges. A `node generate-narration.js --list` megmutatja a teljes feladatlistát, ez díjmentes. Válassz magyar narrátorhangot az ElevenLabs felületén, majd a Voice ID-t és az API-kulcsot helyi környezeti változóban állítsd be (ne commitold, ne küldd chatbe).
+
+```powershell
+$env:ELEVENLABS_VOICE_ID = 'a kiválasztott hang azonosítója'
+$env:ELEVENLABS_API_KEY = 'a saját API-kulcsod'
+node generate-narration.js --preview
+node generate-narration.js --all
+Remove-Item Env:ELEVENLABS_API_KEY
+```
+
+A `--preview` három próbamondatot, a `--all` az összes hiányzó felolvasást készíti el az Eleven v3 modellel. Mindkét művelet a szolgáltató keretét fogyaszthatja. A generált `narration-clips.js` fájl az offline hangcsomag. Csak azonos hanggal folytasd ugyanazt a csomagot, hangcsere esetén az `--replace` kapcsolóval kérj új, teljes generálást.
+
 ## Sprint 4 – Erdei kaland (3–5 évesek)
 
 A narancssárga korosztálykártya megnyitja a színes erdei tisztást. Hét, minden indításkor változó feladat: állatfelismerés, etetés, otthonkeresés, színes gombák, hídformák, számolás és erdőlakók csoportosítása.

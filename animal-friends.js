@@ -89,6 +89,15 @@
     if(state.index===state.rounds.length-1)return {...state,phase:'finished'};
     return {...state,index:state.index+1,correct:Array(state.players).fill(false),feedback:Array(state.players).fill(''),phase:'question'};
   }
-  const api={animals,colors,colorNames,tools,shuffle,makeRounds,newGame,answer,next};
+  const narrationPrompts=()=>[
+    'Hallgasd meg! Ki bújt el a pajtában?',
+    ...animals.map(a=>'Éhes '+a.name.toLowerCase()+'. Melyik az ennivaló?'),
+    ...colors.map(c=>'Melyik '+colorNames[c]+' kocsiba üljön az állat?'),
+    'Melyik állat kelhet ki a tojásból?',
+    ...animals.filter(a=>homes[a.id]).map(a=>'Hol van a '+a.name.toLowerCase()+' otthona?'),
+    ...washPrompts
+  ];
+  const api={animals,colors,colorNames,tools,shuffle,makeRounds,newGame,answer,next,narrationPrompts};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AnimalFriends=api;
 })(globalThis);
+
