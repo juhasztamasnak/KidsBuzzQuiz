@@ -18,6 +18,10 @@
     const first=2+Math.floor(rng()*4),second=1+Math.floor(rng()*3);
     const total=5+Math.floor(rng()*4),leave=1+Math.floor(rng()*3);
     const nums=Array.from({length:10},(_,i)=>number(i+1));
+    const remaining=total-leave;
+    // Plausible alternatives: the original count, one too few and one too many.
+    // A Set avoids duplicates (e.g. total === remaining+1).
+    const subtractChoices=[...new Set([remaining,total,remaining-1,remaining+1,leave,remaining+2])].filter(n=>n>0&&n<=10).slice(0,4).map(number);
     const clueSets=[
       {answer:'bee',clue:['🌼','🍯'],prompt:'Virágokra száll, és mézet készít. Ki az?',options:['bee','rabbit','cat','frog']},
       {answer:'owl',clue:['🌙','🌳'],prompt:'Éjjel repül, és huhog. Ki az?',options:['owl','cow','sheep','pig']},
@@ -34,7 +38,7 @@
       question({type:'add',title:'Megérkeztek a barátok',prompt:'Hány állat van most összesen?',animal:countAnimal,groups:[first,second]},number(first+second),nums,rng),
       question({type:'pattern',title:'A titkos minta',prompt:'Melyik állat következik a sorban?',display:[a,b,a,b,{icon:'?',label:''}]},a,animals,rng),
       question({type:'missing',title:'Eltűnt egy állat',study:missing,studyPrompt:'Jegyezd meg, kik vannak a képeken!',prompt:'Melyik állat tűnt el?',display:missing.filter((_,i)=>i!==gone)},missing[gone],animals.filter(x=>!missing.includes(x)||x===missing[gone]),rng),
-      question({type:'subtract',title:'Hazafelé',prompt:'Hány állat marad, ha a megjelöltek hazamennek?',animal:minusAnimal,groups:[total-leave,leave]},number(total-leave),nums,rng),
+      question({type:'subtract',title:'Hazafelé',prompt:total+' állat játszik együtt. '+leave+' hazamegy. Hány állat marad?',animal:minusAnimal,total,leaving:leave,remaining},number(remaining),subtractChoices,rng),
       question({type:'odd',title:'Ki a kakukktojás?',prompt:odd[3].id==='cow'?'Melyik állat nem tud repülni?':odd[3].id==='bee'?'Melyik állatnak van hat lába?':'Melyik állat tud repülni?',display:[]},odd[3],odd,rng),
       question({type:'pattern',title:'Az utolsó kód',prompt:'Mi jön a kérdőjel helyére?',display:[a,a,b,a,a,{icon:'?',label:''}]},b,animals,rng)
     ];

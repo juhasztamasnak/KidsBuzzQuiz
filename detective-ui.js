@@ -41,13 +41,29 @@
           row.append(tile);
         });
         scene.append(row);
+      }else if(r.type==='subtract'){
+        const board=el('div','detective-subtract-board');
+        const legend=el('div','detective-subtract-legend');
+        legend.append(el('span','detective-total',r.total+' állat együtt'),el('span','detective-departure','✕ '+r.leaving+' hazamegy'));
+        const row=el('div','detective-subtract-row');
+        row.setAttribute('aria-label',r.total+' állat, közülük '+r.leaving+' hazamegy');
+        for(let i=0;i<r.total;i++){
+          const tile=visual(r.animal);
+          if(i>=r.remaining){
+            tile.classList.add('departing');
+            const cross=el('span','detective-cross','✕');cross.setAttribute('aria-hidden','true');tile.append(cross);
+            tile.setAttribute('aria-label',r.animal.label+' – hazamegy');
+          }
+          row.append(tile);
+        }
+        board.append(legend,row,el('div','detective-subtract-question','Hányan maradnak?'));
+        scene.append(board);
       }else if(r.groups){
         const row=el('div','detective-groups');
         r.groups.forEach((amount,i)=>{
-          if(i)row.append(el('span','detective-operator',r.type==='add'?'+':'→'));
-          const group=el('div','detective-group'+(r.type==='subtract'&&i===1?' leaving':''));
+          if(i)row.append(el('span','detective-operator','+'));
+          const group=el('div','detective-group');
           for(let j=0;j<amount;j++)group.append(visual(r.animal));
-          if(r.type==='subtract'&&i===1)group.append(el('b','detective-leave-label','Hazamennek'));
           row.append(group);
         });
         scene.append(row);
@@ -87,7 +103,14 @@
         stopAudio();b.classList.add('found');for(const c of choices.children)c.disabled=true;
         const solved=game.rounds[game.index].choices.find(x=>x.id===game.rounds[game.index].correct);
         const reward=el('div','detective-reward');reward.append(el('span','','⭐'),visual(solved,true),el('span','','⭐'));
-        scene.replaceChildren(reward);feedback.textContent='Ügy megoldva! Mindenki kapott egy csillagot.';
+        if(game.rounds[game.index].type==='subtract'){
+          const r=game.rounds[game.index],board=el('div','detective-subtract-board solved');
+          const row=el('div','detective-subtract-row');
+          for(let i=0;i<r.remaining;i++)row.append(visual(r.animal));
+          board.append(row,el('div','detective-subtract-equation',r.total+' − '+r.leaving+' = '+r.remaining+' ⭐'));
+          scene.replaceChildren(board);
+        }else scene.replaceChildren(reward);
+        feedback.textContent='Ügy megoldva! Mindenki kapott egy csillagot.';
         $('detective-next').hidden=false;$('detective-speak').disabled=true;allowedAt=performance.now()+500;
       }else{
         b.classList.add(game.last.hit?'found':'try-again');

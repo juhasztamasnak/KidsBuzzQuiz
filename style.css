@@ -212,3 +212,18 @@
 @media(max-width:670px){.detective-stage{padding:14px 10px}.detective-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.detective-choice{min-height:96px}.detective-scene{min-height:165px}.detective-group{max-width:44%}.detective-intro{margin:30px auto}.detective-footer p{min-width:100%}}
 @media(prefers-reduced-motion:reduce){.detective-step.active{transform:none}.detective-choice.try-again,.detective-reward{animation:none}}
 
+
+/* Sprint 5 – egyértelmű kivonás egyetlen állatcsoportból */
+.detective-subtract-board{width:min(100%,760px);display:flex;flex-direction:column;align-items:center;gap:12px;background:#d8f3df;border:2px solid #659a75;border-radius:20px;padding:12px}
+.detective-subtract-legend{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;font-size:clamp(1rem,2vw,1.3rem);font-weight:850}
+.detective-total,.detective-departure{padding:5px 12px;border-radius:12px;background:#f8fff8}
+.detective-departure{color:#8e2030;background:#ffe8e5;border:2px solid #c63a42}
+.detective-subtract-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}
+.detective-subtract-row .detective-tile{width:clamp(48px,8vw,82px);height:clamp(58px,9vw,88px);padding:3px;border:2px solid #7fa88a;box-shadow:none;background:#fffdf1}
+.detective-subtract-row .detective-tile img{width:100%;height:100%;object-fit:contain}
+.detective-subtract-row .detective-icon{font-size:clamp(2rem,4.8vw,3.8rem)}
+.detective-subtract-row .departing{border:3px solid #c63a42;background:#fff1ed}
+.detective-subtract-row .departing img,.detective-subtract-row .departing .detective-icon{opacity:.42}
+.detective-cross{position:absolute;inset:0;display:grid;place-items:center;color:#bf2038;font-size:clamp(2.4rem,5vw,4.5rem);line-height:1;font-weight:900;text-shadow:0 1px 2px white;pointer-events:none}
+.detective-subtract-question,.detective-subtract-equation{font-size:clamp(1.3rem,3vw,2rem);font-weight:900;text-align:center}
+.detective-subtract-board.solved{background:#e5fbd4;border-color:#528e4c}

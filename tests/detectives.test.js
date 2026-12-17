@@ -11,7 +11,7 @@ test('eight varied cases have four unique choices and a single right answer',()=
     assert.equal(rounds[0].study[rounds[0].focus].id,rounds[0].correct);
     assert.equal(rounds[4].study.filter(a=>!rounds[4].display.includes(a))[0].id,rounds[4].correct);
     assert.equal(Number(rounds[2].correct),rounds[2].groups.reduce((a,b)=>a+b));
-    assert.equal(Number(rounds[5].correct),rounds[5].groups[0]);
+    assert.equal(Number(rounds[5].correct),rounds[5].total-rounds[5].leaving);
   }
 });
 test('memory blocks answers until ready, and no player loses stars for mistakes',()=>{
@@ -37,3 +37,22 @@ test('all four players finish every case, including second memory stage',()=>{
   assert.equal(api.answer(s,0,'blue'),s);assert.throws(()=>api.newGame(0));
 });
 
+
+test('subtraction uses the same explicit total, departures and remainder everywhere',()=>{
+  const seen=new Set();
+  let seed=123456;
+  const rng=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+  for(let i=0;i<500;i++){
+    const r=api.makeRounds(rng)[5],answer=Number(r.correct);
+    seen.add(r.total+':'+r.leaving);
+    assert.equal(r.prompt,r.total+' állat játszik együtt. '+r.leaving+' hazamegy. Hány állat marad?');
+    assert.equal(r.remaining,r.total-r.leaving);
+    assert.equal(answer,r.remaining);
+    assert.equal(r.choices.length,4);
+    assert.equal(new Set(r.choices.map(c=>c.number)).size,4);
+    assert.ok(r.choices.every(c=>Number.isInteger(c.number)&&c.number>=1&&c.number<=10));
+    assert.ok(r.choices.some(c=>c.number===r.total));
+    assert.equal(r.choices.filter(c=>c.number===answer).length,1);
+  }
+  assert.equal(seen.size,12);
+});
