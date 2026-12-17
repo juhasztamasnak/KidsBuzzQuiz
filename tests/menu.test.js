@@ -13,9 +13,9 @@ test('each color selects a world; red confirms and returns',()=>{
   for(const world of worlds){
     let state=input(initial(),world.color);
     assert.deepEqual(state,{screen:'home',selected:world.id});
-    state=input(state,'red');assert.deepEqual(state,{screen:world.id==='animal-friends'?'animals':'preview',selected:world.id});
+    state=input(state,'red');assert.deepEqual(state,{screen:world.id==='animal-friends'?'animals':world.id==='forest-adventure'?'forest':'preview',selected:world.id});
     assert.deepEqual(input(state,'blue'),state);
-    if(world.id==='animal-friends')assert.deepEqual(input(state,'red'),state);
+    if(['animal-friends','forest-adventure'].includes(world.id))assert.deepEqual(input(state,'red'),state);
     else assert.deepEqual(input(state,'red'),initial());
     assert.deepEqual(transition(state,{type:'home'}),initial());
   }
@@ -36,3 +36,4 @@ test('setup isolates inputs from menu navigation',()=>{
   for(const color of ['blue','orange','green','yellow','red'])assert.equal(input(setup,color),setup);
   assert.deepEqual(transition(setup,{type:'home'}),initial());
 });
+

@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KidsBuzzQuiz – Játékok</title>
 <link rel="stylesheet" href="style.css">
-<script src="buzz.js" defer></script><script src="menu.js" defer></script><script src="animal-friends.js" defer></script><script src="animal-media.js" defer></script><script src="farm-bg-1.js" defer></script><script src="farm-bg-2.js" defer></script><script src="farm-bg-3.js" defer></script><script src="farm-bg-4.js" defer></script><script src="farm-ui.js" defer></script><script src="app.js" defer></script>
+<script src="buzz.js" defer></script><script src="menu.js" defer></script><script src="animal-friends.js" defer></script><script src="animal-media.js" defer></script><script src="farm-bg-1.js" defer></script><script src="farm-bg-2.js" defer></script><script src="farm-bg-3.js" defer></script><script src="farm-bg-4.js" defer></script><script src="farm-ui.js" defer></script><script src="forest-adventure.js" defer></script><script src="forest-ui.js" defer></script><script src="app.js" defer></script>
 </head>
 <body>
 <main>
@@ -53,6 +53,25 @@
     </div>
   </div>
 </section>
+<section id="forest-screen" hidden aria-labelledby="forest-title">
+  <div class="forest-stage">
+    <div class="forest-landscape" aria-hidden="true"><span class="forest-sun">☀️</span><span class="forest-tree tree-a">🌲</span><span class="forest-tree tree-b">🌳</span><span class="forest-tree tree-c">🌲</span><span class="forest-tree tree-d">🌳</span><span class="forest-flower flower-a">🌼</span><span class="forest-flower flower-b">🍄</span><span class="forest-flower flower-c">🌸</span></div>
+    <div class="forest-top"><h2 id="forest-title" tabindex="-1">🌿 Erdei kaland</h2><button id="forest-home" class="forest-round-button" aria-label="Vissza a főmenübe">🏠</button></div>
+    <div id="forest-intro" class="forest-intro">
+      <div class="forest-friends" aria-hidden="true">🦊 🐿️ 🦔</div>
+      <h3>Fedezzük fel az erdőt!</h3><button id="forest-start" class="forest-red">▶ Indulás!</button><p>Piros Buzz gomb</p>
+    </div>
+    <div id="forest-play" hidden>
+      <div id="forest-progress" class="forest-progress" aria-label="Kaland állomásai"></div>
+      <div class="forest-instruction"><div><h3 id="forest-task-title"></h3><p id="forest-prompt"></p></div><button id="forest-speak" class="forest-round-button" aria-label="Feladat felolvasása">🔊</button></div>
+      <div id="forest-scene" class="forest-scene" aria-label="Feladat jelenete"></div>
+      <div id="forest-choices" class="forest-choices" aria-label="Színes válaszok"></div>
+      <div class="forest-footer"><div id="forest-players"></div><p id="forest-feedback" role="status"></p><button id="forest-next" class="forest-red" hidden>▶ Tovább</button></div>
+      <p id="forest-audio-note" role="status" hidden>Magyar felolvasóhang nem érhető el. Kérj segítséget egy felnőttől!</p>
+    </div>
+    <div id="forest-finish" class="forest-intro" hidden><div class="forest-friends" aria-hidden="true">🏆</div><h3>Ügyes erdei felfedezők!</h3><div id="forest-final-stars"></div><button id="forest-replay" class="forest-red">🔴 Új kaland</button></div>
+  </div>
+</section>
 <section id="setup-screen" hidden aria-labelledby="setup-title">
 <div class="intro"><div><h2 id="setup-title" tabindex="-1">Próbáljuk ki a Buzz gombokat!</h2><p>Csatlakoztasd a kontrollert, állítsd be a gombokat, és nyomd meg őket.</p></div><button id="setup-back" class="secondary">← Főmenü</button></div>
 <section class="setup" aria-label="Kontroller beállítás">
@@ -72,3 +91,4 @@
 </section>
 </main>
 </body></html>
+

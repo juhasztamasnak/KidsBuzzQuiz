@@ -2,6 +2,13 @@
 
 Magyar nyelvű, offline PC-s játékgyűjtemény gyerekeknek, PS2 Buzz kontrollerekhez.
 
+## Sprint 4 – Erdei kaland (3–5 évesek)
+
+A narancssárga korosztálykártya megnyitja a színes erdei tisztást. Hét, minden indításkor változó feladat: állatfelismerés, etetés, otthonkeresés, színes gombák, hídformák, számolás és erdőlakók csoportosítása.
+
+Nagy képes válaszok, négy Buzz-szín, animált sikerjelzés, játékosonként hét megszerezhető csillag. Nincs időkorlát vagy pontlevonás; mindenki újrapróbálhatja. A piros Buzz indít, megismétli a feladat magyar felolvasását, majd közös siker után továbblép. A felolvasás telepített magyar böngészőhangot igényel; nélküle a feladat szövege látható, felnőtt felolvashatja. Az erdei grafika helyi CSS-alakzatokat és rendszer-emojikat használ, internet nélkül.
+
+
 ## Sprint 3.1 – Kaland a farmon (2–4 évesek)
 
 A kék korosztálykártya immár egy vidám, animált farmvilágot nyit meg.
@@ -20,7 +27,7 @@ A játék a négy korosztály színes főmenüjére indul:
 - Zöld (5–7 év): Állati detektívek
 - Sárga (7–9 év): Junior felfedezők
 
-Az 1. játékos színes gombbal választ, majd a piros Buzz gombbal megerősíti a választást. Az 1–5 billentyűk ugyanígy működnek; egérrel is használható. A bemutató után a piros gomb visszavisz a főmenübe. Az Állatbarátok játék már elérhető; a többi korosztály játéka a 4–6. sprintben készül el.
+Az 1. játékos színes gombbal választ, majd a piros Buzz gombbal megerősíti a választást. Az 1–5 billentyűk ugyanígy működnek; egérrel is használható. A bemutató után a piros gomb visszavisz a főmenübe. Az Állatbarátok játék már elérhető; az Erdei kaland is elérhető; a két idősebb korosztály játéka az 5–6. sprintben készül el.
 
 A korábbi kalibrálás és gombteszt a **Kontroller beállítása** gomb mögött található. A mentett beállítás megmarad.
 
@@ -52,7 +59,9 @@ A képernyőn egérrel is megnyomhatók a gombok. A fizikai fényt csak valódi 
 - `app.js`: kalibrálás, tárolás, tesztképernyő és menüvezérlés.
 - `menu.js`: a korosztályok és a menü állapotgépe.
 - `animal-friends.js`: farmfeladatok, válaszok és jutalmak.
-- `farm-ui.js`: animált farmjelenetek és hangvezérlés.
+- orest-adventure.js: erdei feladatok és játékállapot.
+- orest-ui.js: erdei játékképernyő és vezérlés.
+- arm-ui.js: animált farmjelenetek és hangvezérlés.
 - `farm-bg-1.js`–`farm-bg-4.js`: saját generált, helyben tárolt farmháttér.
 - `animal-media.js`: beágyazott illusztrációk és hangfelvételek.
 - `tests/menu.test.js`: menünavigációs tesztek.
@@ -78,3 +87,4 @@ A gombok sorrendje és WebHID jelentésformátuma a saját [BuzzQuiz](https://gi
 | 10 | Tesztelés és kiadás |
 
 A legkisebbeknél nincs olvasás, időnyomás vagy pontlevonás. A feladatokhoz szükséges hangok már a megfelelő játék sprintjében elkészülnek. A végső cél a Buzz kontrollerrel végigjátszható játékgyűjtemény.
+
