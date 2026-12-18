@@ -19,11 +19,19 @@ test('each color selects a world; red confirms and returns',()=>{
     assert.deepEqual(transition(state,{type:'home'}),initial());
   }
 });
-test('unselected red launches frog race, but other players do not navigate',()=>{
-  assert.deepEqual(input(initial(),'red'),{screen:'frog',selected:null});
+test('unselected red opens arcade selection, but other players do not navigate',()=>{
+  const arcade=input(initial(),'red');
+  assert.deepEqual(arcade,{screen:'arcade',selected:null});
   assert.deepEqual(input(initial(),'red',1),initial());
   assert.deepEqual(transition(initial(),{type:'frog'}),{screen:'frog',selected:null});
-  const frog=input(initial(),'red');
+  const frog=input(arcade,'blue');
+  assert.deepEqual(frog,{screen:'frog',selected:null});
+  const meteor=input(arcade,'orange');
+  assert.deepEqual(meteor,{screen:'meteor',selected:null});
+  assert.deepEqual(input(arcade,'red'),initial());
+  assert.equal(input(arcade,'orange',1),arcade);
+  assert.deepEqual(transition(initial(),{type:'meteor'}),meteor);
+  for(const color of ['blue','orange','green','yellow','red'])assert.equal(input(meteor,color),meteor);
   for(const color of ['blue','orange','green','yellow','red'])assert.equal(input(frog,color),frog);
   assert.deepEqual(transition(frog,{type:'home'}),initial());
   assert.deepEqual(input(input(initial(),'green'),'green'),initial());
