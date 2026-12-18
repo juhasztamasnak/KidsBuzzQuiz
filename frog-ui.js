@@ -110,12 +110,9 @@
         canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
       }
       ctx.setTransform(dpr,0,0,dpr,0,0);background(w,h,t);
-      const n=race?.players.length??count(),left=Math.min(34,w*.045),lane=(w-2*left)/n;
-      // Scale with the actual board, not a fixed desktop pixel cap. Zig-zag the large pads to preserve separation.
-      const radius=Math.min(lane*.27,h*.084),s=Math.max(.4,radius/25);
-      const yAt=step=>h*(.91-.765*step/api.STEPS);
-      const sway=Math.min(lane*.16,radius*.92);
-      const xAt=(i,step)=>left+lane*(i+.5)+(step===0?0:(step%2?1:-1)*sway);
+      const n=race?.players.length??count();
+      const course=api.courseLayout(w,h,n),{left,lane,radius,frogScale:s}=course;
+      const point=(i,step)=>course.position(i,step);
       for(let i=0;i<n;i++){
         if(i>0){ctx.setLineDash([5,9]);line(left+lane*i,h*.12,left+lane*i,h*.98,'#e8fff168',1.5);ctx.setLineDash([]);}
         const p=race?.players[i]??{step:0,action:null,readyAt:0,flies:0,caught:[],finishAt:null};
@@ -123,30 +120,47 @@
         const jumping=action?.type==='jump'&&age<api.JUMP;
         const fraction=jumping?clamp(age/api.JUMP,0,1):1;
         const eased=reduced()?1:1-Math.pow(1-fraction,2);
-        // Keep the entire route visible; a bright ring identifies the next target.
-        ellipse(xAt(i,0),yAt(0),radius, radius*.55,'#8ebc68','#387851',3);
+        // Connect the whole 24-pad winding course underneath the leaves.
+        ctx.setLineDash([Math.max(3,radius*.14),Math.max(4,radius*.17)]);
+        ctx.beginPath();
+        const start=point(i,0);ctx.moveTo(start.x,start.y);
+        for(let step=1;step<=api.STEPS;step++){const q=point(i,step);ctx.lineTo(q.x,q.y);}
+        ctx.strokeStyle='#e7fff3ab';ctx.lineWidth=Math.max(2,radius*.075);ctx.stroke();ctx.setLineDash([]);
+        ellipse(start.x,start.y,radius,radius*.55,'#8ebc68','#387851',3);
+        // Draw non-targets first to keep the highlighted next leaf clear.
+        const targetStep=p.step+1;
         for(let step=1;step<=api.STEPS;step++){
-          const color=race?.route[step-1]??api.colors[(step-1)%4];
-          pad(xAt(i,step),yAt(step),radius,color,Boolean(race)&&step===p.step+1&&!jumping,p.step>=step,t);
+          if(step===targetStep&&!jumping)continue;
+          const q=point(i,step),color=race?.route[step-1]??api.colors[(step-1)%4];
+          pad(q.x,q.y,radius,color,false,p.step>=step,t);
         }
-        const from=jumping?p.step-1:p.step;
-        const x=xAt(i,from)+(xAt(i,p.step)-xAt(i,from))*eased;
-        const y=yAt(from)+(yAt(p.step)-yAt(from))*eased;
-        const bounce=jumping&&!reduced()?Math.sin(fraction*Math.PI)*h*.055:0;
+        if(targetStep<=api.STEPS&&!jumping){
+          const q=point(i,targetStep);
+          pad(q.x,q.y,radius,race?.route[targetStep-1]??api.colors[(targetStep-1)%4],Boolean(race),false,t);
+        }
+        const from=point(i,jumping?p.step-1:p.step),to=point(i,p.step);
+        const x=from.x+(to.x-from.x)*eased,y=from.y+(to.y-from.y)*eased;
+        const bounce=jumping&&!reduced()?Math.sin(fraction*Math.PI)*Math.min(h*.04,radius*.65):0;
         if(jumping&&!reduced())ellipse(x,y+5,radius*.65,radius*.34,null,'#eafff39e',2);
         const fy=y-bounce-radius*.32;
+        const bug=course.mosquito(i,p.step),{x:bugX,y:bugY,halo}=bug;
         const center=left+lane*(i+.5),bugDirection=x>=center?-1:1;
-        const bugX=clamp(x+bugDirection*radius*1.65,left+lane*i+radius*.55,left+lane*(i+1)-radius*.55),bugY=y-radius*.50;
         if(!jumping&&race&&api.hasFly(p)&&t>=p.readyAt){
-          const bob=reduced()?0:Math.sin(t/140)*3;
-          ellipse(bugX,bugY,12*s,12*s,'#fff3bbaa','#e9fcbe',1.5);
-          fly(bugX,bugY+bob,s,t);ellipse(bugX,bugY+17*s,7*s,7*s,paint.red,'#fff',1.7);
+          // A separate bright, pulsating marker highlights the mosquito in open water.
+          const bob=reduced()?0:Math.sin(t/140)*halo*.06;
+          const ring=halo*(1.12+(reduced()?0:.10*Math.sin(t/150)));
+          ellipse(bugX,bugY,ring,ring,null,'#fff9c8',Math.max(2,halo*.10));
+          ellipse(bugX,bugY,halo,halo,'#fff7bd','#bf294d',Math.max(2.5,halo*.10));
+          fly(bugX,bugY+bob,halo/11.5,t);
+          const badge=halo*.34;
+          ellipse(bugX+halo*.72,bugY+halo*.72,badge,badge,paint.red,'#fff',2);
+          label('!',bugX+halo*.72,bugY+halo*.72,badge*1.5,'#fff',900);
         }
         frog(x,fy,s,i,bounce*.15);
         if(action?.type==='catch'&&age<api.TONGUE){
           const length=reduced()?1:Math.sin(Math.PI*clamp(age/api.TONGUE,0,1));
           line(x,fy-2*s,x+(bugX-x)*length,fy+(bugY-fy)*length,'#f45c86',5*s);
-          label('+★',bugX,bugY-19*s,Math.max(14,19*s),'#fff9c1',900);
+          label('+★',bugX,bugY,Math.max(20,halo*1.4),'#fff9c1',900);
         }
         if(action?.type==='retry'&&age<api.RETRY)label('↻',x,y-radius*1.9,22*s,'#fff9c1',900);
         if(p.finishAt!==null&&p.finishAt<=t){
@@ -175,7 +189,7 @@
         target.className='frog-target'+(ready&&color?' target-'+color:'');
         target.textContent=landed?'✓ '+landed.rank+'. hely':state==='countdown'?'Készülj!':jumping?'Ugrás…':color?marks[color]+' '+api.names[color]:'Cél!';
         card.querySelector('.frog-steps').textContent=p.step+'/'+api.STEPS;
-        bonus.textContent='★ '+p.flies+'/2';
+        bonus.textContent='★ '+p.flies+'/'+api.FLY_COUNT;
         for(const button of card.querySelectorAll('button')){
           button.disabled=!ready||(button.dataset.color==='red'&&!api.hasFly(p));
           button.classList.toggle('fly-ready',ready&&button.dataset.color==='red'&&api.hasFly(p));
@@ -183,7 +197,7 @@
       });
       if(state==='finished'){
         if(finishSeen===null)finishSeen=t;
-        $('frog-results').replaceChildren(...arrived.map(r=>el('li',r.rank===1?'winner':'',r.rank+'. hely – '+(r.player+1)+'. játékos · ★ '+r.flies+'/2')));
+        $('frog-results').replaceChildren(...arrived.map(r=>el('li',r.rank===1?'winner':'',r.rank+'. hely – '+(r.player+1)+'. játékos · ★ '+r.flies+'/'+api.FLY_COUNT)));
         $('frog-result-title').textContent=race.players.length===1?'Sikerült!':winners.length>1?'Döntetlen!':(winners[0].player+1)+'. játékos nyert!';
         $('frog-finish').hidden=false;
       }
@@ -207,7 +221,7 @@
       for(let i=0;i<race.players.length;i++){
         const card=el('article','frog-player');
         card.style.setProperty('--frog-player',frogs[i]);
-        const header=el('div','frog-player-heading');header.append(el('strong','',(i+1)+'. játékos'),el('span','frog-steps','0/8'),el('span','frog-bonus','★ 0/2'));
+        const header=el('div','frog-player-heading');header.append(el('strong','',(i+1)+'. játékos'),el('span','frog-steps','0/'+api.STEPS),el('span','frog-bonus','★ 0/'+api.FLY_COUNT));
         const target=el('div','frog-target','Készülj!');const buttons=el('div','frog-buttons');
         [...api.colors,'red'].forEach((color,k)=>{
           const b=el('button','frog-key key-'+color);b.type='button';b.dataset.color=color;

@@ -32,6 +32,7 @@ test('UI draws the pond, coordinates two mouse/keyboard players, handles pause, 
   assert.equal($('frog-intro').hidden,false);
   $('frog-start').onclick();assert.equal($('frog-controls').children.length,2);
   assert.equal($('frog-countdown').textContent,'3');assert.ok(draws.includes('C É L'));
+  assert.equal(radii.length,api.STEPS*2,'draws all 24 leaves for both players');
   const smallPad=Math.max(...radii),smallFrog=Math.max(...frogScales);
   radii.length=0;frogScales.length=0;width=1920;height=850;advance(0);
   assert.ok(Math.max(...radii)>smallPad*1.6,'pads scale with larger viewport');
@@ -43,16 +44,17 @@ test('UI draws the pond, coordinates two mouse/keyboard players, handles pause, 
   assert.ok(buttons(0).every(b=>b.disabled));
   advance(3000);assert.equal(target(0).textContent,'● Kék');
   buttons(0)[0].onclick();assert.equal(target(0).textContent,'Ugrás…');
-  assert.equal(player(1).querySelector('.frog-steps').textContent,'0/8');
+  assert.equal(player(1).querySelector('.frog-steps').textContent,'0/'+api.STEPS);
   ui.input({player:1,color:'blue'});
-  advance(api.JUMP);buttons(0)[0].onclick();ui.input({player:1,color:'blue'});
-  advance(api.JUMP);assert.equal(buttons(0)[4].disabled,false);
-  buttons(0)[4].onclick();assert.equal(player(0).querySelector('.frog-bonus').textContent,'★ 1/2');
+  advance(api.JUMP);
+  for(let i=1;i<api.mosquitoes[0];i++){buttons(0)[0].onclick();ui.input({player:1,color:'blue'});advance(api.JUMP);}
+  assert.equal(buttons(0)[4].disabled,false);assert.ok(draws.includes('!'),'visible red mosquito marker');
+  buttons(0)[4].onclick();assert.equal(player(0).querySelector('.frog-bonus').textContent,'★ 1/'+api.FLY_COUNT);
   assert.equal(buttons(0)[4].disabled,true);
   ui.pause();assert.equal(frames.size,0);advance(10000);ui.input({player:0,color:'blue'});
-  assert.equal(player(0).querySelector('.frog-steps').textContent,'2/8');
+  assert.equal(player(0).querySelector('.frog-steps').textContent,api.mosquitoes[0]+'/'+api.STEPS);
   ui.resume();
-  for(let i=2;i<api.STEPS;i++){ui.input({player:0,color:'blue'});ui.input({player:1,color:'blue'});advance(api.JUMP+20);}
+  for(let i=api.mosquitoes[0];i<api.STEPS;i++){ui.input({player:0,color:'blue'});ui.input({player:1,color:'blue'});advance(api.JUMP+20);}
   assert.equal($('frog-finish').hidden,false);assert.equal($('frog-result-title').textContent,'Döntetlen!');
   assert.equal($('frog-results').children.length,2);
   advance(700);ui.input({player:0,color:'red'});
