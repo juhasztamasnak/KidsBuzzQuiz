@@ -19,8 +19,14 @@ test('each color selects a world; red confirms and returns',()=>{
     assert.deepEqual(transition(state,{type:'home'}),initial());
   }
 });
-test('red without selection and other players do not navigate',()=>{
-  assert.deepEqual(input(initial(),'red'),initial());
+test('unselected red launches frog race, but other players do not navigate',()=>{
+  assert.deepEqual(input(initial(),'red'),{screen:'frog',selected:null});
+  assert.deepEqual(input(initial(),'red',1),initial());
+  assert.deepEqual(transition(initial(),{type:'frog'}),{screen:'frog',selected:null});
+  const frog=input(initial(),'red');
+  for(const color of ['blue','orange','green','yellow','red'])assert.equal(input(frog,color),frog);
+  assert.deepEqual(transition(frog,{type:'home'}),initial());
+  assert.deepEqual(input(input(initial(),'green'),'green'),initial());
   assert.deepEqual(input(initial(),'blue',1),initial());
   assert.deepEqual(input(input(initial(),'green'),'red',2),{screen:'home',selected:'animal-detectives'});
 });

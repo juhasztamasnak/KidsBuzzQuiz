@@ -10,16 +10,17 @@
   function transition(state,action){
     if(action.type==='home')return initial();
     if(action.type==='setup')return {...state,screen:'setup'};
-    if(state.screen==='setup'||state.screen==='animals'||state.screen==='forest'||state.screen==='detectives'||state.screen==='junior')return state;
+    if(action.type==='frog'&&state.screen==='home')return {screen:'frog',selected:null};
+    if(state.screen==='setup'||state.screen==='animals'||state.screen==='forest'||state.screen==='detectives'||state.screen==='junior'||state.screen==='frog')return state;
     if(action.type==='select'&&state.screen==='home'&&worlds.some(w=>w.id===action.id))return {...state,selected:action.id};
     if(action.type==='confirm'){
       if(state.screen==='preview')return initial();
       if(state.screen==='home'&&state.selected)return {...state,screen:state.selected==='animal-friends'?'animals':state.selected==='forest-adventure'?'forest':state.selected==='animal-detectives'?'detectives':'junior'};
     }
     if(action.type==='input'&&action.player===0){
-      if(action.color==='red')return transition(state,{type:'confirm'});
+      if(action.color==='red')return transition(state,{type:state.screen==='home'&&!state.selected?'frog':'confirm'});
       const world=worlds.find(w=>w.color===action.color);
-      if(world)return transition(state,{type:'select',id:world.id});
+      if(world)return state.screen==='home'&&state.selected===world.id?initial():transition(state,{type:'select',id:world.id});
     }
     return state;
   }
