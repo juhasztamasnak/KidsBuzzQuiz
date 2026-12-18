@@ -13,10 +13,9 @@ test('each color selects a world; red confirms and returns',()=>{
   for(const world of worlds){
     let state=input(initial(),world.color);
     assert.deepEqual(state,{screen:'home',selected:world.id});
-    state=input(state,'red');assert.deepEqual(state,{screen:world.id==='animal-friends'?'animals':world.id==='forest-adventure'?'forest':world.id==='animal-detectives'?'detectives':'preview',selected:world.id});
+    state=input(state,'red');assert.deepEqual(state,{screen:world.id==='animal-friends'?'animals':world.id==='forest-adventure'?'forest':world.id==='animal-detectives'?'detectives':'junior',selected:world.id});
     assert.deepEqual(input(state,'blue'),state);
-    if(['animal-friends','forest-adventure','animal-detectives'].includes(world.id))assert.deepEqual(input(state,'red'),state);
-    else assert.deepEqual(input(state,'red'),initial());
+    assert.deepEqual(input(state,'red'),state);
     assert.deepEqual(transition(state,{type:'home'}),initial());
   }
 });
