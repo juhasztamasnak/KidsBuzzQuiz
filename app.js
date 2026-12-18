@@ -63,6 +63,7 @@ function onPress(event,source){
   if(menu.screen==='junior'){junior.input(event);return;}
   if(menu.screen==='frog'){frog.input(event);return;}
   if(menu.screen==='meteor'){meteor.input(event);return;}
+  if(menu.screen==='safari'){safari.input(event);return;}
   if(menu.screen!=='setup'){
     navigate({type:'input',...event});return;
   }
@@ -141,7 +142,7 @@ function poll(){
   renderStatus();requestAnimationFrame(poll);
 }
 window.addEventListener('pagehide',()=>{if(lights.device)void lights.device.sendReport(0,new Uint8Array(7)).catch(()=>{});});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){flashes.clear();void lights.clear();farm.stopAudio();forest.stopAudio();detectives.stopAudio();junior.stopAudio();frog.pause();meteor.pause();}else if(menu.screen==='frog'){frog.resume();}else if(menu.screen==='meteor'){meteor.resume();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){flashes.clear();void lights.clear();farm.stopAudio();forest.stopAudio();detectives.stopAudio();junior.stopAudio();frog.pause();meteor.pause();safari.pause();}else if(menu.screen==='frog'){frog.resume();}else if(menu.screen==='meteor'){meteor.resume();}else if(menu.screen==='safari'){safari.resume();}});
 function navigate(action){
   const previous=menu;
   menu=KidsMenu.transition(menu,action);
@@ -159,10 +160,12 @@ function navigate(action){
   if(previous.screen!=='frog'&&menu.screen==='frog')frog.reset();
   if(previous.screen==='meteor'&&menu.screen!=='meteor')meteor.stop();
   if(previous.screen!=='meteor'&&menu.screen==='meteor')meteor.reset();
+  if(previous.screen==='safari'&&menu.screen!=='safari')safari.stop();
+  if(previous.screen!=='safari'&&menu.screen==='safari')safari.reset();
   renderMenu(previous.screen!==menu.screen);
 }
 function renderMenu(focus=false){
-  for(const screen of ['home','preview','setup','animals','forest','detectives','junior','frog','arcade','meteor'])$(screen+'-screen').hidden=menu.screen!==screen;
+  for(const screen of ['home','preview','setup','animals','forest','detectives','junior','frog','arcade','meteor','safari'])$(screen+'-screen').hidden=menu.screen!==screen;
   $('open-setup').hidden=menu.screen==='setup';
   const world=KidsMenu.worlds.find(w=>w.id===menu.selected);
   for(const card of $('worlds').children){
@@ -186,6 +189,7 @@ function renderMenu(focus=false){
     else if(menu.screen==='junior')document.getElementById('junior-title').focus();
     else if(menu.screen==='frog')$('frog-title').focus();
     else if(menu.screen==='meteor')$('meteor-title').focus();
+    else if(menu.screen==='safari')$('safari-title').focus();
     else if(menu.screen==='arcade')$('arcade-title').focus();
     else if(menu.screen==='detectives')$('detective-title').focus();
     else $('worlds').firstElementChild?.focus();
@@ -208,6 +212,8 @@ function buildMenu(){
   $('meteor-launch').addEventListener('click',()=>navigate({type:'meteor'}));
   $('arcade-frog').addEventListener('click',()=>navigate({type:'frog'}));
   $('arcade-meteor').addEventListener('click',()=>navigate({type:'meteor'}));
+  $('safari-launch').addEventListener('click',()=>navigate({type:'safari'}));
+  $('arcade-safari').addEventListener('click',()=>navigate({type:'safari'}));
   $('arcade-back').addEventListener('click',()=>navigate({type:'home'}));
   $('confirm-world').addEventListener('click',()=>navigate({type:'input',player:0,color:'red'}));
   $('preview-back').addEventListener('click',()=>navigate({type:'home'}));
@@ -226,5 +232,6 @@ const detectives=DetectiveUI.create({count,onHome:()=>navigate({type:'home'})});
 const junior=JuniorUI.create({count,onHome:()=>navigate({type:'home'})});
 const frog=FrogUI.create({count,setCount:n=>{$('count').value=String(n);resetTest();renderStatus();},onHome:()=>navigate({type:'home'})});
 const meteor=MeteorUI.create({count,setCount:n=>{$('count').value=String(n);resetTest();renderStatus();},onHome:()=>navigate({type:'home'})});
+const safari=SafariUI.create({count,setCount:n=>{$('count').value=String(n);resetTest();renderStatus();},onHome:()=>navigate({type:'home'})});
 buildMenu();renderPlayers();poll();
 
