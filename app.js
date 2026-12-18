@@ -60,6 +60,7 @@ function onPress(event,source){
   if(menu.screen==='animals'){farm.input(event);return;}
   if(menu.screen==='forest'){forest.input(event);return;}
   if(menu.screen==='detectives'){detectives.input(event);return;}
+  if(menu.screen==='junior'){junior.input(event);return;}
   if(menu.screen!=='setup'){
     navigate({type:'input',...event});return;
   }
@@ -138,7 +139,7 @@ function poll(){
   renderStatus();requestAnimationFrame(poll);
 }
 window.addEventListener('pagehide',()=>{if(lights.device)void lights.device.sendReport(0,new Uint8Array(7)).catch(()=>{});});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){flashes.clear();void lights.clear();farm.stopAudio();forest.stopAudio();detectives.stopAudio();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){flashes.clear();void lights.clear();farm.stopAudio();forest.stopAudio();detectives.stopAudio();junior.stopAudio();}});
 function navigate(action){
   const previous=menu;
   menu=KidsMenu.transition(menu,action);
@@ -150,10 +151,12 @@ function navigate(action){
   if(previous.screen!=='forest'&&menu.screen==='forest')forest.reset();
   if(previous.screen==='detectives'&&menu.screen!=='detectives')detectives.stopAudio();
   if(previous.screen!=='detectives'&&menu.screen==='detectives')detectives.reset();
+  if(previous.screen==='junior'&&menu.screen!=='junior')junior.stopAudio();
+  if(previous.screen!=='junior'&&menu.screen==='junior')junior.reset();
   renderMenu(previous.screen!==menu.screen);
 }
 function renderMenu(focus=false){
-  for(const screen of ['home','preview','setup','animals','forest','detectives'])$(screen+'-screen').hidden=menu.screen!==screen;
+  for(const screen of ['home','preview','setup','animals','forest','detectives','junior'])$(screen+'-screen').hidden=menu.screen!==screen;
   $('open-setup').hidden=menu.screen==='setup';
   const world=KidsMenu.worlds.find(w=>w.id===menu.selected);
   for(const card of $('worlds').children){
@@ -173,6 +176,7 @@ function renderMenu(focus=false){
     else if(menu.screen==='setup')$('setup-title').focus();
     else if(menu.screen==='animals')$('animal-title').focus();
     else if(menu.screen==='forest')$('forest-title').focus();
+    else if(menu.screen==='junior')document.getElementById('junior-title').focus();
     else if(menu.screen==='detectives')$('detective-title').focus();
     else $('worlds').firstElementChild?.focus();
   }
@@ -204,5 +208,6 @@ function buildMenu(){
 const farm=FarmUI.create({count,onHome:()=>navigate({type:'home'})});
 const forest=ForestUI.create({count,onHome:()=>navigate({type:'home'})});
 const detectives=DetectiveUI.create({count,onHome:()=>navigate({type:'home'})});
+const junior=JuniorUI.create({count,onHome:()=>navigate({type:'home'})});
 buildMenu();renderPlayers();poll();
 

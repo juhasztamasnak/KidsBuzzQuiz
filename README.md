@@ -2,6 +2,10 @@
 
 Magyar nyelvű, offline PC-s játékgyűjtemény gyerekeknek, PS2 Buzz kontrollerekhez.
 
+## Sprint 6 - Junior felfedezők (7–9 évesek)
+
+A sárga korosztálykártyán egy űrexpedíció indul: tíz véletlenszerűen kiválasztott küldetés 30 kérdésből, öt témában (állatok és természet, tudomány és világűr, logika, matematika, a világ körül). Minden témából két kérdés érkezik; a négy válasz színsorrendje változik. Egy–négy játékos önállóan válaszolhat, nincs időkorlát vagy pontlevonás, a helyes válaszért egyszer jár csillag. Mindenki sikeres válasza után rövid magyarázat jelenik meg, majd a piros Buzz gombbal lehet továbblépni. Magyar felolvasóhang esetén a feladat, a válaszok és a magyarázat is meghallgatható. Offline, egérrel, billentyűzettel és Buzz kontrollerrel működik.
+
 ## Sprint 5 – Állati detektívek (5–7 évesek)
 
 A zöld korosztálykártyán nyolc változó állatos ügy: sorrendmemória és eltűnt állat, két képi nyom, összeadás, kivonás, két mintafelismerés és kakukktojás. A memóriafeladatoknál a piros Buzz gombbal a játékosok maguk jelzik, hogy készen állnak. Négy színes válasz, egy-egy csillag minden helyes megoldásért; nincs időkorlát vagy pontlevonás. A játék 1–4 fővel, Buzz kontrollerrel, billentyűzettel és egérrel játszható. A magyar felolvasás telepített magyar beszédhangot igényel. A képek helyi, meglévő farmillusztrációk és emojik.
@@ -31,7 +35,7 @@ A játék a négy korosztály színes főmenüjére indul:
 - Zöld (5–7 év): Állati detektívek
 - Sárga (7–9 év): Junior felfedezők
 
-Az 1. játékos színes gombbal választ, majd a piros Buzz gombbal megerősíti a választást. Az 1–5 billentyűk ugyanígy működnek; egérrel is használható. A bemutató után a piros gomb visszavisz a főmenübe. Az Állatbarátok játék már elérhető; az Erdei kaland is elérhető; az Állati detektívek is elérhető; a Junior felfedezők a 6. sprintben készül el.
+Az 1. játékos színes gombbal választ, majd a piros Buzz gombbal megerősíti a választást. Az 1–5 billentyűk ugyanígy működnek; egérrel is használható. A bemutató után a piros gomb visszavisz a főmenübe. Az Állatbarátok játék már elérhető; az Erdei kaland is elérhető; az Állati detektívek is elérhető; a Junior felfedezők is elérhető.
 
 A korábbi kalibrálás és gombteszt a **Kontroller beállítása** gomb mögött található. A mentett beállítás megmarad.
 

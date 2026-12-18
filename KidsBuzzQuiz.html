@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KidsBuzzQuiz – Játékok</title>
 <link rel="stylesheet" href="style.css">
-<script src="buzz.js" defer></script><script src="menu.js" defer></script><script src="animal-friends.js" defer></script><script src="animal-media.js" defer></script><script src="farm-bg-1.js" defer></script><script src="farm-bg-2.js" defer></script><script src="farm-bg-3.js" defer></script><script src="farm-bg-4.js" defer></script><script src="farm-ui.js" defer></script><script src="forest-adventure.js" defer></script><script src="forest-ui.js" defer></script><script src="animal-detectives.js" defer></script><script src="detective-ui.js" defer></script><script src="app.js" defer></script>
+<script src="buzz.js" defer></script><script src="menu.js" defer></script><script src="animal-friends.js" defer></script><script src="animal-media.js" defer></script><script src="farm-bg-1.js" defer></script><script src="farm-bg-2.js" defer></script><script src="farm-bg-3.js" defer></script><script src="farm-bg-4.js" defer></script><script src="farm-ui.js" defer></script><script src="forest-adventure.js" defer></script><script src="forest-ui.js" defer></script><script src="animal-detectives.js" defer></script><script src="detective-ui.js" defer></script><script src="junior-explorers.js" defer></script><script src="junior-ui.js" defer></script><script src="app.js" defer></script>
 </head>
 <body>
 <main>
@@ -85,6 +85,22 @@
 <p id="detective-audio-note" role="status" hidden>Magyar felolvasóhang nem érhető el. Kérj segítséget egy felnőttől!</p></div>
 <div id="detective-finish" class="detective-intro" hidden><div class="detective-mascot" aria-hidden="true">🏆 🕵️</div><h3>Minden ügyet megoldottatok!</h3><div id="detective-results"></div><button id="detective-replay" class="detective-red">🔴 Új nyomozás</button></div>
 </div></section>
+<section id="junior-screen" hidden aria-labelledby="junior-title">
+  <div class="junior-stage">
+    <div class="junior-top"><h2 id="junior-title" tabindex="-1">🚀 Junior felfedezők</h2><button id="junior-home" class="junior-round" aria-label="Vissza a főmenübe">🏠</button></div>
+    <div id="junior-intro" class="junior-intro"><div class="junior-mascot" aria-hidden="true">🪐 🚀 🌎</div><h3>Indul az expedíció!</h3><p>Tíz küldetés vár az állatvilágtól az űrig. Gyűjtsetek csillagokat!</p><button id="junior-start" class="junior-red">🔴 Indulás!</button></div>
+    <div id="junior-play" hidden>
+      <div id="junior-progress" aria-label="Küldetések"></div>
+      <div class="junior-mission"><div class="junior-task"><div id="junior-category" class="junior-category"></div><h3 id="junior-prompt"></h3></div><button id="junior-speak" class="junior-round" aria-label="Feladat vagy magyarázat felolvasása">🔊</button><div id="junior-visual" class="junior-visual"></div></div>
+      <div id="junior-choices" class="junior-choices" aria-label="Színes Buzz válaszok"></div>
+      <p id="junior-explanation" hidden></p>
+      <div class="junior-footer"><div id="junior-players"></div><p id="junior-feedback" role="status"></p><button id="junior-next" class="junior-red" hidden>🔴 Tovább</button></div>
+      <p id="junior-audio-note" role="status" hidden>Magyar felolvasóhang nem érhető el.</p>
+    </div>
+    <div id="junior-finish" class="junior-intro" hidden><div class="junior-mascot" aria-hidden="true">🏆 🌟</div><h3>Küldetés teljesítve!</h3><div id="junior-results"></div><button id="junior-replay" class="junior-red">🔴 Új expedíció</button></div>
+  </div>
+</section>
+
 <section id="setup-screen" hidden aria-labelledby="setup-title">
 <div class="intro"><div><h2 id="setup-title" tabindex="-1">Próbáljuk ki a Buzz gombokat!</h2><p>Csatlakoztasd a kontrollert, állítsd be a gombokat, és nyomd meg őket.</p></div><button id="setup-back" class="secondary">← Főmenü</button></div>
 <section class="setup" aria-label="Kontroller beállítás">
