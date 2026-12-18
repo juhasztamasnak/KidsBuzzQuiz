@@ -25,14 +25,16 @@ test('UI draws the pond, coordinates two mouse/keyboard players, handles pause, 
   }
   const document={createElement:tag=>new MockElement(tag),getElementById:id=>{if(!elements.has(id))elements.set(id,new MockElement('div'));return elements.get(id);}};
   const $=document.getElementById;
-  const context={document,FrogRace:{...api,newRace:(n,r,at)=>api.newRace(n,()=>0,at)},KidsBuzz,performance:{now:()=>t},requestAnimationFrame:cb=>{frames.set(++frameId,cb);return frameId;},cancelAnimationFrame:id=>frames.delete(id)};
+  const context={document,FrogRace:{...api,newRace:(n,r,at,courseId)=>api.newRace(n,()=>0,at,courseId)},KidsBuzz,performance:{now:()=>t},requestAnimationFrame:cb=>{frames.set(++frameId,cb);return frameId;},cancelAnimationFrame:id=>frames.delete(id)};
   vm.runInNewContext(fs.readFileSync(require.resolve('../frog-ui'),'utf8'),context);
   const ui=context.FrogUI.create({count:()=>count,setCount:n=>count=n,onHome:()=>{home=true;}});
   function advance(ms){t+=ms;const callbacks=[...frames.values()];frames.clear();callbacks.forEach(cb=>cb());}
   assert.equal($('frog-intro').hidden,false);
+  $('frog-course').value='bay';
   $('frog-start').onclick();assert.equal($('frog-controls').children.length,2);
+  assert.ok($('frog-title').textContent.includes('Nádas öböl'));
   assert.equal($('frog-countdown').textContent,'3');assert.ok(draws.includes('C É L'));
-  assert.equal(radii.length,api.STEPS*2,'draws all 24 leaves for both players');
+  assert.equal(radii.length,api.STEPS*2,'draws all 18 leaves for both players');
   const smallPad=Math.max(...radii),smallFrog=Math.max(...frogScales);
   radii.length=0;frogScales.length=0;width=1920;height=850;advance(0);
   assert.ok(Math.max(...radii)>smallPad*1.6,'pads scale with larger viewport');
@@ -60,6 +62,8 @@ test('UI draws the pond, coordinates two mouse/keyboard players, handles pause, 
   advance(700);ui.input({player:0,color:'red'});
   assert.equal($('frog-intro').hidden,false);assert.equal(frames.size,0);
   $('frog-count').value='4';$('frog-count').onchange();assert.equal(count,4);
+  $('frog-course').value='swirl';
   $('frog-start').onclick();assert.equal($('frog-controls').children.length,4);
+  assert.ok($('frog-title').textContent.includes('Tavi örvény'));
   $('frog-home').onclick();assert.equal(home,true);ui.stop();assert.equal(frames.size,0);
 });

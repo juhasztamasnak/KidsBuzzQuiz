@@ -12,7 +12,7 @@
   function create({count,setCount,onHome}){
     const canvas=$('frog-pond'),ctx=canvas.getContext('2d'),controls=$('frog-controls'),status=$('frog-status');
     const reduced=()=>root.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    let race=null,frame=0,pausedAt=null,pausedTime=0,finishSeen=null,signature='',audio=null;
+    let race=null,frame=0,pausedAt=null,pausedTime=0,finishSeen=null,signature='',audio=null,layoutCache=null;
     const now=()=> (pausedAt??performance.now())-pausedTime;
     function ellipse(x,y,rx,ry,fill,stroke,width=1,angle=0){
       ctx.beginPath();ctx.ellipse(x,y,rx,ry,angle,0,Math.PI*2);
@@ -111,7 +111,9 @@
       }
       ctx.setTransform(dpr,0,0,dpr,0,0);background(w,h,t);
       const n=race?.players.length??count();
-      const course=api.courseLayout(w,h,n),{left,lane,radius,frogScale:s}=course;
+      const layoutKey=[w,h,n,race?.courseId].join('|');
+      if(layoutCache?.key!==layoutKey)layoutCache={key:layoutKey,course:api.courseLayout(w,h,n,race?.courseId)};
+      const course=layoutCache.course,{left,lane,radius,frogScale:s}=course;
       const point=(i,step)=>course.position(i,step);
       for(let i=0;i<n;i++){
         if(i>0){ctx.setLineDash([5,9]);line(left+lane*i,h*.12,left+lane*i,h*.98,'#e8fff168',1.5);ctx.setLineDash([]);}
@@ -120,11 +122,15 @@
         const jumping=action?.type==='jump'&&age<api.JUMP;
         const fraction=jumping?clamp(age/api.JUMP,0,1):1;
         const eased=reduced()?1:1-Math.pow(1-fraction,2);
-        // Connect the whole 24-pad winding course underneath the leaves.
+        // Smooth curves guide players through the organically scattered leaves.
         ctx.setLineDash([Math.max(3,radius*.14),Math.max(4,radius*.17)]);
         ctx.beginPath();
         const start=point(i,0);ctx.moveTo(start.x,start.y);
-        for(let step=1;step<=api.STEPS;step++){const q=point(i,step);ctx.lineTo(q.x,q.y);}
+        for(let step=1;step<=api.STEPS;step++){
+          const a=point(i,Math.max(0,step-2)),b=point(i,step-1),c=point(i,step),d=point(i,Math.min(api.STEPS,step+1));
+          const tension=.15;
+          ctx.bezierCurveTo(b.x+(c.x-a.x)*tension,b.y+(c.y-a.y)*tension,c.x-(d.x-b.x)*tension,c.y-(d.y-b.y)*tension,c.x,c.y);
+        }
         ctx.strokeStyle='#e7fff3ab';ctx.lineWidth=Math.max(2,radius*.075);ctx.stroke();ctx.setLineDash([]);
         ellipse(start.x,start.y,radius,radius*.55,'#8ebc68','#387851',3);
         // Draw non-targets first to keep the highlighted next leaf clear.
@@ -143,7 +149,8 @@
         const bounce=jumping&&!reduced()?Math.sin(fraction*Math.PI)*Math.min(h*.04,radius*.65):0;
         if(jumping&&!reduced())ellipse(x,y+5,radius*.65,radius*.34,null,'#eafff39e',2);
         const fy=y-bounce-radius*.32;
-        const bug=course.mosquito(i,p.step),{x:bugX,y:bugY,halo}=bug;
+        const bug=api.mosquitoes.includes(p.step)?course.mosquito(i,p.step):{x,y,halo:radius*.7};
+        const {x:bugX,y:bugY,halo}=bug;
         const center=left+lane*(i+.5),bugDirection=x>=center?-1:1;
         if(!jumping&&race&&api.hasFly(p)&&t>=p.readyAt){
           // A separate bright, pulsating marker highlights the mosquito in open water.
@@ -235,7 +242,8 @@
     function start(){
       if(race)return;
       unlockAudio();pausedTime=0;pausedAt=null;finishSeen=null;signature='';
-      race=api.newRace(count(),Math.random,now());buildControls();
+      race=api.newRace(count(),Math.random,now(),$('frog-course').value);
+      $('frog-title').textContent='🐸 Békaugrás – '+api.courses.find(c=>c.id===race.courseId).name;buildControls();
       $('frog-intro').hidden=true;$('frog-play').hidden=false;$('frog-finish').hidden=true;tick();
     }
     function stop(){
@@ -243,7 +251,7 @@
       if(audio?.state==='running')void audio.suspend().catch(()=>{});
     }
     function reset(){
-      stop();$('frog-count').value=String(count());$('frog-intro').hidden=false;$('frog-play').hidden=true;$('frog-finish').hidden=true;$('frog-countdown').hidden=true;
+      stop();$('frog-title').textContent='🐸 Békaugrás';$('frog-count').value=String(count());$('frog-intro').hidden=false;$('frog-play').hidden=true;$('frog-finish').hidden=true;$('frog-countdown').hidden=true;
     }
     function input({player,color}){
       if(!race){if(player===0&&color==='red')start();return;}

@@ -6,9 +6,9 @@ Magyar nyelvű, offline PC-s játékgyűjtemény gyerekeknek, PS2 Buzz kontrolle
 
 A főmenüben külön zöld békakártya indítja a gyorsasági minijátékot. Ha nincs kiválasztva másik kaland, az első játékos piros Buzz gombja is megnyitja. A kiválasztott korosztály színes gombjának ismételt megnyomásával törölhető a választás.
 
-- Egy-négy játékos, közös három másodperces rajt és azonos, véletlen 24 leveles színsor. A teljes kanyargós, kígyózó útvonal egyszerre látható, a cél a tó túlsó partja.
+- Egy-négy játékos, közös három másodperces rajt és azonos, véletlen 18 leveles színsor. Három különböző, hullámos pálya (Hullámzó patak, Nádas öböl, Tavi örvény) közül választhatunk, vagy véletlenszerűen kapunk egyet. A teljes útvonal egyszerre látható, a cél a tó túlsó partja.
 - A következő levelet világos kör jelöli, a színekhez külön formák is tartoznak. A megfelelő gomb animált ugrást indít, tévesztéskor nincs visszaesés vagy pontlevonás, csak rövid újrapróbálkozási várakozás.
-- A 4., 9., 16. és 21. ugrás után feltűnő, világos-piros jelöléssel szúnyog jelenik meg a békától távolabb, a pálya másik oldalán. A piros Buzz elkapja, és külön bónuszcsillagot ad. A bónusz nem befolyásolja a befutási sorrendet, és kihagyható.
+- A 4., 8., 12. és 16. ugrás után feltűnő, világos-piros jelöléssel szúnyog jelenik meg a békától távolabb, a pálya másik oldalán. A piros Buzz elkapja, és külön bónuszcsillagot ad. A bónusz nem befolyásolja a befutási sorrendet, és kihagyható.
 - Az első célba érő nyer; a többiek is végigjátszhatják. A 16 ms-on belüli befutások döntetlent érnek. Az eredmény után az első játékos piros Buzz gombjával új verseny indítható.
 - Működik egérrel, a megszokott billentyűkiosztással és a meglévő Buzz-integrációval. A Canvas-grafika és a rövid szintetizált hangeffektek teljesen helyiek. A játék szünetel, ha a böngészőfül nem látható.
 
