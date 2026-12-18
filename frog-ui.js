@@ -39,7 +39,7 @@
         line(0,0,Math.cos(a)*r*.83,Math.sin(a)*r*.83,'#ffffff45',2.4);
       }
       ctx.restore();
-      if(!passed)label(marks[color],x-3,y,r*.76,color==='yellow'?'#503710':'#fff');
+      if(!passed)label(marks[color],x-3,y,r*.86,color==='yellow'?'#503710':'#fff');
     }
     function flower(x,y,s){
       ellipse(x,y,s*1.35,s*.65,'#429f68','#237a55',1.5);
@@ -72,11 +72,11 @@
       ctx.fillStyle='#b9da7a';ctx.fillRect(0,0,w,h*.085);
       ctx.fillStyle='#9dc85e';ctx.fillRect(0,h*.078,w,h*.013);
       // A clearly marked grassy finish line across all lanes.
-      const box=12;
+      const box=Math.max(12,h*.02);
       for(let i=0;i<Math.ceil(w/box);i++){
-        ctx.fillStyle=i%2?'#fdf8d3':'#347251';ctx.fillRect(i*box,h*.084,box,7);
+        ctx.fillStyle=i%2?'#fdf8d3':'#347251';ctx.fillRect(i*box,h*.084,box,Math.max(7,h*.01));
       }
-      label('C É L',w/2,h*.043,Math.min(18,h*.035),'#2d5939',900);
+      label('C É L',w/2,h*.043,Math.max(14,h*.035),'#2d5939',900);
     }
     function frog(x,y,s,index,bounce=0){
       const body=frogs[index],scarf=scarves[index],stroke='#315b49';
@@ -111,9 +111,11 @@
       }
       ctx.setTransform(dpr,0,0,dpr,0,0);background(w,h,t);
       const n=race?.players.length??count(),left=Math.min(34,w*.045),lane=(w-2*left)/n;
-      const yAt=step=>h*(.91-.81*step/api.STEPS);
-      const xAt=(i,step)=>left+lane*(i+.5)+lane*.16*Math.sin(step*1.75);
-      const radius=Math.min(lane*.23,h*.064,36),s=Math.max(.4,Math.min(radius/29,h*.003));
+      // Scale with the actual board, not a fixed desktop pixel cap. Zig-zag the large pads to preserve separation.
+      const radius=Math.min(lane*.27,h*.084),s=Math.max(.4,radius/25);
+      const yAt=step=>h*(.91-.765*step/api.STEPS);
+      const sway=Math.min(lane*.16,radius*.92);
+      const xAt=(i,step)=>left+lane*(i+.5)+(step===0?0:(step%2?1:-1)*sway);
       for(let i=0;i<n;i++){
         if(i>0){ctx.setLineDash([5,9]);line(left+lane*i,h*.12,left+lane*i,h*.98,'#e8fff168',1.5);ctx.setLineDash([]);}
         const p=race?.players[i]??{step:0,action:null,readyAt:0,flies:0,caught:[],finishAt:null};
@@ -133,7 +135,8 @@
         const bounce=jumping&&!reduced()?Math.sin(fraction*Math.PI)*h*.055:0;
         if(jumping&&!reduced())ellipse(x,y+5,radius*.65,radius*.34,null,'#eafff39e',2);
         const fy=y-bounce-radius*.32;
-        const bugX=x+lane*(i%2?-.31:.31),bugY=y-radius*.50;
+        const center=left+lane*(i+.5),bugDirection=x>=center?-1:1;
+        const bugX=clamp(x+bugDirection*radius*1.65,left+lane*i+radius*.55,left+lane*(i+1)-radius*.55),bugY=y-radius*.50;
         if(!jumping&&race&&api.hasFly(p)&&t>=p.readyAt){
           const bob=reduced()?0:Math.sin(t/140)*3;
           ellipse(bugX,bugY,12*s,12*s,'#fff3bbaa','#e9fcbe',1.5);
@@ -148,7 +151,7 @@
         if(action?.type==='retry'&&age<api.RETRY)label('↻',x,y-radius*1.9,22*s,'#fff9c1',900);
         if(p.finishAt!==null&&p.finishAt<=t){
           const result=api.standings(race,t).find(r=>r.player===i);
-          label(result.rank===1?'🏆':'✓',x,y-radius*1.1,Math.max(21,27*s),'#fff7b2');
+          label(result.rank===1?'🏆':'✓',x+bugDirection*radius*1.65,y-radius*.65,Math.max(21,27*s),'#fff7b2');
         }
       }
     }

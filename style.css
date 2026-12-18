@@ -284,3 +284,41 @@
 .frog-cup{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.05}.frog-finish h3{margin:9px 0 5px;font-size:clamp(1.35rem,3vw,2rem);line-height:1.15}.frog-finish ol{list-style:none;padding:0;margin:6px 0 14px;width:100%;display:grid;gap:3px}.frog-finish li{padding:4px 8px;background:#e9f2d5;border-radius:8px;font-weight:750}.frog-finish li.winner{background:#ffe5a0;color:#704d17}
 @media(max-width:650px){.frog-stage{padding:10px 7px 12px;border-radius:20px}.frog-launch{padding:11px 9px;gap:8px}.frog-launch-buzz{font-size:.75rem;padding:6px}.frog-launch-text>span{font-size:.78rem}.frog-rules{gap:7px}.frog-intro{padding:12px 8px}.frog-rule-pads i{width:26px;height:25px}.frog-rules p{font-size:.88rem}.frog-controls{gap:3px;padding-inline:0}.frog-player{padding:4px 2px 6px;border-width:2px;border-radius:10px}.frog-player-heading{gap:3px}.frog-buttons{gap:2px;grid-template-columns:repeat(2,minmax(0,1fr))}.frog-key.key-red{grid-column:span 2}.frog-key{min-height:30px;border-radius:6px}.frog-target{font-size:.72rem}.frog-steps,.frog-bonus{font-size:.69rem}#frog-pond{height:clamp(345px,50vh,460px)}}
 @media(prefers-reduced-motion:reduce){.frog-key.fly-ready{animation:none}}
+
+/* The active frog race fills the viewport, including browser fullscreen.
+   Keep the controls and exit button visible; the board gets all remaining space. */
+main:has(#frog-screen:not([hidden]) #frog-play:not([hidden])){
+  max-width:none;width:100%;height:100vh;height:100dvh;min-height:570px;
+  padding:8px 12px 12px;display:flex;flex-direction:column;gap:8px;
+}
+main:has(#frog-screen:not([hidden]) #frog-play:not([hidden])) > header{flex:0 0 auto;gap:8px;flex-wrap:nowrap}
+main:has(#frog-screen:not([hidden]) #frog-play:not([hidden])) .brand{gap:9px}
+main:has(#frog-screen:not([hidden]) #frog-play:not([hidden])) .logo{width:37px;height:37px;border-radius:13px;font-size:26px}
+main:has(#frog-screen:not([hidden]) #frog-play:not([hidden])) h1{font-size:clamp(1.25rem,2.4vw,1.8rem)}
+main:has(#frog-screen:not([hidden]) #frog-play:not([hidden])) .header-actions{gap:7px;justify-content:flex-end}
+main:has(#frog-screen:not([hidden]) #frog-play:not([hidden])) .header-actions button{padding:7px 12px;font-size:.88rem}
+#frog-screen:has(#frog-play:not([hidden])){flex:1;min-height:0;margin:0;display:flex}
+#frog-screen:has(#frog-play:not([hidden])) .frog-stage{
+  display:flex;flex-direction:column;flex:1;min-height:0;padding:7px 10px 10px;border-radius:20px;
+}
+#frog-screen:has(#frog-play:not([hidden])) .frog-top{flex:0 0 auto;margin:0 0 2px}
+#frog-screen:has(#frog-play:not([hidden])) .frog-top h2{font-size:clamp(1.2rem,2.6vw,1.65rem)}
+#frog-screen:has(#frog-play:not([hidden])) .frog-home{width:36px;height:36px;border-radius:12px}
+#frog-play:not([hidden]){flex:1;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#frog-play:not([hidden]) #frog-status{min-height:0;margin:2px 0 6px}
+#frog-play:not([hidden]) .frog-board{min-height:0;border-radius:16px}
+#frog-play:not([hidden]) #frog-pond{position:absolute;inset:0;width:100%;height:100%;min-height:0}
+#frog-play:not([hidden]) .frog-controls{padding-top:7px;padding-bottom:0}
+#frog-play:not([hidden]) .frog-player{width:min(100%,560px);justify-self:center}
+@media(min-width:651px){
+  #frog-play:not([hidden]) .frog-player{padding:4px 6px 6px}
+  #frog-play:not([hidden]) .frog-target{margin:4px auto;min-height:24px;padding:2px 5px}
+  #frog-play:not([hidden]) .frog-key{min-height:36px;padding:3px 1px}
+}
+:fullscreen main:has(#frog-screen:not([hidden]) #frog-play:not([hidden])){padding:5px 7px 7px;gap:5px}
+:fullscreen #frog-screen:has(#frog-play:not([hidden])) .frog-stage{padding:5px 8px 8px;border-width:2px;box-shadow:none}
+@media(max-width:650px){
+  main:has(#frog-screen:not([hidden]) #frog-play:not([hidden])){padding:5px;min-height:650px}
+  main:has(#frog-screen:not([hidden]) #frog-play:not([hidden])) .header-actions button{font-size:.72rem;padding:5px 7px}
+  main:has(#frog-screen:not([hidden]) #frog-play:not([hidden])) .logo{display:none}
+}

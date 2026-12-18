@@ -4,13 +4,13 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),vm=require('node:vm');
 const api=require('../frog-race'),KidsBuzz=require('../buzz');
 test('UI draws the pond, coordinates two mouse/keyboard players, handles pause, finish and replay',()=>{
-  let t=1000,frameId=0,count=2,home=false;
-  const frames=new Map(),elements=new Map(),draws=[];
+  let t=1000,frameId=0,count=2,home=false,width=1000,height=500;
+  const frames=new Map(),elements=new Map(),draws=[],radii=[],frogScales=[];
   const ctx=new Proxy({},{
     get(target,key){
       if(key in target)return target[key];
       if(key==='createLinearGradient')return ()=>({addColorStop(){}});
-      return (...args)=>{if(key==='fillText')draws.push(args[0]);};
+      return (...args)=>{if(key==='fillText')draws.push(args[0]);if(key==='arc')radii.push(args[2]);if(key==='scale'&&args[0]===args[1])frogScales.push(args[0]);};
     }
   });
   class MockElement{
@@ -21,7 +21,7 @@ test('UI draws the pond, coordinates two mouse/keyboard players, handles pause, 
     querySelector(selector){return this.querySelectorAll(selector)[0];}
     querySelectorAll(selector){const matches=selector.startsWith('.')?n=>n.className.split(' ').includes(selector.slice(1)):n=>n.tagName===selector;return this.children.flatMap(n=>[...(matches(n)?[n]:[]),...n.querySelectorAll(selector)]);}
     getContext(){return ctx;}
-    getBoundingClientRect(){return {width:1000,height:500};}
+    getBoundingClientRect(){return {width,height};}
   }
   const document={createElement:tag=>new MockElement(tag),getElementById:id=>{if(!elements.has(id))elements.set(id,new MockElement('div'));return elements.get(id);}};
   const $=document.getElementById;
@@ -32,6 +32,11 @@ test('UI draws the pond, coordinates two mouse/keyboard players, handles pause, 
   assert.equal($('frog-intro').hidden,false);
   $('frog-start').onclick();assert.equal($('frog-controls').children.length,2);
   assert.equal($('frog-countdown').textContent,'3');assert.ok(draws.includes('C É L'));
+  const smallPad=Math.max(...radii),smallFrog=Math.max(...frogScales);
+  radii.length=0;frogScales.length=0;width=1920;height=850;advance(0);
+  assert.ok(Math.max(...radii)>smallPad*1.6,'pads scale with larger viewport');
+  assert.ok(Math.max(...frogScales)>smallFrog*1.6,'frogs scale with larger viewport');
+  assert.equal($('frog-pond').width,1920);assert.equal($('frog-pond').height,850);
   const player=i=>$('frog-controls').children[i];
   const target=i=>player(i).querySelector('.frog-target');
   const buttons=i=>player(i).querySelectorAll('button');
