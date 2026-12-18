@@ -11,14 +11,24 @@
     if(action.type==='home')return initial();
     if(action.type==='setup')return {...state,screen:'setup'};
     if(action.type==='frog'&&state.screen==='home')return {screen:'frog',selected:null};
-    if(state.screen==='setup'||state.screen==='animals'||state.screen==='forest'||state.screen==='detectives'||state.screen==='junior'||state.screen==='frog')return state;
+    if(action.type==='meteor'&&['home','arcade'].includes(state.screen))return {screen:'meteor',selected:null};
+    if(action.type==='frog'&&state.screen==='arcade')return {screen:'frog',selected:null};
+    if(state.screen==='arcade'){
+      if(action.type==='input'&&action.player===0){
+        if(action.color==='blue')return transition(state,{type:'frog'});
+        if(action.color==='orange')return transition(state,{type:'meteor'});
+        if(action.color==='red')return initial();
+      }
+      return state;
+    }
+    if(state.screen==='setup'||state.screen==='animals'||state.screen==='forest'||state.screen==='detectives'||state.screen==='junior'||state.screen==='frog'||state.screen==='meteor')return state;
     if(action.type==='select'&&state.screen==='home'&&worlds.some(w=>w.id===action.id))return {...state,selected:action.id};
     if(action.type==='confirm'){
       if(state.screen==='preview')return initial();
       if(state.screen==='home'&&state.selected)return {...state,screen:state.selected==='animal-friends'?'animals':state.selected==='forest-adventure'?'forest':state.selected==='animal-detectives'?'detectives':'junior'};
     }
     if(action.type==='input'&&action.player===0){
-      if(action.color==='red')return transition(state,{type:state.screen==='home'&&!state.selected?'frog':'confirm'});
+      if(action.color==='red')return state.screen==='home'&&!state.selected?{screen:'arcade',selected:null}:transition(state,{type:'confirm'});
       const world=worlds.find(w=>w.color===action.color);
       if(world)return state.screen==='home'&&state.selected===world.id?initial():transition(state,{type:'select',id:world.id});
     }

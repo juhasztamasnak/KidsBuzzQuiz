@@ -2,9 +2,21 @@
 
 Magyar nyelvű, offline PC-s játékgyűjtemény gyerekeknek, PS2 Buzz kontrollerekhez.
 
+## Tartós projektalapelv
+
+A KidsBuzzQuiz nem pusztán gyerekkvíz, hanem **Buzz kontrollerrel játszható, színes, interaktív minijáték-gyűjtemény**. Minden későbbi sprintnél és gyermekjáték-projektnél ezt a célt részesítsük előnyben: animált, látványos, cselekvésen alapuló játékmechanika; nagy, jól elkülöníthető elemek; életkorhoz igazított kihívás; olvasás nélkül is érthető visszajelzések; többjátékos, Buzz-barát vezérlés.
+
+## Sprint 8 – Meteorvadász (4–9 évesek)
+
+- 1–4 játékos saját, animált űrhajóval, közös három másodperces rajttal, majd eltérő színsorrendben és eltolt, enyhén változó időközökben érkező 18 saját célponttal. Mindenki 15 meteort (+1 pont) és három piros Buzz-bónuszcsillagot (+2 pont) kap, azonos válaszidővel; a játék az utolsó játékos utolsó célpontja után ér véget.
+- Három sebesség: Nyugodt repülés (3,4 mp/célpont), Űrkaland (2,5 mp), Meteorvihar (1,8 mp). Hibás válasz után rövid újrapróbálkozási várakozás van; kihagyásért nincs pontlevonás vagy kiesés. Azonos pontszám döntetlen.
+- Teljes képernyőhöz igazodó Canvas-űrtér, csillagmező, fénycsóvák és helyi szintetizált hangok. Színek mellett különböző alakzatok is jelzik a gombokat. A háttérbe tett böngészőfülnél megáll a játék.
+- A főmenü piros Buzz gombja kiválasztott korosztály nélkül most a minijáték-választót nyitja meg: kék = Békaugrás, narancs = Meteorvadász. Mindkét játék közvetlenül egérrel is indítható. A piros Buzz a játék indítására és újrajátszására is használható.
+- A `meteor-game.js` tartalmazza a tesztelhető játéklogikát, a `meteor-ui.js` a megjelenítést és a vezérlést.
+
 ## Sprint 7 – Békaugrás (3–7 évesek)
 
-A főmenüben külön zöld békakártya indítja a gyorsasági minijátékot. Ha nincs kiválasztva másik kaland, az első játékos piros Buzz gombja is megnyitja. A kiválasztott korosztály színes gombjának ismételt megnyomásával törölhető a választás.
+A főmenüben külön zöld békakártya indítja a gyorsasági minijátékot. A Sprint 8-tól a kiválasztott korosztály nélküli piros Buzz gomb a minijáték-választót nyitja meg, ahol a kék gomb választja a Békaugrást. A kiválasztott korosztály színes gombjának ismételt megnyomásával törölhető a választás.
 
 - Egy-négy játékos, közös három másodperces rajt és azonos, véletlen 18 leveles színsor. Három különböző, hullámos pálya (Hullámzó patak, Nádas öböl, Tavi örvény) közül választhatunk, vagy véletlenszerűen kapunk egyet. A teljes útvonal egyszerre látható, a cél a tó túlsó partja.
 - A következő levelet világos kör jelöli, a színekhez külön formák is tartoznak. A megfelelő gomb animált ugrást indít, tévesztéskor nincs visszaesés vagy pontlevonás, csak rövid újrapróbálkozási várakozás.
@@ -102,9 +114,12 @@ A gombok sorrendje és WebHID jelentésformátuma a saját [BuzzQuiz](https://gi
 | 5 | Állati detektívek (5–7): memória, következtetés, számolás |
 | 6 | Junior felfedezők (7–9): műveltség, logika, tudomány |
 | 7 | Békaugrás (3–7): animált ügyességi verseny |
-| 8 | Jutalmak és animációk |
-| 9 | Szülői beállítások |
-| 10 | Tesztelés és kiadás |
+| 8 | Meteorvadász (4–9): animált űrhajós reflexjáték |
+| 9 | Jutalmak és animációk |
+| 10 | Újabb ügyességi minijáték |
+| 11 | Narráció, zene és hanghatások fejlesztése |
+| 12 | Szülői beállítások |
+| 13 | Tesztelés és kiadás |
 
 A legkisebbeknél nincs olvasás, időnyomás vagy pontlevonás. A feladatokhoz szükséges hangok már a megfelelő játék sprintjében elkészülnek. A végső cél a Buzz kontrollerrel végigjátszható játékgyűjtemény.
 
