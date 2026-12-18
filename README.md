@@ -2,6 +2,16 @@
 
 Magyar nyelvű, offline PC-s játékgyűjtemény gyerekeknek, PS2 Buzz kontrollerekhez.
 
+## Sprint 7 – Békaugrás (3–7 évesek)
+
+A főmenüben külön zöld békakártya indítja a gyorsasági minijátékot. Ha nincs kiválasztva másik kaland, az első játékos piros Buzz gombja is megnyitja. A kiválasztott korosztály színes gombjának ismételt megnyomásával törölhető a választás.
+
+- Egy-négy játékos, közös három másodperces rajt és azonos, véletlen 18 leveles színsor. Három különböző, hullámos pálya (Hullámzó patak, Nádas öböl, Tavi örvény) közül választhatunk, vagy véletlenszerűen kapunk egyet. A teljes útvonal egyszerre látható, a cél a tó túlsó partja.
+- A következő levelet világos kör jelöli, a színekhez külön formák is tartoznak. A megfelelő gomb animált ugrást indít, tévesztéskor nincs visszaesés vagy pontlevonás, csak rövid újrapróbálkozási várakozás.
+- A 4., 8., 12. és 16. ugrás után feltűnő, világos-piros jelöléssel szúnyog jelenik meg a békától távolabb, a pálya másik oldalán. A piros Buzz elkapja, és külön bónuszcsillagot ad. A bónusz nem befolyásolja a befutási sorrendet, és kihagyható.
+- Az első célba érő nyer; a többiek is végigjátszhatják. A 16 ms-on belüli befutások döntetlent érnek. Az eredmény után az első játékos piros Buzz gombjával új verseny indítható.
+- Működik egérrel, a megszokott billentyűkiosztással és a meglévő Buzz-integrációval. A Canvas-grafika és a rövid szintetizált hangeffektek teljesen helyiek. A játék szünetel, ha a böngészőfül nem látható.
+
 ## Sprint 6 - Junior felfedezők (7–9 évesek)
 
 A sárga korosztálykártyán egy űrexpedíció indul: tíz véletlenszerűen kiválasztott küldetés 30 kérdésből, öt témában (állatok és természet, tudomány és világűr, logika, matematika, a világ körül). Minden témából két kérdés érkezik; a négy válasz színsorrendje változik. Egy–négy játékos önállóan válaszolhat, nincs időkorlát vagy pontlevonás, a helyes válaszért egyszer jár csillag. Mindenki sikeres válasza után rövid magyarázat jelenik meg, majd a piros Buzz gombbal lehet továbblépni. Magyar felolvasóhang esetén a feladat, a válaszok és a magyarázat is meghallgatható. Offline, egérrel, billentyűzettel és Buzz kontrollerrel működik.
@@ -74,6 +84,8 @@ A képernyőn egérrel is megnyomhatók a gombok. A fizikai fényt csak valódi 
 - `animal-media.js`: beágyazott illusztrációk és hangfelvételek.
 - `tests/menu.test.js`: menünavigációs tesztek.
 - `KidsBuzzQuiz.html`, `style.css`: gyerekbarát, élénk tesztfelület.
+- `frog-race.js`: önálló, tesztelhető versenyállapot és rangsor.
+- `frog-ui.js`: Canvas-játéktér, animáció, hang és vezérlés.
 - `server.js`: opcionális helyi kiszolgáló, külső függőség nélkül.
 - `tests/buzz.test.js`: szimulált bemeneti tesztek, futtatás: `node --test`.
 
@@ -89,7 +101,7 @@ A gombok sorrendje és WebHID jelentésformátuma a saját [BuzzQuiz](https://gi
 | 4 | Erdei kaland (3–5): felismerés, párosítás, csoportosítás |
 | 5 | Állati detektívek (5–7): memória, következtetés, számolás |
 | 6 | Junior felfedezők (7–9): műveltség, logika, tudomány |
-| 7 | Narráció, zene, hanghatások |
+| 7 | Békaugrás (3–7): animált ügyességi verseny |
 | 8 | Jutalmak és animációk |
 | 9 | Szülői beállítások |
 | 10 | Tesztelés és kiadás |

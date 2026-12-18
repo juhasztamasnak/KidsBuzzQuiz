@@ -4,15 +4,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KidsBuzzQuiz – Játékok</title>
 <link rel="stylesheet" href="style.css">
-<script src="buzz.js" defer></script><script src="menu.js" defer></script><script src="animal-friends.js" defer></script><script src="animal-media.js" defer></script><script src="farm-bg-1.js" defer></script><script src="farm-bg-2.js" defer></script><script src="farm-bg-3.js" defer></script><script src="farm-bg-4.js" defer></script><script src="farm-ui.js" defer></script><script src="forest-adventure.js" defer></script><script src="forest-ui.js" defer></script><script src="animal-detectives.js" defer></script><script src="detective-ui.js" defer></script><script src="junior-explorers.js" defer></script><script src="junior-ui.js" defer></script><script src="app.js" defer></script>
+<script src="buzz.js" defer></script><script src="menu.js" defer></script><script src="animal-friends.js" defer></script><script src="animal-media.js" defer></script><script src="farm-bg-1.js" defer></script><script src="farm-bg-2.js" defer></script><script src="farm-bg-3.js" defer></script><script src="farm-bg-4.js" defer></script><script src="farm-ui.js" defer></script><script src="forest-adventure.js" defer></script><script src="forest-ui.js" defer></script><script src="animal-detectives.js" defer></script><script src="detective-ui.js" defer></script><script src="junior-explorers.js" defer></script><script src="junior-ui.js" defer></script><script src="frog-race.js" defer></script><script src="frog-ui.js" defer></script><script src="app.js" defer></script>
 </head>
 <body>
 <main>
 <header><div class="brand"><span class="logo" aria-hidden="true">★</span><h1>Kids<span>Buzz</span>Quiz</h1></div><div class="header-actions"><button id="open-setup" class="secondary">🎮 Kontroller beállítása</button><button id="fullscreen" class="secondary">Teljes képernyő</button></div></header>
 <section id="home-screen" aria-labelledby="home-title">
-  <div class="menu-intro"><div><h2 id="home-title">Melyik kalandra indulsz?</h2><p>Válassz korosztályt a színes gombokkal, majd nyomd meg a piros Buzz gombot!</p></div><span class="menu-mascot" aria-hidden="true">🐾</span></div>
+  <div class="menu-intro"><div><h2 id="home-title">Melyik kalandra indulsz?</h2><p>Válassz korosztályt a színes gombokkal, majd erősítsd meg a piros Buzz gombbal! Vagy indulj rögtön békaugrásra.</p></div><span class="menu-mascot" aria-hidden="true">🐾</span></div>
   <div id="worlds" class="world-grid"></div>
-  <div class="menu-footer"><p id="menu-status" role="status">Válassz egy kalandot!</p><button id="confirm-world" class="confirm" disabled>🔴 Buzz – Tovább</button></div>
+  <button id="frog-launch" class="frog-launch" type="button"><span class="frog-launch-icon" aria-hidden="true">🐸</span><span class="frog-launch-text"><strong>Békaugrás</strong><span>3–7 év · Ügyességi verseny · 1–4 játékos</span></span><span class="frog-launch-buzz">🔴 Piros Buzz</span></button><div class="menu-footer"><p id="menu-status" role="status">Válassz egy kalandot!</p><button id="confirm-world" class="confirm" disabled>🔴 Buzz – Tovább</button></div>
   <p class="keyboard-hint">Az 1. játékos vezérli a menüt. Egérrel vagy az 1–5 billentyűkkel is választhatsz.</p>
 </section>
 <section id="preview-screen" class="preview-screen" hidden aria-labelledby="preview-title">
@@ -101,6 +101,31 @@
   </div>
 </section>
 
+<section id="frog-screen" hidden aria-labelledby="frog-title">
+  <div class="frog-stage">
+    <div class="frog-top"><h2 id="frog-title" tabindex="-1">🐸 Békaugrás</h2><button id="frog-home" class="frog-home" aria-label="Vissza a főmenübe">🏠</button></div>
+    <div id="frog-intro" class="frog-intro">
+      <div class="frog-intro-art" aria-hidden="true"><span>🪷</span><span>🐸</span><span>🐸</span><span>🪷</span></div>
+      <h3>Ki ér át először a tavon?</h3>
+      <div class="frog-rules">
+        <div><div class="frog-rule-pads"><i class="target-blue">●</i><i class="target-orange">◆</i><i class="target-green">▲</i><i class="target-yellow">★</i></div><p>Nyomd meg a következő levél színét, és ugorj!</p></div>
+        <div><div class="frog-rule-fly">🦟 <i>🔴</i></div><p>Ha szúnyogot látsz, a piros Buzz gombbal kapd el!</p></div>
+      </div>
+      <div class="frog-start-row"><label for="frog-count">Játékosok <select id="frog-count"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label for="frog-course">Pálya <select id="frog-course"><option value="">Véletlen pálya</option><option value="stream">Hullámzó patak</option><option value="bay">Nádas öböl</option><option value="swirl">Tavi örvény</option></select></label><button id="frog-start" class="frog-red">🔴 Rajt!</button></div>
+    </div>
+    <div id="frog-play" hidden>
+      <p id="frog-status" role="status">Készülj fel…</p>
+      <div class="frog-board">
+        <canvas id="frog-pond" aria-label="Békaverseny színes tavi leveleken">A játékhoz Canvas-t támogató böngésző szükséges.</canvas>
+        <div id="frog-countdown" class="frog-countdown" hidden></div>
+        <div id="frog-finish" class="frog-finish" hidden>
+          <div class="frog-cup" aria-hidden="true">🏆</div><h3 id="frog-result-title"></h3><ol id="frog-results"></ol><button id="frog-replay" class="frog-red">🔴 Új verseny</button>
+        </div>
+      </div>
+      <div id="frog-controls" class="frog-controls" aria-label="Játékosok színes gombjai"></div>
+    </div>
+  </div>
+</section>
 <section id="setup-screen" hidden aria-labelledby="setup-title">
 <div class="intro"><div><h2 id="setup-title" tabindex="-1">Próbáljuk ki a Buzz gombokat!</h2><p>Csatlakoztasd a kontrollert, állítsd be a gombokat, és nyomd meg őket.</p></div><button id="setup-back" class="secondary">← Főmenü</button></div>
 <section class="setup" aria-label="Kontroller beállítás">

@@ -61,6 +61,7 @@ function onPress(event,source){
   if(menu.screen==='forest'){forest.input(event);return;}
   if(menu.screen==='detectives'){detectives.input(event);return;}
   if(menu.screen==='junior'){junior.input(event);return;}
+  if(menu.screen==='frog'){frog.input(event);return;}
   if(menu.screen!=='setup'){
     navigate({type:'input',...event});return;
   }
@@ -139,7 +140,7 @@ function poll(){
   renderStatus();requestAnimationFrame(poll);
 }
 window.addEventListener('pagehide',()=>{if(lights.device)void lights.device.sendReport(0,new Uint8Array(7)).catch(()=>{});});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){flashes.clear();void lights.clear();farm.stopAudio();forest.stopAudio();detectives.stopAudio();junior.stopAudio();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){flashes.clear();void lights.clear();farm.stopAudio();forest.stopAudio();detectives.stopAudio();junior.stopAudio();frog.pause();}else if(menu.screen==='frog'){frog.resume();}});
 function navigate(action){
   const previous=menu;
   menu=KidsMenu.transition(menu,action);
@@ -153,10 +154,12 @@ function navigate(action){
   if(previous.screen!=='detectives'&&menu.screen==='detectives')detectives.reset();
   if(previous.screen==='junior'&&menu.screen!=='junior')junior.stopAudio();
   if(previous.screen!=='junior'&&menu.screen==='junior')junior.reset();
+  if(previous.screen==='frog'&&menu.screen!=='frog')frog.stop();
+  if(previous.screen!=='frog'&&menu.screen==='frog')frog.reset();
   renderMenu(previous.screen!==menu.screen);
 }
 function renderMenu(focus=false){
-  for(const screen of ['home','preview','setup','animals','forest','detectives','junior'])$(screen+'-screen').hidden=menu.screen!==screen;
+  for(const screen of ['home','preview','setup','animals','forest','detectives','junior','frog'])$(screen+'-screen').hidden=menu.screen!==screen;
   $('open-setup').hidden=menu.screen==='setup';
   const world=KidsMenu.worlds.find(w=>w.id===menu.selected);
   for(const card of $('worlds').children){
@@ -164,6 +167,7 @@ function renderMenu(focus=false){
     card.setAttribute('aria-pressed',String(selected));card.classList.toggle('selected',selected);
   }
   $('confirm-world').disabled=!world;
+  $('frog-launch').querySelector('.frog-launch-buzz').textContent=world?'Egérrel indítható':'🔴 Piros Buzz';
   $('menu-status').textContent=world?world.name+' kiválasztva!':'Válassz egy kalandot!';
   if(menu.screen==='preview'&&world){
     $('preview-age').textContent=world.age;
@@ -177,6 +181,7 @@ function renderMenu(focus=false){
     else if(menu.screen==='animals')$('animal-title').focus();
     else if(menu.screen==='forest')$('forest-title').focus();
     else if(menu.screen==='junior')document.getElementById('junior-title').focus();
+    else if(menu.screen==='frog')$('frog-title').focus();
     else if(menu.screen==='detectives')$('detective-title').focus();
     else $('worlds').firstElementChild?.focus();
   }
@@ -194,6 +199,7 @@ function buildMenu(){
     card.addEventListener('click',()=>navigate({type:'select',id:world.id}));
     $('worlds').append(card);
   }
+  $('frog-launch').addEventListener('click',()=>navigate({type:'frog'}));
   $('confirm-world').addEventListener('click',()=>navigate({type:'confirm'}));
   $('preview-back').addEventListener('click',()=>navigate({type:'home'}));
   $('setup-back').addEventListener('click',()=>navigate({type:'home'}));
@@ -209,5 +215,6 @@ const farm=FarmUI.create({count,onHome:()=>navigate({type:'home'})});
 const forest=ForestUI.create({count,onHome:()=>navigate({type:'home'})});
 const detectives=DetectiveUI.create({count,onHome:()=>navigate({type:'home'})});
 const junior=JuniorUI.create({count,onHome:()=>navigate({type:'home'})});
+const frog=FrogUI.create({count,setCount:n=>{$('count').value=String(n);resetTest();renderStatus();},onHome:()=>navigate({type:'home'})});
 buildMenu();renderPlayers();poll();
 
