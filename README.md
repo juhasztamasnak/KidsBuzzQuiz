@@ -6,7 +6,21 @@ Magyar nyelvű, offline PC-s játékgyűjtemény gyerekeknek, PS2 Buzz kontrolle
 
 A KidsBuzzQuiz nem pusztán gyerekkvíz, hanem **Buzz kontrollerrel játszható, színes, interaktív minijáték-gyűjtemény**. Minden későbbi sprintnél és gyermekjáték-projektnél ezt a célt részesítsük előnyben: animált, látványos, cselekvésen alapuló játékmechanika; nagy, jól elkülöníthető elemek; életkorhoz igazított kihívás; olvasás nélkül is érthető visszajelzések; többjátékos, Buzz-barát vezérlés.
 
-## Sprint 12 – Kvízexpedíció és magyar narráció
+## Sprint 13 - ElevenLabs hangpróba és offline narráció
+
+A jóváhagyott narrátor: **Mária** (Voice ID: `WNxHBFUm0NC5fojx98kr`). A teljes, 473 elemes offline hangbank elkészült és aktiválva van.
+
+A Windows Szabolcs hang helyett valódi ElevenLabs hangot próbálunk ki. A magyar nyelvet támogató `eleven_flash_v2_5` modellt használjuk, enyhén lassabb, gyerekbarát tempóval. A játék futása továbbra is offline; internet csak a hangfájlok egyszeri előállításához kell.
+
+1. Regisztrálj az [ElevenLabs](https://elevenlabs.io/) oldalán. A Voice Library-ben keress magyar (Hungarian) narrátort, hallgasd meg, majd add hozzá a My Voices listához.
+2. A My Voices listában a hárompontos menüben válaszd a **Copy voice ID** lehetőséget. Hozz létre egy API-kulcsot az API Keys oldalon, Text to Speech jogosultsággal, lehetőleg kreditlimittel. A kulcsot ne tedd a GitHubra vagy a chatbe.
+3. Nyisd meg a `Hangproba.cmd` fájlt (a beépített Windows PowerShell elegendő, Node.js nem szükséges). Válaszd az **1** opciót, add meg a Voice ID-t (Enter = Mária), majd a maszkolt API-kulcsot. A négy korosztály hangpróbája 24 különböző részletet tartalmaz. A böngészőben megnyílik a `quiz-voice-preview.html`, ahol Mária hangja és egy újonnan generált hang összehasonlítható. Másik Voice ID-val megismételhető a próba.
+4. Csak ha a hang tetszik, futtasd újra a `Hangproba.cmd` fájlt, válaszd a **2** opciót, majd add meg az elfogadott Voice ID-t. A 473 részletből csak a hiányzókat generálja a program. A teljes, ellenőrzött csomag elkészülése után vált a játék az új hangra, újratöltéskor.
+5. A régi Szabolcs WAV-hangbank és a két elvetett ElevenLabs-próba törölve; csak Mária MP3-hangjai maradnak. A `quiz-audio-index.js` szövegjegyzék a későbbi generáláshoz szükséges, nem lejátszási tartalék. Hiányzó hang esetén a játék vizuális visszajelzéssel működik tovább, nem vált vissza robothangra.
+
+A `node generate-neural-audio.js --estimate` csak a szövegek és karakterek számát írja ki, kreditet nem használ. Jelenleg a teljes bank 8998 karakter, egy próba 228 karakter. A tényleges kredithasználat a szolgáltató aktuális díjazásától függ. A kulcs csak az adott folyamat környezeti változója; a szkript a futás végén törli. A hangbank az offline `quiz-audio-neural/` könyvtárba kerül. Az ingyenes csomag személyes, nem kereskedelmi használatra szolgál, ElevenLabs forrásmegjelöléssel; nyilvános vagy kereskedelmi kiadás előtt ellenőrizd a felhasználási feltételeket.
+
+## Sprint 12 - Kvízexpedíció és magyar narráció
 
 Mind a négy korosztályi játékban a piros Buzz a teljes, a kék a rövid, a zöld a tematikus kalandot indítja. Egérrel is választhatók. A minijátékok változatlanul elérhetők.
 
@@ -21,7 +35,7 @@ Mind a négy korosztályi játékban a piros Buzz a teljes, a kék a rövid, a z
 - A farmon a kutyaház, malacól és istálló különböző, saját CSS-illusztrációt kapott, és sosem jelennek meg egymás mellett válaszlehetőségként.
 - A gombák sorrendje a négy Buzz-gomb sorrendjével egyezik meg: kék, narancs, zöld, sárga.
 - A magyar Microsoft Szabolcs Windows OneCore hanggal előállított 473 helyi WAV-részlet a kérdéseket, válaszszíneket, válaszokat, memóriautasításokat és Junior-magyarázatokat fedi le. Az alkalmazás a részleteket sorrendben játssza le. A piros Buzz vagy a hangszóró ismétel, az állathangok is megmaradnak. Nincs szükség internetre vagy telepített magyar hangra a már generált fájlok lejátszásához.
-- A hangok a `quiz-audio/` mappában, a hozzárendelések a `quiz-audio-index.js` fájlban vannak. Új kérdés esetén futtasd a `node generate-quiz-index.js` parancsot, majd Windows PowerShellben a `powershell -NoProfile -File generate-quiz-audio.ps1` parancsot (magyar OneCore hang szükséges). A meglévő fájlokat a szkript nem generálja újra.
+- A Sprint 12 eredeti WAV-fájljait a Sprint 13 jóváhagyása után eltávolítottuk. A szövegjegyzék (`quiz-audio-index.js`) megmaradt az ElevenLabs hanggeneráláshoz; a helyi lejátszás a `quiz-neural-index.js` hozzárendeléseit használja.
 - A `node --test` ellenőrzi a játéklogikát, a módokat és a hangfájlok meglétét.
 
 ## Sprint 11 - Horgászverseny (4-9 évesek)
@@ -163,9 +177,17 @@ A gombok sorrendje és WebHID jelentésformátuma a saját [BuzzQuiz](https://gi
 | 11 | Horgászverseny (4-9): színfelismerés és kapásidőzítés |
 | 12 | Korosztályos kvízek bővítése és offline magyar narráció |
 | 13 | Természetes, gyerekbarát magyar narráció (hangpróbák, jóváhagyás, offline hangfájlok) |
-| 14 | Jutalmak, trófeák, zene és győzelmi animációk |
-| 15 | Szülői beállítások |
-| 16 | Tesztelés és kiadás |
+| 14 | Minijátékok felolvasott játékszabályai és bátorító kvíz-visszajelzések Mária hangján |
+| 15 | Jutalmak, trófeák, zene és győzelmi animációk |
+| 16 | Szülői beállítások |
+| 17 | Tesztelés és kiadás |
+
+### Sprint 14 - Tervezett narrációs bővítés
+
+- Mind az öt minijáték belépésekor Mária rövid, életkorhoz igazított magyarázatot mond a célról és a Buzz gombokról; a hang megismételhető, indításkor vagy kilépéskor megáll.
+- Mind a négy korosztályi kvízben a feladat sikeres megoldásakor egyszer hangzik el a dicséret: egy játékosnál „Ügyes vagy!”, több játékosnál csak akkor „Ügyesek vagytok!”, amikor mindenki helyesen válaszolt.
+- Hibás válasznál kedves „Próbáld meg újra!” hangzik el, a többi játékos válaszát és a további próbálkozást nem akadályozva. Ismételt gyors gombnyomásoknál nem torlódnak fel a hangok.
+- Az új hangok ugyanazzal a jóváhagyott ElevenLabs-hanggal készülnek el, külön offline csomagként, a meglévő 473 részlet újragenerálása nélkül.
 
 A legkisebbeknél nincs olvasás, időnyomás vagy pontlevonás. A feladatokhoz szükséges hangok már a megfelelő játék sprintjében elkészülnek. A végső cél a Buzz kontrollerrel végigjátszható játékgyűjtemény.
 

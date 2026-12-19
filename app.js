@@ -250,4 +250,5 @@ const safari=SafariUI.create({count,setCount:n=>{$('count').value=String(n);rese
 const numberGame=NumberUI.create({count,setCount:n=>{$('count').value=String(n);resetTest();renderStatus();},onHome:()=>navigate({type:'home'})});
 const fishing=FishingUI.create({count,setCount:n=>{$('count').value=String(n);resetTest();renderStatus();},onHome:()=>navigate({type:'home'})});
 buildMenu();renderPlayers();poll();
+if(Object.keys(globalThis.QuizNeuralIndex||{}).length) $('neural-attribution').hidden=false;
 

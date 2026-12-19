@@ -20,7 +20,7 @@
     function next(){
       if(current!==token)return;
       if(index===list.length){audio=null;onEnd();return;}
-      const text=list[index++],src=typeof text==='object'?text.src:root.QuizAudioIndex?.[text];
+      const text=list[index++],src=typeof text==='object'?text.src:root.QuizNeuralIndex?.[text];
       if(src){
         try{
           const a=new Audio(src);audio=a;
@@ -33,11 +33,6 @@
     function fallback(text){
       if(current!==token)return;
       if(audio){audio.pause();audio=null;}
-      if(typeof text==='object'){onMissing();next();return;}
-      try{
-        const synth=root.speechSynthesis,voice=synth?.getVoices().find(v=>/^hu(?:[-_]|$)/i.test(v.lang));
-        if(voice){const u=new SpeechSynthesisUtterance(text);u.lang='hu-HU';u.voice=voice;u.rate=.9;u.onend=next;u.onerror=()=>{onMissing();next();};synth.speak(u);return;}
-      }catch{}
       onMissing();next();
     }
     next();
