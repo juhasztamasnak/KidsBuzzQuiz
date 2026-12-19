@@ -6,12 +6,20 @@ Magyar nyelvű, offline PC-s játékgyűjtemény gyerekeknek, PS2 Buzz kontrolle
 
 A KidsBuzzQuiz nem pusztán gyerekkvíz, hanem **Buzz kontrollerrel játszható, színes, interaktív minijáték-gyűjtemény**. Minden későbbi sprintnél és gyermekjáték-projektnél ezt a célt részesítsük előnyben: animált, látványos, cselekvésen alapuló játékmechanika; nagy, jól elkülöníthető elemek; életkorhoz igazított kihívás; olvasás nélkül is érthető visszajelzések; többjátékos, Buzz-barát vezérlés.
 
+## Sprint 9 - Szafari kaland (3–7 évesek)
+
+- 1–4 játékos saját terepjáróval, három másodperces rajttal, önálló állat-, szín- és időzítési sorrenddel. Mindenkinek 15 közönséges (+1 pont) és 3 ritkább (+2 pont) állat jut.
+- A megfelelő szín vagy a ritka állatnál a piros Buzz gomb fotót készít. A sikeres fotók megjelennek a saját albumban; nincs pontlevonás vagy kiesés. Azonos pontszám döntetlen.
+- Három tempó: Nyugodt szafari (5,1 mp), Felfedező (3,5 mp), Gyors fotós (2,3 mp). Képernyőmérethez igazodó animált Canvas szavanna, nagy állatjelölések, színek és alakzatok, helyben szintetizált állatszerű hangjelzések és sikerhangok.
+- Közvetlenül kattintható a főmenüben, vagy a minijáték-választó zöld Buzz gombjával választható. Egérrel és billentyűzettel is játszható, a háttérbe tett böngészőfülnél megáll.
+- A `safari-game.js` a játékszabályokat, a `safari-ui.js` az animációt, hangot és vezérlést tartalmazza.
+
 ## Sprint 8 – Meteorvadász (4–9 évesek)
 
 - 1–4 játékos saját, animált űrhajóval, közös három másodperces rajttal, majd eltérő színsorrendben és eltolt, enyhén változó időközökben érkező 18 saját célponttal. Mindenki 15 meteort (+1 pont) és három piros Buzz-bónuszcsillagot (+2 pont) kap, azonos válaszidővel; a játék az utolsó játékos utolsó célpontja után ér véget.
 - Három sebesség: Nyugodt repülés (3,4 mp/célpont), Űrkaland (2,5 mp), Meteorvihar (1,8 mp). Hibás válasz után rövid újrapróbálkozási várakozás van; kihagyásért nincs pontlevonás vagy kiesés. Azonos pontszám döntetlen.
 - Teljes képernyőhöz igazodó Canvas-űrtér, csillagmező, fénycsóvák és helyi szintetizált hangok. Színek mellett különböző alakzatok is jelzik a gombokat. A háttérbe tett böngészőfülnél megáll a játék.
-- A főmenü piros Buzz gombja kiválasztott korosztály nélkül most a minijáték-választót nyitja meg: kék = Békaugrás, narancs = Meteorvadász. Mindkét játék közvetlenül egérrel is indítható. A piros Buzz a játék indítására és újrajátszására is használható.
+- A főmenü piros Buzz gombja kiválasztott korosztály nélkül most a minijáték-választót nyitja meg: kék = Békaugrás, narancs = Meteorvadász, zöld = Szafari kaland. Mindhárom játék közvetlenül egérrel is indítható. A piros Buzz a játék indítására és újrajátszására is használható.
 - A `meteor-game.js` tartalmazza a tesztelhető játéklogikát, a `meteor-ui.js` a megjelenítést és a vezérlést.
 
 ## Sprint 7 – Békaugrás (3–7 évesek)
@@ -115,11 +123,12 @@ A gombok sorrendje és WebHID jelentésformátuma a saját [BuzzQuiz](https://gi
 | 6 | Junior felfedezők (7–9): műveltség, logika, tudomány |
 | 7 | Békaugrás (3–7): animált ügyességi verseny |
 | 8 | Meteorvadász (4–9): animált űrhajós reflexjáték |
-| 9 | Jutalmak és animációk |
-| 10 | Újabb ügyességi minijáték |
-| 11 | Narráció, zene és hanghatások fejlesztése |
-| 12 | Szülői beállítások |
-| 13 | Tesztelés és kiadás |
+| 9 | Szafari kaland (3–7): animált állatfotózás |
+| 10 | Négy számból választós számtippelő játék |
+| 11 | Jutalmak, trófeák és győzelmi animációk |
+| 12 | Narráció, zene és hanghatások fejlesztése |
+| 13 | Szülői beállítások |
+| 14 | Tesztelés és kiadás |
 
 A legkisebbeknél nincs olvasás, időnyomás vagy pontlevonás. A feladatokhoz szükséges hangok már a megfelelő játék sprintjében elkészülnek. A végső cél a Buzz kontrollerrel végigjátszható játékgyűjtemény.
 
