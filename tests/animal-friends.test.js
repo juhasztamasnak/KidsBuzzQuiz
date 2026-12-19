@@ -6,8 +6,8 @@ const rng=()=>.37;
 const colorFor=round=>colors[round.choices.findIndex(c=>c.id===round.correct)];
 test('six distinct interactive activities and four sequential bathing actions',()=>{
   const rounds=makeRounds(rng);
-  assert.deepEqual(rounds.map(r=>r.type),['sound','feed','train','egg','home','wash','wash','wash','wash']);
-  const wash=rounds.slice(5);
+  assert.deepEqual(rounds.map(r=>r.type),['sound','feed','train','egg','home','wash','wash','wash','wash','recognize','count','size','object']);
+  const wash=rounds.slice(5,9);
   assert.deepEqual(wash.map(r=>r.correct),['water','sponge','towel','brush']);
   assert.ok(wash.every(r=>r.animal==='pig'));
   assert.ok(wash.every(r=>r.choices===wash[0].choices));
@@ -40,10 +40,10 @@ test('multiplayer answers independently, duplicate and invalid player ignored',(
 });
 test('finish after every activity and bath step',()=>{
   let game=newGame(2,rng);
-  for(let i=0;i<9;i++){
+  for(let i=0;i<game.rounds.length;i++){
     const c=colorFor(game.rounds[game.index]);game=answer(game,0,c);game=answer(game,1,c);game=next(game);
   }
-  assert.equal(game.phase,'finished');assert.deepEqual(game.stars,[9,9]);assert.equal(next(game),game);
+  assert.equal(game.phase,'finished');assert.deepEqual(game.stars,[13,13]);assert.equal(next(game),game);
 });
 test('media is available offline for every animal',()=>{
   require('../animal-media');

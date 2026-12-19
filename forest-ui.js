@@ -6,13 +6,15 @@
   function shape(type,outline=false){return el('span','forest-shape shape-'+type+(outline?' shape-hole':''));}
   function mushroom(hue){const n=el('span','forest-mushroom');n.style.setProperty('--hue',hue);n.append(el('span','forest-cap'),el('span','forest-stem'));return n;}
   function dots(n){const d=el('span','forest-dots');for(let i=0;i<n;i++)d.append(el('i'));return d;}
+  function stageInfo(r){return r.title?['🐾',r.title]:ForestAdventure.stages[['recognize','food','home','color','shape','count','group'].indexOf(r.type)];}
   function create({count,onHome}){
     let game=null,advanceAt=0,timer=0;
     const scene=$('forest-scene'),choices=$('forest-choices'),status=$('forest-feedback');
-    function stopAudio(){clearTimeout(timer);try{root.speechSynthesis?.cancel();}catch{}}
+    function stopAudio(){root.QuizNarration?.stop();clearTimeout(timer);try{root.speechSynthesis?.cancel();}catch{}}
     function speak(report=false){
       if(!game||game.phase!=='question')return;
       $('forest-audio-note').hidden=true;
+      if(root.QuizNarration){root.QuizNarration.play(root.QuizNarration.parts(game.rounds[game.index],'question'),{onMissing:()=>{$('forest-audio-note').hidden=false;}});return;}
       try{
         const synth=root.speechSynthesis;
         const voice=synth?.getVoices().find(v=>/^hu(?:[-_]|$)/i.test(v.lang));
@@ -27,12 +29,13 @@
       $('forest-intro').hidden=false;$('forest-play').hidden=true;$('forest-finish').hidden=true;
       $('forest-audio-note').hidden=true;
     }
-    function start(){if(game)return;game=ForestAdventure.newGame(count());render();speak();}
+    function start(mode='full'){if(game)return;game=ForestAdventure.newGame(count(),Math.random,mode);render();speak();}
     function renderPlayers(){
       $('forest-players').replaceChildren(...game.stars.map((n,i)=>el('span','forest-player'+(game.correct[i]?' solved':''),(i+1)+'. ⭐ '+n+(game.correct[i]?' ✓':''))));
     }
     function renderProgress(){
-      $('forest-progress').replaceChildren(...ForestAdventure.stages.map(([emoji,title],i)=>{
+      $('forest-progress').replaceChildren(...game.rounds.map((r,i)=>{
+        const [emoji,title]=stageInfo(r);
         const n=el('span','forest-stop'+(i<game.index?' done':i===game.index?' current':''),i<game.index?'⭐':emoji);
         n.title=title;n.setAttribute('aria-label',title+(i<game.index?', kész':i===game.index?', most':''));return n;
       }));
@@ -65,13 +68,13 @@
         stopAudio();$('forest-final-stars').replaceChildren(...game.stars.map((n,i)=>el('p','',(i+1)+'. játékos · '+'⭐'.repeat(n))));$('forest-replay').focus();return;
       }
       const r=game.rounds[game.index];
-      $('forest-task-title').textContent=ForestAdventure.stages[game.index][1];
+      $('forest-task-title').textContent=stageInfo(r)[1];
       $('forest-prompt').textContent=r.prompt;
       $('forest-audio-note').hidden=true;status.textContent='';$('forest-next').hidden=true;$('forest-speak').disabled=false;
       renderScene(r);renderProgress();renderPlayers();
       choices.replaceChildren(...r.choices.map((o,i)=>{
         const color=ForestAdventure.colors[i],b=el('button','forest-choice choice-'+color);
-        b.type='button';b.dataset.color=color;b.setAttribute('aria-label',o.label+' – '+ForestAdventure.colorNames[color]+' gomb');
+        b.type='button';b.dataset.color=color;if(r.type==='color')b.style.setProperty('--btn',o.hue);b.setAttribute('aria-label',o.label+' – '+ForestAdventure.colorNames[color]+' gomb');
         b.append(optionVisual(o,r),el('span','forest-button-dot'));
         b.addEventListener('click',()=>{if(game?.phase!=='question')return;const p=game.correct.findIndex(c=>!c);if(p>=0)choose(p,color);});
         return b;
@@ -113,14 +116,16 @@
       stopAudio();game=ForestAdventure.next(game);render();speak();
     }
     function input({player,color}){
-      if(!game){if(player===0&&color==='red')start();return;}
+      if(!game){if(player===0&&color==='red')start();else if(player===0&&color==='blue')start('short');else if(player===0&&color==='green')start('theme');return;}
       if(color==='red'){
         if(game.phase==='question')speak(true);
         else if(game.phase==='celebrate')advance();
         else if(game.phase==='finished'&&player===0)reset();
       }else choose(player,color);
     }
-    $('forest-start').addEventListener('click',start);
+    $('forest-start').addEventListener('click',()=>start());
+    $('forest-short').addEventListener('click',()=>start('short'));
+    $('forest-theme').addEventListener('click',()=>start('theme'));
     $('forest-home').addEventListener('click',onHome);
     $('forest-speak').addEventListener('click',()=>speak(true));
     $('forest-next').addEventListener('click',advance);

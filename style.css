@@ -377,3 +377,25 @@ main:has(#number-screen:not([hidden]) #number-play:not([hidden])){max-width:1450
 main:has(#fishing-screen:not([hidden]) #fishing-play:not([hidden])){max-width:none;width:100%;height:100vh;height:100dvh;min-height:570px;padding:8px 12px 12px;display:flex;flex-direction:column;gap:8px}main:has(#fishing-screen:not([hidden]) #fishing-play:not([hidden]))>header{flex:0 0 auto;gap:8px;flex-wrap:nowrap}main:has(#fishing-screen:not([hidden]) #fishing-play:not([hidden])) .logo{width:37px;height:37px;font-size:26px}main:has(#fishing-screen:not([hidden]) #fishing-play:not([hidden])) h1{font-size:clamp(1.25rem,2.4vw,1.8rem)}
 #fishing-screen:has(#fishing-play:not([hidden])){flex:1;min-height:0;margin:0;display:flex}#fishing-screen:has(#fishing-play:not([hidden])) .fishing-stage{display:flex;flex-direction:column;flex:1;min-width:0;min-height:0;padding:7px 10px 10px;border-radius:20px}#fishing-play:not([hidden]){flex:1;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}#fishing-play .fishing-board{min-height:0}#fishing-play #fishing-canvas{position:absolute;inset:0;width:100%;height:100%}#fishing-play .frog-controls{padding-top:7px;padding-bottom:0}#fishing-play .frog-player{width:min(100%,560px);justify-self:center}#fishing-play .frog-key{min-height:36px}
 @media(max-width:650px){.fishing-stage{padding:10px 6px}.fishing-target{font-size:.72rem}main:has(#fishing-screen:not([hidden]) #fishing-play:not([hidden])){min-height:650px;padding:5px}main:has(#fishing-screen:not([hidden]) #fishing-play:not([hidden])) .logo{display:none}}
+.quiz-short{display:inline-block;margin:.5rem;padding:.8rem 1.2rem;border:3px solid #fff;border-radius:20px;background:#2375e9;color:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #174e9e}
+.farm-count-row{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:100%}
+.farm-count-row img{width:min(20%,150px);height:auto;object-fit:contain}
+.farm-count-dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:75%;max-width:100px}
+.farm-count-dots i{width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 3px #0005}
+.farm-extra-clue{font-size:clamp(70px,12vw,150px);text-align:center;margin:auto}
+.farm-home-picture{display:flex;align-items:center;justify-content:center;gap:3px;font-size:clamp(36px,6vw,90px)}
+.farm-home-picture span+span{font-size:.55em}
+.farm-home-picture.home-sty{background:#a36a42;border:5px solid #633b20;border-radius:35%;padding:8px}
+.farm-progress,.forest-progress,#detective-progress,#junior-progress{flex-wrap:wrap}
+.quiz-theme{background:#20a95c;box-shadow:0 4px 0 #14743d}
+.farm-home-picture{position:relative;width:min(90%,125px);height:90px;display:grid;place-items:center}
+.farm-home-building{display:block;position:relative;width:80%;height:78%;border:3px solid #6f391a;border-radius:8px}
+.home-kennel .farm-home-building{background:#e8bc78;clip-path:polygon(0 40%,50% 0,100% 40%,100% 100%,0 100%)}
+.home-kennel .farm-home-building::before{content:"";position:absolute;inset:0 0 58%;background:#a74b29}
+.home-kennel .farm-home-building::after{content:"";position:absolute;bottom:0;left:35%;width:30%;height:54%;border-radius:50% 50% 0 0;background:#403024}
+.home-barn .farm-home-building{background:#cb493c;clip-path:polygon(0 35%,22% 10%,78% 10%,100% 35%,100% 100%,0 100%);height:95%;width:98%}
+.home-barn .farm-home-building::before{content:"";position:absolute;top:12%;left:42%;width:16%;height:18%;background:#fff1b3}
+.home-barn .farm-home-building::after{content:"";position:absolute;bottom:0;left:20%;width:60%;height:54%;background:repeating-linear-gradient(90deg,#f6dfb1 0 8px,#a74b29 8px 13px);border:3px solid #fff3da}
+.farm-home-picture.home-sty{background:#a06c45;border:0;border-radius:50%}
+.home-sty .farm-home-building{background:#79502e;border:5px dashed #e6b37a;border-radius:50%;height:65%;width:96%;transform:translateY(7px)}
+.farm-home-detail{position:absolute;bottom:0;right:0;font-size:30px!important}

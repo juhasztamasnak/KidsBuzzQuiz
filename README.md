@@ -6,6 +6,24 @@ Magyar nyelvű, offline PC-s játékgyűjtemény gyerekeknek, PS2 Buzz kontrolle
 
 A KidsBuzzQuiz nem pusztán gyerekkvíz, hanem **Buzz kontrollerrel játszható, színes, interaktív minijáték-gyűjtemény**. Minden későbbi sprintnél és gyermekjáték-projektnél ezt a célt részesítsük előnyben: animált, látványos, cselekvésen alapuló játékmechanika; nagy, jól elkülöníthető elemek; életkorhoz igazított kihívás; olvasás nélkül is érthető visszajelzések; többjátékos, Buzz-barát vezérlés.
 
+## Sprint 12 – Kvízexpedíció és magyar narráció
+
+Mind a négy korosztályi játékban a piros Buzz a teljes, a kék a rövid, a zöld a tematikus kalandot indítja. Egérrel is választhatók. A minijátékok változatlanul elérhetők.
+
+| Korosztály | Rövid | Teljes | Tematikus |
+|---|---:|---:|---|
+| 2–4 | 9 | 13 | Állatbarátok (5) |
+| 3–5 | 7 | 11 | Erdei és vízi világ (6) |
+| 5–7 | 8 | 12 | Memória és minták (5) |
+| 7–9 | 10 | 15 | Matek és logika (12) |
+
+- Új feladatok: állati nyomok, számlálás, méret, hétköznapi tárgyak; időjárás, minta, vízi állatok; szűrt számlálás, számok összehasonlítása, élőhely és háromelemű kód. A Junior bank 60 különböző kérdést tartalmaz öt témában.
+- A farmon a kutyaház, malacól és istálló különböző, saját CSS-illusztrációt kapott, és sosem jelennek meg egymás mellett válaszlehetőségként.
+- A gombák sorrendje a négy Buzz-gomb sorrendjével egyezik meg: kék, narancs, zöld, sárga.
+- A magyar Microsoft Szabolcs Windows OneCore hanggal előállított 473 helyi WAV-részlet a kérdéseket, válaszszíneket, válaszokat, memóriautasításokat és Junior-magyarázatokat fedi le. Az alkalmazás a részleteket sorrendben játssza le. A piros Buzz vagy a hangszóró ismétel, az állathangok is megmaradnak. Nincs szükség internetre vagy telepített magyar hangra a már generált fájlok lejátszásához.
+- A hangok a `quiz-audio/` mappában, a hozzárendelések a `quiz-audio-index.js` fájlban vannak. Új kérdés esetén futtasd a `node generate-quiz-index.js` parancsot, majd Windows PowerShellben a `powershell -NoProfile -File generate-quiz-audio.ps1` parancsot (magyar OneCore hang szükséges). A meglévő fájlokat a szkript nem generálja újra.
+- A `node --test` ellenőrzi a játéklogikát, a módokat és a hangfájlok meglétét.
+
 ## Sprint 11 - Horgászverseny (4-9 évesek)
 
 - 1-4 játékos saját, animált horgászhelyen, 12 hal kifogásáért versenyez. Minden játékos három-három halat fog ki a négy Buzz-színből, külön véletlen sorrendben.
@@ -143,10 +161,11 @@ A gombok sorrendje és WebHID jelentésformátuma a saját [BuzzQuiz](https://gi
 | 9 | Szafari kaland (3–7): animált állatfotózás |
 | 10 | Négy számból választós számtippelő játék |
 | 11 | Horgászverseny (4-9): színfelismerés és kapásidőzítés |
-| 12 | Jutalmak, trófeák és győzelmi animációk |
-| 13 | Narráció, zene és hanghatások fejlesztése |
-| 14 | Szülői beállítások |
-| 15 | Tesztelés és kiadás |
+| 12 | Korosztályos kvízek bővítése és offline magyar narráció |
+| 13 | Természetes, gyerekbarát magyar narráció (hangpróbák, jóváhagyás, offline hangfájlok) |
+| 14 | Jutalmak, trófeák, zene és győzelmi animációk |
+| 15 | Szülői beállítások |
+| 16 | Tesztelés és kiadás |
 
 A legkisebbeknél nincs olvasás, időnyomás vagy pontlevonás. A feladatokhoz szükséges hangok már a megfelelő játék sprintjében elkészülnek. A végső cél a Buzz kontrollerrel végigjátszható játékgyűjtemény.
 

@@ -5,8 +5,8 @@ const api=require('../animal-detectives');
 test('eight varied cases have four unique choices and a single right answer',()=>{
   for(let i=0;i<100;i++){
     const rounds=api.makeRounds();
-    assert.equal(rounds.length,8);
-    assert.deepEqual(rounds.map(r=>r.type),['memory','clue','add','pattern','missing','subtract','odd','pattern']);
+    assert.equal(rounds.length,12);
+    assert.deepEqual(rounds.map(r=>r.type),['memory','clue','add','pattern','missing','subtract','odd','pattern','filter-count','compare','habitat','pattern']);
     for(const r of rounds){assert.equal(r.choices.length,4);assert.equal(new Set(r.choices.map(c=>c.id)).size,4);assert.equal(r.choices.filter(c=>c.id===r.correct).length,1);}
     assert.equal(rounds[0].study[rounds[0].focus].id,rounds[0].correct);
     assert.equal(rounds[4].study.filter(a=>!rounds[4].display.includes(a))[0].id,rounds[4].correct);
@@ -25,7 +25,7 @@ test('memory blocks answers until ready, and no player loses stars for mistakes'
 });
 test('all four players finish every case, including second memory stage',()=>{
   let s=api.newGame(4);
-  for(let i=0;i<8;i++){
+  for(let i=0;i<s.rounds.length;i++){
     assert.equal(s.index,i);
     if([0,4].includes(i)){assert.equal(s.phase,'study');s=api.reveal(s);}
     else assert.equal(s.phase,'question');
@@ -33,7 +33,7 @@ test('all four players finish every case, including second memory stage',()=>{
     for(let p=0;p<4;p++)s=api.answer(s,p,color);
     assert.equal(s.phase,'celebrate');s=api.next(s);
   }
-  assert.equal(s.phase,'finished');assert.deepEqual(s.stars,[8,8,8,8]);
+  assert.equal(s.phase,'finished');assert.deepEqual(s.stars,[12,12,12,12]);
   assert.equal(api.answer(s,0,'blue'),s);assert.throws(()=>api.newGame(0));
 });
 

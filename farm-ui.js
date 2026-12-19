@@ -11,7 +11,7 @@
     const stage=$('farm-stage'),scene=$('farm-scene'),choices=$('farm-choices');
     if(root.FarmBackdrop)stage.style.backgroundImage='url("'+root.FarmBackdrop+'")';
     function stopAudio(){
-      audioToken++;
+      audioToken++;root.QuizNarration?.stop();
       if(audio){audio.pause();audio=null;}
       try{root.speechSynthesis?.cancel();}catch{}
     }
@@ -41,7 +41,12 @@
     function playPrompt(report=false){
       if(!game||game.phase!=='question')return;
       const r=game.rounds[game.index];
-      if(r.type==='sound'||r.type==='egg')playSound(r.animal);
+      if(root.QuizNarration){
+        stopAudio();clearAudioNotice();
+        const parts=root.QuizNarration.parts(r);
+        if(r.type==='sound'||r.type==='egg')parts.splice(1,0,{src:AnimalMedia[r.animal].sound});
+        root.QuizNarration.play(parts,{onMissing:()=>notice('A hang nem indult el – kattints a hangszóróra!')});
+      }else if(r.type==='sound'||r.type==='egg')playSound(r.animal);
       else speak(r.prompt,report);
     }
     function reset(){
@@ -49,18 +54,15 @@
       $('farm-intro').hidden=false;$('farm-play').hidden=true;$('farm-finish').hidden=true;
       $('farm-welcome-animals').replaceChildren(...['dog','pig','sheep','cat'].map(id=>image(id)));
     }
-    function start(){
-      stopAudio();game=AnimalFriends.newGame(count());advanceAt=0;renderRound();playPrompt();
+    function start(mode='full'){
+      stopAudio();game=AnimalFriends.newGame(count(),Math.random,mode);advanceAt=0;renderRound();playPrompt();
     }
     function renderProgress(){
       const el=$('farm-progress');el.replaceChildren();
-      const names=['Pajta','Etetés','Vonat','Tojás','Otthon','Fürdetés'];
-      const icons=['🚪','🍎','🚂','🥚','🏠','🫧'];
-      const index=Math.min(game.index,5);
-      names.forEach((name,i)=>{
-        const dot=make('span','farm-progress-dot'+(i<index?' done':i===index?' current':''),i<index?'⭐':icons[i]);
-        dot.title=name;dot.setAttribute('aria-label',name+(i<index?' – kész':i===index?' – most':''));
-        el.append(dot);
+      const icons={sound:'🚪',feed:'🍎',train:'🚂',egg:'🥚',home:'🏠',wash:'🫧',recognize:'🐾',count:'🔢',size:'🐘',object:'🎒'};
+      game.rounds.forEach((r,i)=>{
+        const dot=make('span','farm-progress-dot'+(i<game.index?' done':i===game.index?' current':''),i<game.index?'⭐':icons[r.type]);
+        dot.title=r.title;dot.setAttribute('aria-label',r.title);el.append(dot);
       });
     }
     function renderPlayers(){
@@ -85,6 +87,10 @@
         nest.append(make('div','farm-nest-twigs'),make('div','farm-egg'),image(r.animal,'farm-hatchling'));
         scene.append(nest);return;
       }
+      if(r.type==='count'){
+        const row=make('div','farm-count-row');for(let i=0;i<r.quantity;i++)row.append(image(r.animal));scene.append(row);return;
+      }
+      if(!r.animal){scene.append(make('div','farm-extra-clue',r.clue));return;}
       const h=hero(r.animal);scene.append(h);
       if(r.type==='feed'){
         h.append(make('span','farm-hunger','♥'));
@@ -115,6 +121,10 @@
       }else if(r.type==='train'){
         const wagon=make('div','farm-wagon');wagon.append(make('span','farm-wagon-bed'),make('span','farm-wheel wheel-one'),make('span','farm-wheel wheel-two'));
         b.append(wagon);
+      }else if(option.dots){
+        const dots=make('span','farm-count-dots');for(let i=0;i<option.dots;i++)dots.append(make('i'));b.append(dots);
+      }else if(r.type==='home'&&['kennel','barn','sty'].includes(option.id)){
+        const prop=make('span','farm-home-picture home-'+option.id);prop.append(make('span','farm-home-building'),make('span','farm-home-detail',({kennel:'🦴',barn:'🌾',sty:'💧'})[option.id]));b.append(prop,make('span','farm-prop-label',option.label));
       }else if(option.animal){
         b.append(image(option.animal,'farm-option-animal'));
       }else{
@@ -197,14 +207,16 @@
       stopAudio();clearTimeout(feedbackTimer);game=AnimalFriends.next(game);renderRound();playPrompt();
     }
     function input({player,color}){
-      if(!game){if(player===0&&color==='red')start();return;}
+      if(!game){if(player===0&&color==='red')start();else if(player===0&&color==='blue')start('short');else if(player===0&&color==='green')start('theme');return;}
       if(color==='red'){
         if(game.phase==='celebrate')advance();
         else if(game.phase==='finished'&&player===0)reset();
         else if(game.phase==='question')playPrompt(true);
       }else choose(player,color);
     }
-    $('farm-start').addEventListener('click',start);
+    $('farm-start').addEventListener('click',()=>start());
+    $('farm-short').addEventListener('click',()=>start('short'));
+    $('farm-theme').addEventListener('click',()=>start('theme'));
     $('farm-next').addEventListener('click',advance);
     $('farm-speak').addEventListener('click',()=>playPrompt(true));
     $('farm-replay').addEventListener('click',reset);
