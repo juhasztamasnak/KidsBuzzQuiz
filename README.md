@@ -13,6 +13,7 @@ A KidsBuzzQuiz nem pusztán gyerekkvíz, hanem **Buzz kontrollerrel játszható,
 - A pontos tipp 2 csillagot ér. Ha nincs pontos válasz, a legközelebbi tippek 1–1 csillagot kapnak; egyjátékos módban a nehézségtől függően legfeljebb 1, 3 vagy 5 eltérés ér egy csillagot. Nincs pontlevonás, a végén azonos pontszám döntetlen.
 - A tippek csak akkor jelennek meg, amikor mindenki választott; ekkor a drágakövek számozott sorokba rendeződnek. Az első játékos piros Buzz gombja léptet és új játékot indít. Egérrel a következő még nem válaszolt játékos választ.
 - Indítás a főmenü kincskártyájáról vagy a minijáték-választó sárga gombjával. A `number-guess.js` a játékszabályokat, a `number-ui.js` a felületet és vezérlést tartalmazza; offline működik.
+- Egérrel a négy korosztálykártya (az állatfej és a korosztály felirata is) közvetlenül megnyitja a kiválasztott kvízt. Buzz kontrollerrel és billentyűzettel továbbra is színt kell választani, majd a piros gombbal megerősíteni.
 
 ## Sprint 9 - Szafari kaland (3–7 évesek)
 

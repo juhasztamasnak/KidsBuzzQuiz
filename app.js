@@ -208,7 +208,7 @@ function buildMenu(){
       if(cls==='world-icon')span.setAttribute('aria-hidden','true');
       card.append(span);
     }
-    card.addEventListener('click',()=>navigate({type:'select',id:world.id}));
+    card.addEventListener('click',()=>navigate({type:'open-world',id:world.id}));
     $('worlds').append(card);
   }
   $('frog-launch').addEventListener('click',()=>navigate({type:'frog'}));

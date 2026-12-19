@@ -55,13 +55,21 @@ test('complete HTML initializes and all eight games plus setup open in a real br
           ['animal-detectives','detectives','detective','detective-home'],
           ['junior-explorers','junior','junior','junior-home']
         ]){
-          document.querySelector('[data-world="'+world+'"]').click();
-          $('confirm-world').click();
-          check(visible(screen+'-screen'),screen+' did not open');
+          const card=document.querySelector('[data-world="'+world+'"]');
+          card.querySelector('.world-icon').click();
+          check(visible(screen+'-screen'),screen+' did not open on icon click');
+          $(home).click();
+          card.querySelector('.world-age').click();
+          check(visible(screen+'-screen'),screen+' did not open on age click');
           $(prefix+'-start').click();
           check(visible(prefix+'-play'),prefix+' did not start');
           $(home).click();check(visible('home-screen'),prefix+' did not return');
         }
+        $('home-screen').dispatchEvent(new KeyboardEvent('keydown',{key:'1',bubbles:true}));
+        check(visible('home-screen'),'keyboard selection should not open immediately');
+        $('home-screen').dispatchEvent(new KeyboardEvent('keydown',{key:'5',bubbles:true}));
+        check(visible('animals-screen'),'keyboard selection and confirmation failed');
+        $('animal-home').click();
         for(const game of ['frog','meteor','safari','number']){
           $(game+'-launch').click();check(visible(game+'-screen'),game+' did not open');
           $(game+'-start').click();check(visible(game+'-play'),game+' did not start');

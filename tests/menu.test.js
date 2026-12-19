@@ -48,11 +48,15 @@ test('unselected red opens arcade selection, but other players do not navigate',
   assert.deepEqual(input(initial(),'blue',1),initial());
   assert.deepEqual(input(input(initial(),'green'),'red',2),{screen:'home',selected:'animal-detectives'});
 });
-test('mouse uses the same state transitions',()=>{
-  const selected=transition(initial(),{type:'select',id:worlds[2].id});
-  assert.equal(transition(selected,{type:'confirm'}).screen,'detectives');
-  assert.deepEqual(transition(selected,{type:'home'}),initial());
-  assert.deepEqual(transition(initial(),{type:'select',id:'unknown'}),initial());
+test('one mouse click opens each world directly; controller selection remains two steps',()=>{
+  for(const world of worlds){
+    const selected=transition(initial(),{type:'select',id:world.id});
+    const opened=transition(initial(),{type:'open-world',id:world.id});
+    assert.deepEqual(opened,transition(selected,{type:'confirm'}));
+    assert.notEqual(opened.screen,'home');
+    assert.deepEqual(transition(opened,{type:'home'}),initial());
+  }
+  assert.deepEqual(transition(initial(),{type:'open-world',id:'unknown'}),initial());
 });
 test('setup isolates inputs from menu navigation',()=>{
   const setup=transition(initial(),{type:'setup'});
