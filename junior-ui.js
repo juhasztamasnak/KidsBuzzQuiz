@@ -53,11 +53,12 @@
         const r=game.rounds[game.index];stopAudio();
         for(const c of choices.children){c.disabled=true;c.classList.toggle('found',c===b);}
         $('junior-explanation').textContent='⭐ '+r.explanation;$('junior-explanation').hidden=false;
-        feedback.textContent='Minden felfedező megoldotta!';$('junior-next').hidden=false;allowedAt=performance.now()+500;speak();
+        feedback.textContent='Minden felfedező megoldotta!';$('junior-next').hidden=false;allowedAt=performance.now()+500;
+        if(root.QuizNarration?.feedback)root.QuizNarration.feedback('praise',game.stars.length,root.QuizNarration.parts(r,'reveal'));else speak();
       }else{
         feedback.textContent=(player+1)+'. játékos: '+(game.last.hit?'Megvan! ★':'Próbáld újra!');
         // Do not highlight the correct answer until everyone has solved it.
-        if(!game.last.hit){b.classList.add('try-again');timer=setTimeout(()=>b.classList.remove('try-again'),500);}
+        if(!game.last.hit){root.QuizNarration?.feedback?.('retry',game.stars.length);b.classList.add('try-again');timer=setTimeout(()=>b.classList.remove('try-again'),500);}
       }
     }
     function go(){

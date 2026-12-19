@@ -186,7 +186,7 @@
       for(const button of choices.children)button.disabled=true;
       $('farm-feedback').textContent='Hurrá! ⭐';$('farm-next').hidden=false;$('farm-speak').disabled=true;
       advanceAt=performance.now()+750;
-      feedbackSound(true);
+      root.QuizNarration?.feedback?.('praise',game.stars.length);
     }
     function choose(player,color){
       if(!game||game.phase!=='question')return;
@@ -199,7 +199,8 @@
       if(game.phase==='celebrate'){celebrate(r,b);return;}
       clearTimeout(feedbackTimer);
       $('farm-feedback').textContent=good?'Ügyes vagy! ⭐':'Próbáld meg újra! 🙂';
-      if(good)feedbackSound(true);
+      if(!good)root.QuizNarration?.feedback?.('retry',game.stars.length);
+      else feedbackSound(true);
       feedbackTimer=setTimeout(()=>{if(b.isConnected)b.classList.remove('farm-wrong','farm-pressed');},600);
     }
     function advance(){

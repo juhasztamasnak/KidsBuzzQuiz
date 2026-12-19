@@ -12,6 +12,12 @@ try{
 input.setMapping(mapping);
 if(mapping.length) $('count').value=String(mapping.length/5);
 const count=()=>Number($('count').value);
+const quizCountIds=['farm-count','forest-count','detective-count','junior-count'];
+function syncQuizCounts(){for(const id of quizCountIds)$(id).value=String(count());}
+function setCount(n){
+  if(!Number.isInteger(n)||n<1||n>4)return;
+  $('count').value=String(n);syncQuizCounts();resetTest();renderStatus();
+}
 const lights=new BuzzLights(navigator.hid,status=>{
   $('light-status').textContent=({ready:'A piros fények engedélyezve.',disconnected:'A fényvezérlő lecsatlakozott.',error:'A fényvezérlés nem sikerült. Próbáld újra.'})[status];
   $('lights').disabled=status==='ready';
@@ -95,7 +101,9 @@ function endCalibration(){
 function resetTest(){
   flashes.clear();updateLights();renderPlayers();
 }
-$('count').addEventListener('change',()=>{resetTest();renderStatus();});
+$('count').addEventListener('change',()=>setCount(count()));
+for(const id of quizCountIds)$(id).addEventListener('change',()=>setCount(Number($(id).value)));
+syncQuizCounts();
 $('calibrate').addEventListener('click',()=>{
   resetTest();calibration=[];$('count').disabled=true;$('calibrate').disabled=true;
   $('calibration').hidden=false;$('progress').max=count()*5;prompt();
@@ -145,10 +153,16 @@ function poll(){
 }
 window.addEventListener('pagehide',()=>{if(lights.device)void lights.device.sendReport(0,new Uint8Array(7)).catch(()=>{});});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){flashes.clear();void lights.clear();farm.stopAudio();forest.stopAudio();detectives.stopAudio();junior.stopAudio();frog.pause();meteor.pause();safari.pause();fishing.pause();}else if(menu.screen==='frog'){frog.resume();}else if(menu.screen==='meteor'){meteor.resume();}else if(menu.screen==='safari'){safari.resume();}else if(menu.screen==='fishing'){fishing.resume();}});
+const narratedMinigames=['frog','meteor','safari','number','fishing'];
+function speakRules(id){
+  const note=$(id+'-rules-note');note.hidden=true;
+  globalThis.QuizNarration?.rules(id,{onMissing:()=>{note.hidden=false;}});
+}
 function navigate(action){
   const previous=menu;
   menu=KidsMenu.transition(menu,action);
   if(previous===menu)return;
+  if(previous.screen!==menu.screen)globalThis.QuizNarration?.stop();
   if(previous.screen==='setup'&&menu.screen!=='setup'&&calibration)endCalibration();
   if(previous.screen==='animals'&&menu.screen!=='animals')farm.stopAudio();
   if(previous.screen!=='animals'&&menu.screen==='animals')farm.reset();
@@ -168,6 +182,7 @@ function navigate(action){
   if(previous.screen==='fishing'&&menu.screen!=='fishing')fishing.stop();
   if(previous.screen!=='fishing'&&menu.screen==='fishing')fishing.reset();
   renderMenu(previous.screen!==menu.screen);
+  if(previous.screen!==menu.screen&&narratedMinigames.includes(menu.screen))speakRules(menu.screen);
 }
 function renderMenu(focus=false){
   for(const screen of ['home','preview','setup','animals','forest','detectives','junior','frog','arcade','arcade-more','meteor','safari','number','fishing'])$(screen+'-screen').hidden=menu.screen!==screen;
@@ -204,6 +219,7 @@ function renderMenu(focus=false){
   }
 }
 function buildMenu(){
+  for(const id of narratedMinigames)$(id+'-rules-speak').onclick=()=>speakRules(id);
   for(const world of KidsMenu.worlds){
     const card=document.createElement('button');
     card.type='button';card.className='world-card '+world.color;card.dataset.world=world.id;
@@ -244,11 +260,11 @@ const farm=FarmUI.create({count,onHome:()=>navigate({type:'home'})});
 const forest=ForestUI.create({count,onHome:()=>navigate({type:'home'})});
 const detectives=DetectiveUI.create({count,onHome:()=>navigate({type:'home'})});
 const junior=JuniorUI.create({count,onHome:()=>navigate({type:'home'})});
-const frog=FrogUI.create({count,setCount:n=>{$('count').value=String(n);resetTest();renderStatus();},onHome:()=>navigate({type:'home'})});
-const meteor=MeteorUI.create({count,setCount:n=>{$('count').value=String(n);resetTest();renderStatus();},onHome:()=>navigate({type:'home'})});
-const safari=SafariUI.create({count,setCount:n=>{$('count').value=String(n);resetTest();renderStatus();},onHome:()=>navigate({type:'home'})});
-const numberGame=NumberUI.create({count,setCount:n=>{$('count').value=String(n);resetTest();renderStatus();},onHome:()=>navigate({type:'home'})});
-const fishing=FishingUI.create({count,setCount:n=>{$('count').value=String(n);resetTest();renderStatus();},onHome:()=>navigate({type:'home'})});
+const frog=FrogUI.create({count,setCount,onHome:()=>navigate({type:'home'})});
+const meteor=MeteorUI.create({count,setCount,onHome:()=>navigate({type:'home'})});
+const safari=SafariUI.create({count,setCount,onHome:()=>navigate({type:'home'})});
+const numberGame=NumberUI.create({count,setCount,onHome:()=>navigate({type:'home'})});
+const fishing=FishingUI.create({count,setCount,onHome:()=>navigate({type:'home'})});
 buildMenu();renderPlayers();poll();
 if(Object.keys(globalThis.QuizNeuralIndex||{}).length) $('neural-attribution').hidden=false;
 

@@ -20,8 +20,10 @@ test('subtraction scene marks exactly the departing animals and reveals the rema
   const elements=new Map(),document={createElement:()=>new MockElement(),getElementById:id=>{
     if(!elements.has(id))elements.set(id,new MockElement());return elements.get(id);
   }};
+  const spoken=[];
   const state=api.newGame(1,()=>.5),round=state.rounds[5],context={
     document,AnimalDetectives:{...api,newGame:()=>({...state,index:5,phase:'question'})},
+    QuizNarration:{stop(){},parts:r=>[r.prompt],play(){},feedback:(kind,n)=>spoken.push([kind,n])},
     performance:{now:()=>1000},clearTimeout:()=>{},setTimeout:()=>0
   };
   vm.runInNewContext(fs.readFileSync(require.resolve('../detective-ui'),'utf8'),context);
@@ -39,6 +41,7 @@ test('subtraction scene marks exactly the departing animals and reveals the rema
   ui.input({player:0,color:api.colors[wrongIndex]});
   assert.equal(scene.children[0].children[1].children.length,round.total);
   ui.input({player:0,color:api.colors[correctIndex]});
+  assert.deepEqual(spoken,[['retry',1],['praise',1]]);
   assert.equal(scene.children[0].children[0].children.length,round.remaining);
   assert.equal(scene.children[0].children[1].textContent,round.total+' − '+round.leaving+' = '+round.remaining+' ⭐');
 });

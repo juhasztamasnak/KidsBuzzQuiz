@@ -12,6 +12,7 @@
     }
     function start(){
       if(game)return;
+      root.QuizNarration?.stop();
       const n=Number($('number-count').value);setCount(n);
       game=api.newGame(n,$('number-mode').value);render();
     }

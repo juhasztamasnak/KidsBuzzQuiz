@@ -10,9 +10,9 @@
     if(phase==='reveal')return [round.explanation];
     return [round.prompt,...round.choices.flatMap((o,i)=>[names[Object.keys(names)[i]],clean(typeof o==='string'?o:o.label)])].filter(Boolean);
   }
-  let token=0,audio=null;
+  let token=0,audio=null,retryActive=false;
   function stop(){
-    token++;if(audio){audio.pause();audio=null;}
+    token++;retryActive=false;if(audio){audio.pause();audio=null;}
     try{root.speechSynthesis?.cancel();}catch{}
   }
   function play(list,{onMissing=()=>{},onEnd=()=>{}}={}){
@@ -37,6 +37,24 @@
     }
     next();
   }
-  const api={parts,clean,play,stop};
+  // Sprint 14 clips have a separate, atomically activated offline index.
+  function rules(id,options){
+    const src=root.Sprint14NeuralIndex?.[id];
+    play(src?[{src}]:[],options);
+    if(!src)options?.onMissing?.();
+  }
+  function feedback(kind,playerCount,tail=[]){
+    const id=kind==='retry'?'retry':playerCount===1?'praise':'praiseAll';
+    const src=root.Sprint14NeuralIndex?.[id];
+    if(kind==='retry'){
+      if(!src||retryActive)return;
+      play([{src}],{onEnd:()=>{retryActive=false;}});
+      // Missing/blocked audio can finish synchronously.
+      retryActive=audio!==null;
+      return;
+    }
+    play([...(src?[{src}]:[]),...tail]);
+  }
+  const api={parts,clean,play,stop,rules,feedback};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.QuizNarration=api;
 })(globalThis);

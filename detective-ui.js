@@ -112,9 +112,10 @@
           scene.replaceChildren(board);
         }else scene.replaceChildren(reward);
         feedback.textContent='Ügy megoldva! Mindenki kapott egy csillagot.';
-        $('detective-next').hidden=false;$('detective-speak').disabled=true;allowedAt=performance.now()+500;
+        $('detective-next').hidden=false;$('detective-speak').disabled=true;allowedAt=performance.now()+500;root.QuizNarration?.feedback?.('praise',game.stars.length);
       }else{
         b.classList.add(game.last.hit?'found':'try-again');
+        if(!game.last.hit)root.QuizNarration?.feedback?.('retry',game.stars.length);
         feedback.textContent=(player+1)+'. játékos: '+(game.last.hit?'Megvan a nyom! ★':'Nézd meg még egyszer! Próbáld újra.');
         feedbackTimer=setTimeout(()=>b.classList.remove('found','try-again'),550);
       }

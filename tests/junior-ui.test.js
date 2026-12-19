@@ -17,8 +17,8 @@ test('UI shows correct explanation only after every player solves, then advances
   }
   const elements=new Map(),document={createElement:()=>new MockElement(),getElementById:id=>{if(!elements.has(id))elements.set(id,new MockElement());return elements.get(id);}};
   const $=document.getElementById, state=api.newGame(2,()=>.5),round=state.rounds[0];
-  let now=1000,home=false;
-  const context={document,JuniorExplorers:{...api,newGame:()=>state},performance:{now:()=>now},clearTimeout:()=>{},setTimeout:()=>0};
+  let now=1000,home=false;const spoken=[];
+  const context={document,QuizNarration:{stop(){},parts:(r,phase)=>[phase==='reveal'?r.explanation:r.prompt],play(){},feedback:(kind,n,tail)=>spoken.push({kind,n,tail})},JuniorExplorers:{...api,newGame:()=>state},performance:{now:()=>now},clearTimeout:()=>{},setTimeout:()=>0};
   vm.runInNewContext(fs.readFileSync(require.resolve('../junior-ui'),'utf8'),context);
   const ui=context.JuniorUI.create({count:()=>2,onHome:()=>{home=true;}});
   ui.input({player:0,color:'red'});
@@ -30,10 +30,12 @@ test('UI shows correct explanation only after every player solves, then advances
   assert.equal($('junior-explanation').hidden,true);
   ui.input({player:0,color:api.colors[correct]});
   assert.equal($('junior-next').hidden,true);
+  assert.equal(spoken.length,1);assert.equal(spoken[0].kind,'retry');
   assert.equal($('junior-explanation').hidden,true);
   assert.ok($('junior-choices').children.every(b=>!b.disabled&& !b.className.includes('found')));
   $('junior-choices').children[correct].onclick();
   assert.equal($('junior-next').hidden,false);
+  assert.equal(spoken.length,2);assert.equal(spoken[1].kind,'praise');assert.equal(spoken[1].n,2);assert.equal(spoken[1].tail[0],round.explanation);
   assert.equal($('junior-explanation').textContent,'⭐ '+round.explanation);
   assert.ok($('junior-choices').children.every(b=>b.disabled));
   now+=600;ui.input({player:0,color:'red'});

@@ -97,7 +97,7 @@
       const outcome=el('div','forest-outcome');outcome.append(optionVisual(o,r),icon('✨','forest-sparkle'));
       scene.append(outcome);scene.classList.add('forest-complete');
       status.textContent='Sikerült! ⭐';$('forest-next').hidden=false;$('forest-speak').disabled=true;
-      advanceAt=performance.now()+650;rewardSound();
+      advanceAt=performance.now()+650;root.QuizNarration?.feedback?.('praise',game.stars.length);
     }
     function choose(player,color){
       if(!game||game.phase!=='question')return;
@@ -108,7 +108,7 @@
       if(game.phase==='celebrate'){celebrate(b);return;}
       b.classList.add(game.last.hit?'forest-hit':'forest-try');
       status.textContent=(player+1)+'. játékos: '+(game.last.hit?'ügyes vagy! ⭐':'próbáld újra! 🙂');
-      if(game.last.hit)rewardSound();
+      if(game.last.hit)rewardSound();else root.QuizNarration?.feedback?.('retry',game.stars.length);
       timer=setTimeout(()=>b.classList.remove('forest-try','forest-hit'),500);
     }
     function advance(){

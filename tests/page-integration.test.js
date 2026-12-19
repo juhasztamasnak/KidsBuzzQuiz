@@ -21,6 +21,11 @@ test('all menu screens exist as separate section elements with unique IDs',()=>{
   assert.doesNotMatch(html,/<\/section>\s+hidden\s+aria-labelledby=/);
   const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
   for(const [,id] of app.matchAll(/\$\('([^']+)'\)/g))assert.ok(ids.includes(id),'missing DOM element: '+id);
+  for(const prefix of ['farm','forest','detective','junior']){
+    const select=html.match(new RegExp('<select id="'+prefix+'-count">([\\s\\S]*?)</select>'));
+    assert.ok(select,prefix+' player selector missing');
+    assert.deepEqual([...select[1].matchAll(/<option value="(\d)">/g)].map(m=>m[1]),['1','2','3','4']);
+  }
   const server=fs.readFileSync(path.join(root,'server.js'),'utf8');
   for(const [,src] of html.matchAll(/<script\s+src="([^"]+)"/g)){
     assert.ok(fs.existsSync(path.join(root,src)),src);
@@ -61,7 +66,11 @@ test('complete HTML initializes and all nine games plus setup open in a real bro
           $(home).click();
           card.querySelector('.world-age').click();
           check(visible(screen+'-screen'),screen+' did not open on age click');
+          const n=prefix==='farm'?2:prefix==='forest'?3:4;
+          $(prefix+'-count').value=String(n);$(prefix+'-count').dispatchEvent(new Event('change'));
+          check($('count').value===String(n),'global player count not updated');
           $(prefix+'-start').click();
+          check($(prefix+'-players').children.length===n,'wrong number of quiz players');
           check(visible(prefix+'-play'),prefix+' did not start');
           $(home).click();check(visible('home-screen'),prefix+' did not return');
         }
@@ -69,6 +78,7 @@ test('complete HTML initializes and all nine games plus setup open in a real bro
         check(visible('home-screen'),'keyboard selection should not open immediately');
         $('home-screen').dispatchEvent(new KeyboardEvent('keydown',{key:'5',bubbles:true}));
         check(visible('animals-screen'),'keyboard selection and confirmation failed');
+        $('farm-count').value='1';$('farm-count').dispatchEvent(new Event('change'));
         $('animal-home').click();
         for(const game of ['frog','meteor','safari','number','fishing']){
           $(game+'-launch').click();check(visible(game+'-screen'),game+' did not open');

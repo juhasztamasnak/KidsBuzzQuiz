@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KidsBuzzQuiz – Játékok</title>
 <link rel="stylesheet" href="style.css">
-<script src="buzz.js" defer></script><script src="menu.js" defer></script><script src="animal-friends.js" defer></script><script src="animal-media.js" defer></script><script src="farm-bg-1.js" defer></script><script src="farm-bg-2.js" defer></script><script src="farm-bg-3.js" defer></script><script src="farm-bg-4.js" defer></script><script src="quiz-neural-index.js" defer></script><script src="quiz-narration.js" defer></script><script src="farm-ui.js" defer></script><script src="forest-adventure.js" defer></script><script src="forest-ui.js" defer></script><script src="animal-detectives.js" defer></script><script src="detective-ui.js" defer></script><script src="junior-explorers.js" defer></script><script src="junior-ui.js" defer></script><script src="frog-race.js" defer></script><script src="frog-ui.js" defer></script><script src="meteor-game.js" defer></script><script src="meteor-ui.js" defer></script><script src="safari-game.js" defer></script><script src="safari-ui.js" defer></script><script src="number-guess.js" defer></script><script src="number-ui.js" defer></script><script src="fishing-game.js" defer></script><script src="fishing-ui.js" defer></script><script src="app.js" defer></script>
+<script src="buzz.js" defer></script><script src="menu.js" defer></script><script src="animal-friends.js" defer></script><script src="animal-media.js" defer></script><script src="farm-bg-1.js" defer></script><script src="farm-bg-2.js" defer></script><script src="farm-bg-3.js" defer></script><script src="farm-bg-4.js" defer></script><script src="quiz-neural-index.js" defer></script><script src="sprint14-neural-index.js" defer></script><script src="quiz-narration.js" defer></script><script src="farm-ui.js" defer></script><script src="forest-adventure.js" defer></script><script src="forest-ui.js" defer></script><script src="animal-detectives.js" defer></script><script src="detective-ui.js" defer></script><script src="junior-explorers.js" defer></script><script src="junior-ui.js" defer></script><script src="frog-race.js" defer></script><script src="frog-ui.js" defer></script><script src="meteor-game.js" defer></script><script src="meteor-ui.js" defer></script><script src="safari-game.js" defer></script><script src="safari-ui.js" defer></script><script src="number-guess.js" defer></script><script src="number-ui.js" defer></script><script src="fishing-game.js" defer></script><script src="fishing-ui.js" defer></script><script src="app.js" defer></script>
 </head>
 <body>
 <main>
@@ -30,7 +30,7 @@
     <div class="farm-intro" id="farm-intro">
       <div class="farm-welcome-animals" id="farm-welcome-animals"></div>
       <h3>Segíts az állatoknak!</h3>
-      <button id="farm-start" class="farm-red">🔴 Teljes kaland (13 feladat)</button><button id="farm-short" class="quiz-short">🔵 Rövid kaland (9 feladat)</button><button id="farm-theme" class="quiz-short quiz-theme">🟢 Állatbarátok</button>
+      <div class="quiz-player-select"><label for="farm-count">👥 Játékosok száma</label><select id="farm-count"><option value="1">1 játékos</option><option value="2">2 játékos</option><option value="3">3 játékos</option><option value="4">4 játékos</option></select></div><button id="farm-start" class="farm-red">🔴 Teljes kaland (13 feladat)</button><button id="farm-short" class="quiz-short">🔵 Rövid kaland (9 feladat)</button><button id="farm-theme" class="quiz-short quiz-theme">🟢 Állatbarátok</button>
       <p>Piros: teljes · kék: rövid · zöld: tematikus kaland</p>
     </div>
     <div id="farm-play" hidden>
@@ -59,7 +59,7 @@
     <div class="forest-top"><h2 id="forest-title" tabindex="-1">🌿 Erdei kaland</h2><button id="forest-home" class="forest-round-button" aria-label="Vissza a főmenübe">🏠</button></div>
     <div id="forest-intro" class="forest-intro">
       <div class="forest-friends" aria-hidden="true">🦊 🐿️ 🦔</div>
-      <h3>Fedezzük fel az erdőt!</h3><button id="forest-start" class="forest-red">🔴 Teljes kaland (11 feladat)</button><button id="forest-short" class="quiz-short">🔵 Rövid kaland (7 feladat)</button><button id="forest-theme" class="quiz-short quiz-theme">🟢 Erdei és vízi világ</button><p>Piros: teljes · kék: rövid · zöld: tematikus kaland</p>
+      <h3>Fedezzük fel az erdőt!</h3><div class="quiz-player-select"><label for="forest-count">👥 Játékosok száma</label><select id="forest-count"><option value="1">1 játékos</option><option value="2">2 játékos</option><option value="3">3 játékos</option><option value="4">4 játékos</option></select></div><button id="forest-start" class="forest-red">🔴 Teljes kaland (11 feladat)</button><button id="forest-short" class="quiz-short">🔵 Rövid kaland (7 feladat)</button><button id="forest-theme" class="quiz-short quiz-theme">🟢 Erdei és vízi világ</button><p>Piros: teljes · kék: rövid · zöld: tematikus kaland</p>
     </div>
     <div id="forest-play" hidden>
       <div id="forest-progress" class="forest-progress" aria-label="Kaland állomásai"></div>
@@ -75,7 +75,7 @@
 <section id="detectives-screen" hidden aria-labelledby="detective-title">
 <div class="detective-stage">
 <div class="detective-top"><h2 id="detective-title" tabindex="-1">🔎 Állati detektívek</h2><button id="detective-home" class="detective-round" aria-label="Vissza a főmenübe">🏠</button></div>
-<div id="detective-intro" class="detective-intro"><div class="detective-mascot" aria-hidden="true">🦉 🔎 🐾</div><h3>Tizenkét titkos ügy vár!</h3><p>Jegyezd meg a nyomokat, fedezd fel a mintát, és számolj az állatokkal.</p><button id="detective-start" class="detective-red">🔴 Teljes nyomozás (12 feladat)</button><button id="detective-short" class="quiz-short">🔵 Rövid kaland (8 feladat)</button><button id="detective-theme" class="quiz-short quiz-theme">🟢 Memória és minták</button></div>
+<div id="detective-intro" class="detective-intro"><div class="detective-mascot" aria-hidden="true">🦉 🔎 🐾</div><h3>Tizenkét titkos ügy vár!</h3><p>Jegyezd meg a nyomokat, fedezd fel a mintát, és számolj az állatokkal.</p><div class="quiz-player-select"><label for="detective-count">👥 Játékosok száma</label><select id="detective-count"><option value="1">1 játékos</option><option value="2">2 játékos</option><option value="3">3 játékos</option><option value="4">4 játékos</option></select></div><button id="detective-start" class="detective-red">🔴 Teljes nyomozás (12 feladat)</button><button id="detective-short" class="quiz-short">🔵 Rövid kaland (8 feladat)</button><button id="detective-theme" class="quiz-short quiz-theme">🟢 Memória és minták</button></div>
 <div id="detective-play" hidden>
 <div id="detective-progress" aria-label="Detektívügyek"></div>
 <div class="detective-instruction"><div><h3 id="detective-title-task"></h3><p id="detective-prompt"></p></div><button id="detective-speak" class="detective-round" aria-label="Feladat felolvasása">🔊</button></div>
@@ -88,7 +88,7 @@
 <section id="junior-screen" hidden aria-labelledby="junior-title">
   <div class="junior-stage">
     <div class="junior-top"><h2 id="junior-title" tabindex="-1">🚀 Junior felfedezők</h2><button id="junior-home" class="junior-round" aria-label="Vissza a főmenübe">🏠</button></div>
-    <div id="junior-intro" class="junior-intro"><div class="junior-mascot" aria-hidden="true">🪐 🚀 🌎</div><h3>Indul az expedíció!</h3><p>Tizenöt küldetés vár az állatvilágtól az űrig. Gyűjtsetek csillagokat!</p><button id="junior-start" class="junior-red">🔴 Teljes kaland (15 feladat)</button><button id="junior-short" class="quiz-short">🔵 Rövid kaland (10 feladat)</button><button id="junior-theme" class="quiz-short quiz-theme">🟢 Matek és logika</button></div>
+    <div id="junior-intro" class="junior-intro"><div class="junior-mascot" aria-hidden="true">🪐 🚀 🌎</div><h3>Indul az expedíció!</h3><p>Tizenöt küldetés vár az állatvilágtól az űrig. Gyűjtsetek csillagokat!</p><div class="quiz-player-select"><label for="junior-count">👥 Játékosok száma</label><select id="junior-count"><option value="1">1 játékos</option><option value="2">2 játékos</option><option value="3">3 játékos</option><option value="4">4 játékos</option></select></div><button id="junior-start" class="junior-red">🔴 Teljes kaland (15 feladat)</button><button id="junior-short" class="quiz-short">🔵 Rövid kaland (10 feladat)</button><button id="junior-theme" class="quiz-short quiz-theme">🟢 Matek és logika</button></div>
     <div id="junior-play" hidden>
       <div id="junior-progress" aria-label="Küldetések"></div>
       <div class="junior-mission"><div class="junior-task"><div id="junior-category" class="junior-category"></div><h3 id="junior-prompt"></h3></div><button id="junior-speak" class="junior-round" aria-label="Feladat vagy magyarázat felolvasása">🔊</button><div id="junior-visual" class="junior-visual"></div></div>
@@ -111,7 +111,7 @@
         <div><div class="frog-rule-pads"><i class="target-blue">●</i><i class="target-orange">◆</i><i class="target-green">▲</i><i class="target-yellow">★</i></div><p>Nyomd meg a következő levél színét, és ugorj!</p></div>
         <div><div class="frog-rule-fly">🦟 <i>🔴</i></div><p>Ha szúnyogot látsz, a piros Buzz gombbal kapd el!</p></div>
       </div>
-      <div class="frog-start-row"><label for="frog-count">Játékosok <select id="frog-count"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label for="frog-course">Pálya <select id="frog-course"><option value="">Véletlen pálya</option><option value="stream">Hullámzó patak</option><option value="bay">Nádas öböl</option><option value="swirl">Tavi örvény</option></select></label><button id="frog-start" class="frog-red">🔴 Rajt!</button></div>
+      <div class="frog-start-row"><label for="frog-count">Játékosok <select id="frog-count"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label for="frog-course">Pálya <select id="frog-course"><option value="">Véletlen pálya</option><option value="stream">Hullámzó patak</option><option value="bay">Nádas öböl</option><option value="swirl">Tavi örvény</option></select></label><button type="button" class="rules-speak" id="frog-rules-speak" aria-label="Játékszabályok felolvasása">🔊 Szabályok</button><span id="frog-rules-note" class="rules-note" role="status" hidden>A hang nem érhető el. A szabályokat fent olvashatod.</span><button id="frog-start" class="frog-red">🔴 Rajt!</button></div>
     </div>
     <div id="frog-play" hidden>
       <p id="frog-status" role="status">Készülj fel…</p>
@@ -137,7 +137,7 @@
       <div class="meteor-art" aria-hidden="true">🪐　🚀　☄️</div>
       <h3>Repülj át a meteorviharon!</h3>
       <div class="frog-rules"><div><div class="frog-rule-pads"><i class="target-blue">●</i><i class="target-orange">◆</i><i class="target-green">▲</i><i class="target-yellow">■</i></div><p>Nyomd meg a meteor színét, mielőtt odaér!</p></div><div><div class="frog-rule-fly">⭐ +2</div><p>A piros Buzz gombbal gyűjts csillagokat!</p></div></div>
-      <div class="frog-start-row"><label>Játékosok <select id="meteor-count"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Sebesség <select id="meteor-mode"><option value="easy">Nyugodt repülés</option><option value="normal" selected>Űrkaland</option><option value="fast">Meteorvihar</option></select></label><button id="meteor-start" class="frog-red">🔴 Indítás!</button></div>
+      <div class="frog-start-row"><label>Játékosok <select id="meteor-count"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Sebesség <select id="meteor-mode"><option value="easy">Nyugodt repülés</option><option value="normal" selected>Űrkaland</option><option value="fast">Meteorvihar</option></select></label><button type="button" class="rules-speak" id="meteor-rules-speak" aria-label="Játékszabályok felolvasása">🔊 Szabályok</button><span id="meteor-rules-note" class="rules-note" role="status" hidden>A hang nem érhető el. A szabályokat fent olvashatod.</span><button id="meteor-start" class="frog-red">🔴 Indítás!</button></div>
     </div>
     <div id="meteor-play" hidden>
       <p id="meteor-status" role="status">Készülj fel!</p>
@@ -153,7 +153,7 @@
       <div class="safari-art" aria-hidden="true">🌳 🦒 🚙 🦓 🌞</div>
       <h3>Készíts fotókat a szavannán!</h3>
       <div class="frog-rules"><div><div class="frog-rule-pads"><i class="target-blue">●</i><i class="target-orange">◆</i><i class="target-green">▲</i><i class="target-yellow">■</i></div><p>Nyomd meg az állat körüli szín gombját!</p></div><div><div class="frog-rule-fly">⭐ +2</div><p>A piros Buzz gombbal fotózd le a ritka állatokat!</p></div></div>
-      <div class="frog-start-row"><label>Játékosok <select id="safari-count"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Sebesség <select id="safari-mode"><option value="easy" selected>Nyugodt szafari</option><option value="normal">Felfedező</option><option value="fast">Gyors fotós</option></select></label><button id="safari-start" class="frog-red">🔴 Indítás!</button></div>
+      <div class="frog-start-row"><label>Játékosok <select id="safari-count"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Sebesség <select id="safari-mode"><option value="easy" selected>Nyugodt szafari</option><option value="normal">Felfedező</option><option value="fast">Gyors fotós</option></select></label><button type="button" class="rules-speak" id="safari-rules-speak" aria-label="Játékszabályok felolvasása">🔊 Szabályok</button><span id="safari-rules-note" class="rules-note" role="status" hidden>A hang nem érhető el. A szabályokat fent olvashatod.</span><button id="safari-start" class="frog-red">🔴 Indítás!</button></div>
     </div>
     <div id="safari-play" hidden>
       <p id="safari-status" role="status">Készülj fel!</p>
@@ -169,7 +169,7 @@
       <div class="number-art" aria-hidden="true">🗺️ 💎 🪙 💎 🧭</div>
       <h3>Ki találja el a kincsek számát?</h3>
       <div class="frog-rules"><div><div class="number-demo">💎 💎 💎 💎</div><p>Becsüld meg a drágakövek számát, majd nyomd meg a megfelelő színű gombot!</p></div><div><div class="number-demo">⭐ ⭐</div><p>Pontos tipp: 2 csillag. Ha senki sem találja el, a legközelebbi tipp 1 csillag. Egyedül a közeli tipp is ér 1 csillagot.</p></div></div>
-      <div class="frog-start-row"><label>Játékosok <select id="number-count"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Nehézség <select id="number-mode"><option value="easy">Kis kincsek (1–10)</option><option value="normal">Kincsvadász (11–25)</option><option value="hard">Kincsmester (26–50)</option></select></label><button id="number-start" class="frog-red">🔴 Indítás!</button></div>
+      <div class="frog-start-row"><label>Játékosok <select id="number-count"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Nehézség <select id="number-mode"><option value="easy">Kis kincsek (1–10)</option><option value="normal">Kincsvadász (11–25)</option><option value="hard">Kincsmester (26–50)</option></select></label><button type="button" class="rules-speak" id="number-rules-speak" aria-label="Játékszabályok felolvasása">🔊 Szabályok</button><span id="number-rules-note" class="rules-note" role="status" hidden>A hang nem érhető el. A szabályokat fent olvashatod.</span><button id="number-start" class="frog-red">🔴 Indítás!</button></div>
     </div>
     <div id="number-play" hidden>
       <div class="number-heading"><h3 id="number-prompt"></h3><span id="number-progress"></span></div>
@@ -190,7 +190,7 @@
       <div class="fishing-art" aria-hidden="true">🎣 🐟 🐠 🫧</div>
       <h3>Ki fogja ki előbb a 12 halat?</h3>
       <div class="frog-rules"><div><div class="frog-rule-pads"><i class="target-blue">●</i><i class="target-orange">▲</i><i class="target-green">■</i><i class="target-yellow">★</i></div><p>Nyomd meg a bekeretezett hal színét!</p></div><div><div class="frog-rule-fly">🎣 BUZZ</div><p>Várd meg a kapást, aztán a piros gombbal fogd ki!</p></div></div>
-      <div class="frog-start-row"><label>Játékosok <select id="fishing-count"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Nehézség <select id="fishing-mode"><option value="easy" selected>Nyugodt pecázás</option><option value="normal">Tavi bajnok</option><option value="fast">Fürge halak</option></select></label><button id="fishing-start" class="frog-red">🎣 Indítás!</button></div>
+      <div class="frog-start-row"><label>Játékosok <select id="fishing-count"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Nehézség <select id="fishing-mode"><option value="easy" selected>Nyugodt pecázás</option><option value="normal">Tavi bajnok</option><option value="fast">Fürge halak</option></select></label><button type="button" class="rules-speak" id="fishing-rules-speak" aria-label="Játékszabályok felolvasása">🔊 Szabályok</button><span id="fishing-rules-note" class="rules-note" role="status" hidden>A hang nem érhető el. A szabályokat fent olvashatod.</span><button id="fishing-start" class="frog-red">🎣 Indítás!</button></div>
     </div>
     <div id="fishing-play" hidden>
       <p id="fishing-status" role="status">Készüljetek!</p>

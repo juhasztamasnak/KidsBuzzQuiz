@@ -399,3 +399,7 @@ main:has(#fishing-screen:not([hidden]) #fishing-play:not([hidden])){max-width:no
 .farm-home-picture.home-sty{background:#a06c45;border:0;border-radius:50%}
 .home-sty .farm-home-building{background:#79502e;border:5px dashed #e6b37a;border-radius:50%;height:65%;width:96%;transform:translateY(7px)}
 .farm-home-detail{position:absolute;bottom:0;right:0;font-size:30px!important}
+
+.rules-speak{border:2px solid #fff;background:#fff;color:#243766;border-radius:16px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 3px 0 #b6c8e5}.rules-speak:focus-visible{outline:3px solid #2563eb;outline-offset:3px}.rules-note{font-size:.9rem;max-width:250px}.rules-note[hidden]{display:none}
+
+.quiz-player-select{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:12px auto 18px;font-weight:800}.quiz-player-select select{background:#fff;color:#243766;border:2px solid #91a9ce;border-radius:14px;padding:10px 14px;min-width:145px;font:inherit;cursor:pointer}.quiz-player-select select:focus-visible{outline:3px solid #2563eb;outline-offset:3px}

@@ -6,6 +6,14 @@ Magyar nyelvű, offline PC-s játékgyűjtemény gyerekeknek, PS2 Buzz kontrolle
 
 A KidsBuzzQuiz nem pusztán gyerekkvíz, hanem **Buzz kontrollerrel játszható, színes, interaktív minijáték-gyűjtemény**. Minden későbbi sprintnél és gyermekjáték-projektnél ezt a célt részesítsük előnyben: animált, látványos, cselekvésen alapuló játékmechanika; nagy, jól elkülöníthető elemek; életkorhoz igazított kihívás; olvasás nélkül is érthető visszajelzések; többjátékos, Buzz-barát vezérlés.
 
+## Sprint 14 - Minijátékok narrációja és bátorító visszajelzések
+
+- Az öt minijáték belépéskor automatikusan felolvassa a szabályokat Mária hangján. A hangszóró gombbal ismételhető; induláskor, visszalépéskor és a böngészőlap elrejtésekor a narráció leáll.
+- Mind a négy korosztályi kvíz indítása előtt közvetlenül választható 1–4 játékos, a közös játékosszám beállításával szinkronban.
+- A négy korosztályi kvíz helytelen válasznál a „Próbáld meg újra!” hangot játssza. A gyors ismételt téves válaszok nem halmoznak fel hangokat. A teljes megoldáskor egy játékosnál „Ügyes vagy!”, több játékosnál „Ügyesek vagytok!” hangzik el. A Junior magyarázat ezután következik.
+- A nyolc új kliphez futtasd a `Hangproba.cmd` fájlt, válaszd a **3** opciót és add meg helyben, maszkolva az ElevenLabs API-kulcsot. A hang rögzített: Mária. A 473 korábbi kliphez nem nyúl; csak a hiányzó új fájlokat generálja. A teljes ellenőrzött csomagot külön index aktiválja. A hangok elkészültéig a játék vizuálisan működik tovább, robothang nélkül.
+- Az új hangok aktiválása után nyisd meg újra a `KidsBuzzQuiz.html` fájlt. Új API-hívás csak a generáláskor történik.
+
 ## Sprint 13 - ElevenLabs hangpróba és offline narráció
 
 A jóváhagyott narrátor: **Mária** (Voice ID: `WNxHBFUm0NC5fojx98kr`). A teljes, 473 elemes offline hangbank elkészült és aktiválva van.

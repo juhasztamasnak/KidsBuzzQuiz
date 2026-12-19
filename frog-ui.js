@@ -240,6 +240,7 @@
       }
     }
     function start(){
+      root.QuizNarration?.stop();
       if(race)return;
       unlockAudio();pausedTime=0;pausedAt=null;finishSeen=null;signature='';
       race=api.newRace(count(),Math.random,now(),$('frog-course').value);
