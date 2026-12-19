@@ -338,3 +338,33 @@ main:has(#safari-screen:not([hidden]) #safari-play:not([hidden])){max-width:none
 @media(max-width:650px){.safari-stage{padding:10px 6px}.safari-target{font-size:.72rem}.arcade-grid{gap:8px}main:has(#safari-screen:not([hidden]) #safari-play:not([hidden])){min-height:650px;padding:5px}main:has(#safari-screen:not([hidden]) #safari-play:not([hidden])) .logo{display:none}}
 
 .safari-album{height:27px;overflow:hidden;font-size:clamp(.65rem,1.3vw,1.1rem);margin-top:5px;line-height:1.35;white-space:nowrap;background:#f1edcf;border-radius:6px;padding:3px}.arcade-grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:650px){.arcade-grid{grid-template-columns:1fr}.safari-album{height:22px}}
+.frog-launch.number-launch{background:linear-gradient(100deg,#ffe287,#fbc8a7);border-color:#d29a43;color:#68441f;box-shadow:0 6px #cc984d}
+.arcade-grid:has(#arcade-number){grid-template-columns:repeat(2,minmax(0,1fr))}
+#arcade-number{color:#3a310b}
+#number-screen{margin-top:17px}
+.number-stage{padding:14px 18px 18px;border:4px solid white;border-radius:28px;background:linear-gradient(135deg,#fff1bc,#ffd6a2);box-shadow:0 8px #d5ab70;color:#644321}
+.number-stage .frog-top h2{color:#644321}
+.number-intro{background:#fffcf1;box-shadow:0 6px #e0b87c}
+.number-art{font-size:clamp(2rem,7vw,5rem);padding:22px;border-radius:20px;background:linear-gradient(145deg,#ffe69e,#c68443);text-shadow:0 4px 3px #8f512455}
+.number-demo{font-size:clamp(1.5rem,4vw,2.7rem)}
+.number-intro .frog-rules>div{background:#fff1cf;border-color:#e4c487}
+.number-heading,.number-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.number-heading h3{margin:0;font-size:clamp(1.25rem,3vw,2.2rem)}
+#number-progress{font-size:1.15rem;font-weight:800;white-space:nowrap;background:#fff9e7;padding:8px 16px;border-radius:30px}
+.number-treasure{margin:10px 0 12px;padding:12px 18px;border:8px solid #995a2f;border-radius:25px;background:radial-gradient(ellipse at 50% 40%,#fff5cd,#eab56f);box-shadow:inset 0 0 20px #94562c77,0 5px #af7946}
+.number-gems{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));height:clamp(220px,39vh,415px);gap:4px;place-items:center}
+.number-gem{display:grid;place-items:center;height:min(100%,48px);max-width:100%;aspect-ratio:1;clip-path:polygon(25% 0,75% 0,100% 32%,50% 100%,0 32%);background:linear-gradient(135deg,#fff8 0 20%,transparent 20% 65%,#0003 65%),#0fa8e2;color:#142747;font-size:clamp(.65rem,1.3vw,1.1rem);font-weight:900;text-shadow:0 1px #fff9;animation:number-pop .35s ease-out both}
+.number-gem.gem-1{background-color:#ec699e}.number-gem.gem-2{background-color:#52d69c}.number-gem.gem-3{background-color:#f6cb34}
+.number-gems.counted .number-gem{clip-path:none;border-radius:10px;box-shadow:inset 0 -3px #0002}
+@keyframes number-pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.number-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.number-choice{display:grid;place-items:center;gap:1px;padding:6px;min-height:84px;box-shadow:0 4px #0003}
+.number-choice strong{font-size:clamp(2rem,5vw,3.8rem);line-height:1}.number-choice-symbol{font-size:1rem}.number-choice small{font-size:.85rem}
+.number-choice.correct{outline:4px solid #fff;outline-offset:2px;opacity:1;box-shadow:0 0 0 7px #16804b}
+.number-players{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin:12px 0}
+.number-player{display:grid;grid-template-columns:1fr auto;gap:3px;padding:10px;border:2px solid #dfb678;border-radius:14px;font-weight:700;background:#fff9e7}
+.number-player.locked{border-color:#27935d;background:#e1f8d7}.number-score{color:#8e5a00}.number-player-state{grid-column:1/-1;font-size:.85rem}
+.number-bottom{min-height:50px}.number-bottom p{margin:0;font-weight:700}
+main:has(#number-screen:not([hidden]) #number-play:not([hidden])){max-width:1450px;padding-top:10px}
+@media(max-width:650px){.number-stage{padding:8px}.number-treasure{padding:5px;border-width:5px}.number-gems{height:245px;gap:2px}.number-choices{gap:6px}.number-choice{min-height:72px}.number-player{padding:6px}.number-bottom{flex-wrap:wrap}.arcade-grid:has(#arcade-number){grid-template-columns:1fr;gap:10px}}
+@media(prefers-reduced-motion:reduce){.number-gem{animation:none}}

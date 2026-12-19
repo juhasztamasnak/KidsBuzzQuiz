@@ -30,6 +30,11 @@ test('unselected red opens arcade selection, but other players do not navigate',
   assert.deepEqual(meteor,{screen:'meteor',selected:null});
   const safari=input(arcade,'green');
   assert.deepEqual(safari,{screen:'safari',selected:null});
+  const number=input(arcade,'yellow');
+  assert.deepEqual(number,{screen:'number',selected:null});
+  assert.deepEqual(transition(initial(),{type:'number'}),number);
+  assert.equal(input(arcade,'yellow',1),arcade);
+  for(const color of ['blue','orange','green','yellow','red'])assert.equal(input(number,color),number);
   assert.deepEqual(transition(initial(),{type:'safari'}),safari);
   assert.equal(input(arcade,'green',1),arcade);
   for(const color of ['blue','orange','green','yellow','red'])assert.equal(input(safari,color),safari);

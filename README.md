@@ -6,6 +6,14 @@ Magyar nyelvű, offline PC-s játékgyűjtemény gyerekeknek, PS2 Buzz kontrolle
 
 A KidsBuzzQuiz nem pusztán gyerekkvíz, hanem **Buzz kontrollerrel játszható, színes, interaktív minijáték-gyűjtemény**. Minden későbbi sprintnél és gyermekjáték-projektnél ezt a célt részesítsük előnyben: animált, látványos, cselekvésen alapuló játékmechanika; nagy, jól elkülöníthető elemek; életkorhoz igazított kihívás; olvasás nélkül is érthető visszajelzések; többjátékos, Buzz-barát vezérlés.
 
+## Sprint 10 - Számkincsvadászat (5–9 évesek)
+
+- 1–4 játékos, nyolc kör, színes drágakövek és négy különböző számból választható titkos tipp. Minden körben eltérő mennyiség és elrendezés jelenik meg; nincs időkorlát.
+- Három nehézség: Kis kincsek (1–10), Kincsvadász (11–25), Kincsmester (26–50).
+- A pontos tipp 2 csillagot ér. Ha nincs pontos válasz, a legközelebbi tippek 1–1 csillagot kapnak; egyjátékos módban a nehézségtől függően legfeljebb 1, 3 vagy 5 eltérés ér egy csillagot. Nincs pontlevonás, a végén azonos pontszám döntetlen.
+- A tippek csak akkor jelennek meg, amikor mindenki választott; ekkor a drágakövek számozott sorokba rendeződnek. Az első játékos piros Buzz gombja léptet és új játékot indít. Egérrel a következő még nem válaszolt játékos választ.
+- Indítás a főmenü kincskártyájáról vagy a minijáték-választó sárga gombjával. A `number-guess.js` a játékszabályokat, a `number-ui.js` a felületet és vezérlést tartalmazza; offline működik.
+
 ## Sprint 9 - Szafari kaland (3–7 évesek)
 
 - 1–4 játékos saját terepjáróval, három másodperces rajttal, önálló állat-, szín- és időzítési sorrenddel. Mindenkinek 15 közönséges (+1 pont) és 3 ritkább (+2 pont) állat jut.
