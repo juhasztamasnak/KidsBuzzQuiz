@@ -6,7 +6,15 @@ Magyar nyelvű, offline PC-s játékgyűjtemény gyerekeknek, PS2 Buzz kontrolle
 
 A KidsBuzzQuiz nem pusztán gyerekkvíz, hanem **Buzz kontrollerrel játszható, színes, interaktív minijáték-gyűjtemény**. Minden későbbi sprintnél és gyermekjáték-projektnél ezt a célt részesítsük előnyben: animált, látványos, cselekvésen alapuló játékmechanika; nagy, jól elkülöníthető elemek; életkorhoz igazított kihívás; olvasás nélkül is érthető visszajelzések; többjátékos, Buzz-barát vezérlés.
 
-## Sprint 10 - Számkincsvadászat (5–9 évesek)
+## Sprint 11 - Horgászverseny (4-9 évesek)
+
+- 1-4 játékos saját, animált horgászhelyen, 12 hal kifogásáért versenyez. Minden játékos három-három halat fog ki a négy Buzz-színből, külön véletlen sorrendben.
+- A bekeretezett hal színének megnyomásával indul a horgászat. Kapáskor a piros Buzz gombbal fogható ki a hal; hibás vagy túl korai gombnyomásért nincs pontlevonás. Elsőként a 12 halat kifogó játékos nyer, a többiek is végigjátszhatják.
+- Nyugodt pecázás: a kapás után korlátlan válaszidő; Tavi bajnok: 1,8 másodperces kapás; Fürge halak: 0,85 másodperces kapás. Ha egy kapás elmarad, ugyanaz a hal újra kap, nincs kiesés.
+- A főmenüben közvetlenül kattintható. Buzz kontrollerrel a minijátékok választójában a piros gomb a második lapra visz, ahol a kék gomb indítja a Horgászversenyt, a piros visszavisz a főmenübe. A játékban a piros gomb indít, kifogja a halat és az eredmény után újrajátszást kezdeményez.
+- Offline Canvas-játéktér, szín mellett alakzatjelölés, nagyított teljes képernyős nézet, hangjelzés; a háttérbe tett böngészőfülnél megáll. A `fishing-game.js` a játékszabályokat, a `fishing-ui.js` a megjelenítést és vezérlést tartalmazza.
+
+## Sprint 10 - Számkincsvadászat (5-9 évesek)
 
 - 1–4 játékos, nyolc kör, színes drágakövek és négy különböző számból választható titkos tipp. Minden körben eltérő mennyiség és elrendezés jelenik meg; nincs időkorlát.
 - Három nehézség: Kis kincsek (1–10), Kincsvadász (11–25), Kincsmester (26–50).
@@ -134,10 +142,11 @@ A gombok sorrendje és WebHID jelentésformátuma a saját [BuzzQuiz](https://gi
 | 8 | Meteorvadász (4–9): animált űrhajós reflexjáték |
 | 9 | Szafari kaland (3–7): animált állatfotózás |
 | 10 | Négy számból választós számtippelő játék |
-| 11 | Jutalmak, trófeák és győzelmi animációk |
-| 12 | Narráció, zene és hanghatások fejlesztése |
-| 13 | Szülői beállítások |
-| 14 | Tesztelés és kiadás |
+| 11 | Horgászverseny (4-9): színfelismerés és kapásidőzítés |
+| 12 | Jutalmak, trófeák és győzelmi animációk |
+| 13 | Narráció, zene és hanghatások fejlesztése |
+| 14 | Szülői beállítások |
+| 15 | Tesztelés és kiadás |
 
 A legkisebbeknél nincs olvasás, időnyomás vagy pontlevonás. A feladatokhoz szükséges hangok már a megfelelő játék sprintjében elkészülnek. A végső cél a Buzz kontrollerrel végigjátszható játékgyűjtemény.
 

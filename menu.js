@@ -10,6 +10,15 @@
   function transition(state,action){
     if(action.type==='home')return initial();
     if(action.type==='setup')return {...state,screen:'setup'};
+    if(action.type==='arcade-more'&&state.screen==='arcade')return {screen:'arcade-more',selected:null};
+    if(action.type==='fishing'&&['home','arcade-more'].includes(state.screen))return {screen:'fishing',selected:null};
+    if(state.screen==='arcade-more'){
+      if(action.type==='input'&&action.player===0){
+        if(action.color==='blue')return transition(state,{type:'fishing'});
+        if(action.color==='red')return initial();
+      }
+      return state;
+    }
     if(action.type==='frog'&&state.screen==='home')return {screen:'frog',selected:null};
     if(action.type==='number'&&['home','arcade'].includes(state.screen))return {screen:'number',selected:null};
     if(action.type==='safari'&&['home','arcade'].includes(state.screen))return {screen:'safari',selected:null};
@@ -21,11 +30,11 @@
         if(action.color==='orange')return transition(state,{type:'meteor'});
         if(action.color==='green')return transition(state,{type:'safari'});
         if(action.color==='yellow')return transition(state,{type:'number'});
-        if(action.color==='red')return initial();
+        if(action.color==='red')return transition(state,{type:'arcade-more'});
       }
       return state;
     }
-    if(state.screen==='setup'||state.screen==='animals'||state.screen==='forest'||state.screen==='detectives'||state.screen==='junior'||state.screen==='frog'||state.screen==='meteor'||state.screen==='safari'||state.screen==='number')return state;
+    if(state.screen==='setup'||state.screen==='animals'||state.screen==='forest'||state.screen==='detectives'||state.screen==='junior'||state.screen==='frog'||state.screen==='meteor'||state.screen==='safari'||state.screen==='number'||state.screen==='fishing')return state;
     if(action.type==='select'&&state.screen==='home'&&worlds.some(w=>w.id===action.id))return {...state,selected:action.id};
     if(action.type==='open-world'&&state.screen==='home'&&worlds.some(w=>w.id===action.id)){
       return transition(transition(state,{type:'select',id:action.id}),{type:'confirm'});

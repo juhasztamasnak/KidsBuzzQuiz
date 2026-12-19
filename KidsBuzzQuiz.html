@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KidsBuzzQuiz – Játékok</title>
 <link rel="stylesheet" href="style.css">
-<script src="buzz.js" defer></script><script src="menu.js" defer></script><script src="animal-friends.js" defer></script><script src="animal-media.js" defer></script><script src="farm-bg-1.js" defer></script><script src="farm-bg-2.js" defer></script><script src="farm-bg-3.js" defer></script><script src="farm-bg-4.js" defer></script><script src="farm-ui.js" defer></script><script src="forest-adventure.js" defer></script><script src="forest-ui.js" defer></script><script src="animal-detectives.js" defer></script><script src="detective-ui.js" defer></script><script src="junior-explorers.js" defer></script><script src="junior-ui.js" defer></script><script src="frog-race.js" defer></script><script src="frog-ui.js" defer></script><script src="meteor-game.js" defer></script><script src="meteor-ui.js" defer></script><script src="safari-game.js" defer></script><script src="safari-ui.js" defer></script><script src="number-guess.js" defer></script><script src="number-ui.js" defer></script><script src="app.js" defer></script>
+<script src="buzz.js" defer></script><script src="menu.js" defer></script><script src="animal-friends.js" defer></script><script src="animal-media.js" defer></script><script src="farm-bg-1.js" defer></script><script src="farm-bg-2.js" defer></script><script src="farm-bg-3.js" defer></script><script src="farm-bg-4.js" defer></script><script src="farm-ui.js" defer></script><script src="forest-adventure.js" defer></script><script src="forest-ui.js" defer></script><script src="animal-detectives.js" defer></script><script src="detective-ui.js" defer></script><script src="junior-explorers.js" defer></script><script src="junior-ui.js" defer></script><script src="frog-race.js" defer></script><script src="frog-ui.js" defer></script><script src="meteor-game.js" defer></script><script src="meteor-ui.js" defer></script><script src="safari-game.js" defer></script><script src="safari-ui.js" defer></script><script src="number-guess.js" defer></script><script src="number-ui.js" defer></script><script src="fishing-game.js" defer></script><script src="fishing-ui.js" defer></script><script src="app.js" defer></script>
 </head>
 <body>
 <main>
@@ -12,7 +12,7 @@
 <section id="home-screen" aria-labelledby="home-title">
   <div class="menu-intro"><div><h2 id="home-title">Melyik kalandra indulsz?</h2><p>Kattints a korosztályodra vagy egy minijátékra! Buzz kontrollerrel válassz színt, majd nyomd meg a piros gombot.</p></div><span class="menu-mascot" aria-hidden="true">🐾</span></div>
   <div id="worlds" class="world-grid"></div>
-  <button id="frog-launch" class="frog-launch" type="button"><span class="frog-launch-icon" aria-hidden="true">🐸</span><span class="frog-launch-text"><strong>Békaugrás</strong><span>3–7 év · Ügyességi verseny · 1–4 játékos</span></span></button><button id="meteor-launch" class="frog-launch meteor-launch" type="button"><span class="frog-launch-icon" aria-hidden="true">🚀</span><span class="frog-launch-text"><strong>Meteorvadász</strong><span>4–9 év · Űrhajós ügyességi játék · 1–4 játékos</span></span></button><button id="safari-launch" class="frog-launch safari-launch" type="button"><span class="frog-launch-icon" aria-hidden="true">🦒</span><span class="frog-launch-text"><strong>Szafari kaland</strong><span>3–7 év · Állatfotózás · 1–4 játékos</span></span></button><button id="number-launch" class="frog-launch number-launch" type="button"><span class="frog-launch-icon" aria-hidden="true">💎</span><span class="frog-launch-text"><strong>Számkincsvadászat</strong><span>5–9 év · Számtippelés · 1–4 játékos</span></span></button><div class="menu-footer"><p id="menu-status" role="status">Válassz egy kalandot!</p><button id="confirm-world" class="confirm" disabled>🔴 Buzz – Tovább</button></div>
+  <button id="frog-launch" class="frog-launch" type="button"><span class="frog-launch-icon" aria-hidden="true">🐸</span><span class="frog-launch-text"><strong>Békaugrás</strong><span>3–7 év · Ügyességi verseny · 1–4 játékos</span></span></button><button id="meteor-launch" class="frog-launch meteor-launch" type="button"><span class="frog-launch-icon" aria-hidden="true">🚀</span><span class="frog-launch-text"><strong>Meteorvadász</strong><span>4–9 év · Űrhajós ügyességi játék · 1–4 játékos</span></span></button><button id="safari-launch" class="frog-launch safari-launch" type="button"><span class="frog-launch-icon" aria-hidden="true">🦒</span><span class="frog-launch-text"><strong>Szafari kaland</strong><span>3–7 év · Állatfotózás · 1–4 játékos</span></span></button><button id="number-launch" class="frog-launch number-launch" type="button"><span class="frog-launch-icon" aria-hidden="true">💎</span><span class="frog-launch-text"><strong>Számkincsvadászat</strong><span>5–9 év · Számtippelés · 1–4 játékos</span></span></button><button id="fishing-launch" class="frog-launch fishing-launch" type="button"><span class="frog-launch-icon" aria-hidden="true">&#127907;</span><span class="frog-launch-text"><strong>Horgászverseny</strong><span>4-9 év · Halfogó verseny · 1-4 játékos</span></span></button><div class="menu-footer"><p id="menu-status" role="status">Válassz egy kalandot!</p><button id="confirm-world" class="confirm" disabled>🔴 Buzz – Tovább</button></div>
   <p class="keyboard-hint">Az 1. játékos vezérli a menüt. Egérrel vagy az 1–5 billentyűkkel is választhatsz.</p>
 </section>
 <section id="preview-screen" class="preview-screen" hidden aria-labelledby="preview-title">
@@ -127,10 +127,10 @@
   </div>
 </section>
 <section id="arcade-screen" hidden aria-labelledby="arcade-title">
-  <div class="intro"><div><h2 id="arcade-title" tabindex="-1">Válassz minijátékot!</h2><p>Nyomd meg a választott játék színes gombját.</p></div><button id="arcade-back" class="frog-red">🔴 Vissza</button></div>
-  <div class="arcade-grid"><button id="arcade-frog" class="arcade-card blue"><span>🐸</span><strong>Békaugrás</strong><small>● Kék</small></button><button id="arcade-meteor" class="arcade-card orange"><span>🚀</span><strong>Meteorvadász</strong><small>◆ Narancs</small></button><button id="arcade-safari" class="arcade-card green"><span>🦒</span><strong>Szafari kaland</strong><small>▲ Zöld</small></button><button id="arcade-number" class="arcade-card yellow"><span>💎</span><strong>Számkincsvadászat</strong><small>■ Sárga</small></button></div>
+  <div class="intro"><div><h2 id="arcade-title" tabindex="-1">Válassz minijátékot!</h2><p>Nyomd meg a választott játék színes gombját.</p></div><button id="arcade-back" class="frog-red">&#127968; Főmenü</button></div>
+  <button id="arcade-more" class="frog-red arcade-next">Piros Buzz – További játékok →</button><div class="arcade-grid"><button id="arcade-frog" class="arcade-card blue"><span>🐸</span><strong>Békaugrás</strong><small>● Kék</small></button><button id="arcade-meteor" class="arcade-card orange"><span>🚀</span><strong>Meteorvadász</strong><small>◆ Narancs</small></button><button id="arcade-safari" class="arcade-card green"><span>🦒</span><strong>Szafari kaland</strong><small>▲ Zöld</small></button><button id="arcade-number" class="arcade-card yellow"><span>💎</span><strong>Számkincsvadászat</strong><small>■ Sárga</small></button></div>
 </section>
-<section id="meteor-screen" hidden aria-labelledby="meteor-title">
+<section id="arcade-more-screen" hidden aria-labelledby="arcade-more-title"><div class="intro"><div><h2 id="arcade-more-title" tabindex="-1">További minijátékok</h2><p>Kék gomb: Horgászverseny</p></div><button id="arcade-more-back" class="frog-red">Piros Buzz – Főmenü</button></div><div class="arcade-grid"><button id="arcade-fishing" class="arcade-card blue"><span>&#127907;</span><strong>Horgászverseny</strong><small>● Kék</small></button></div></section><section id="meteor-screen" hidden aria-labelledby="meteor-title">
   <div class="meteor-stage">
     <div class="frog-top"><h2 id="meteor-title" tabindex="-1">🚀 Meteorvadász</h2><button id="meteor-home" class="frog-home" aria-label="Vissza a főmenübe">🏠</button></div>
     <div id="meteor-intro" class="frog-intro meteor-intro">
@@ -180,6 +180,22 @@
     </div>
     <div id="number-finish" class="frog-intro number-intro" hidden>
       <div class="number-art" aria-hidden="true">🏆 💎 🏆</div><h3 id="number-winner"></h3><div id="number-results" class="number-players"></div><button id="number-replay" class="frog-red">🔴 Új kincsvadászat</button>
+    </div>
+  </div>
+</section>
+<section id="fishing-screen" hidden aria-labelledby="fishing-title">
+  <div class="fishing-stage">
+    <div class="frog-top"><h2 id="fishing-title" tabindex="-1">🎣 Horgászverseny</h2><button id="fishing-home" class="frog-home" aria-label="Vissza a főmenübe">🏠</button></div>
+    <div id="fishing-intro" class="frog-intro fishing-intro">
+      <div class="fishing-art" aria-hidden="true">🎣 🐟 🐠 🫧</div>
+      <h3>Ki fogja ki előbb a 12 halat?</h3>
+      <div class="frog-rules"><div><div class="frog-rule-pads"><i class="target-blue">●</i><i class="target-orange">▲</i><i class="target-green">■</i><i class="target-yellow">★</i></div><p>Nyomd meg a bekeretezett hal színét!</p></div><div><div class="frog-rule-fly">🎣 BUZZ</div><p>Várd meg a kapást, aztán a piros gombbal fogd ki!</p></div></div>
+      <div class="frog-start-row"><label>Játékosok <select id="fishing-count"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Nehézség <select id="fishing-mode"><option value="easy" selected>Nyugodt pecázás</option><option value="normal">Tavi bajnok</option><option value="fast">Fürge halak</option></select></label><button id="fishing-start" class="frog-red">🎣 Indítás!</button></div>
+    </div>
+    <div id="fishing-play" hidden>
+      <p id="fishing-status" role="status">Készüljetek!</p>
+      <div class="frog-board fishing-board"><canvas id="fishing-canvas" aria-label="Színes halak a horgásztóban"></canvas><div id="fishing-countdown" class="frog-countdown" hidden></div><div id="fishing-finish" class="frog-finish" hidden><div class="frog-cup" aria-hidden="true">🏆</div><h3 id="fishing-result-title"></h3><ol id="fishing-results"></ol><button id="fishing-replay" class="frog-red">🎣 Új verseny</button></div></div>
+      <div id="fishing-controls" class="frog-controls" aria-label="Játékosok színes gombjai"></div>
     </div>
   </div>
 </section>

@@ -10,7 +10,7 @@ const root=path.resolve(__dirname,'..');
 const html=fs.readFileSync(path.join(root,'KidsBuzzQuiz.html'),'utf8');
 
 test('all menu screens exist as separate section elements with unique IDs',()=>{
-  const screens=['home','preview','setup','animals','forest','detectives','junior','frog','arcade','meteor','safari','number'];
+  const screens=['home','preview','setup','animals','forest','detectives','junior','frog','arcade','arcade-more','meteor','safari','number','fishing'];
   for(const name of screens){
     const opening=html.match(new RegExp('<section\\b[^>]*\\bid="'+name+'-screen"[^>]*>','g'));
     assert.equal(opening?.length,1,name+'-screen must exist exactly once');
@@ -29,7 +29,7 @@ test('all menu screens exist as separate section elements with unique IDs',()=>{
 });
 
 // Optional real-browser integration check: set KIDSBUZZ_BROWSER to Chrome or Edge's executable path.
-test('complete HTML initializes and all eight games plus setup open in a real browser',
+test('complete HTML initializes and all nine games plus setup open in a real browser',
   {skip:!process.env.KIDSBUZZ_BROWSER,timeout:60000},t=>{
   const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'kidsbuzz-smoke-'));
   t.after(()=>{
@@ -70,7 +70,7 @@ test('complete HTML initializes and all eight games plus setup open in a real br
         $('home-screen').dispatchEvent(new KeyboardEvent('keydown',{key:'5',bubbles:true}));
         check(visible('animals-screen'),'keyboard selection and confirmation failed');
         $('animal-home').click();
-        for(const game of ['frog','meteor','safari','number']){
+        for(const game of ['frog','meteor','safari','number','fishing']){
           $(game+'-launch').click();check(visible(game+'-screen'),game+' did not open');
           $(game+'-start').click();check(visible(game+'-play'),game+' did not start');
           if(game==='number'){
@@ -85,6 +85,12 @@ test('complete HTML initializes and all eight games plus setup open in a real br
         $('confirm-world').click();check(visible('arcade-screen'),'arcade did not open');
         $('arcade-number').click();check(visible('number-screen'),'yellow arcade card failed');
         $('number-home').click();
+        $('confirm-world').click();
+        $('home-screen').dispatchEvent(new KeyboardEvent('keydown',{key:'5',bubbles:true}));
+        check(visible('arcade-more-screen'),'red did not open second arcade page');
+        $('home-screen').dispatchEvent(new KeyboardEvent('keydown',{key:'1',bubbles:true}));
+        check(visible('fishing-screen'),'blue did not open fishing');
+        $('fishing-home').click();
         check(!smokeErrors.length,smokeErrors.join('; '));
         document.body.setAttribute('data-smoke-result','PASS');
       }catch(e){document.body.setAttribute('data-smoke-result','FAIL: '+e.message);}
