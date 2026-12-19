@@ -11,6 +11,7 @@
     if(action.type==='home')return initial();
     if(action.type==='setup')return {...state,screen:'setup'};
     if(action.type==='frog'&&state.screen==='home')return {screen:'frog',selected:null};
+    if(action.type==='number'&&['home','arcade'].includes(state.screen))return {screen:'number',selected:null};
     if(action.type==='safari'&&['home','arcade'].includes(state.screen))return {screen:'safari',selected:null};
     if(action.type==='meteor'&&['home','arcade'].includes(state.screen))return {screen:'meteor',selected:null};
     if(action.type==='frog'&&state.screen==='arcade')return {screen:'frog',selected:null};
@@ -19,12 +20,16 @@
         if(action.color==='blue')return transition(state,{type:'frog'});
         if(action.color==='orange')return transition(state,{type:'meteor'});
         if(action.color==='green')return transition(state,{type:'safari'});
+        if(action.color==='yellow')return transition(state,{type:'number'});
         if(action.color==='red')return initial();
       }
       return state;
     }
-    if(state.screen==='setup'||state.screen==='animals'||state.screen==='forest'||state.screen==='detectives'||state.screen==='junior'||state.screen==='frog'||state.screen==='meteor'||state.screen==='safari')return state;
+    if(state.screen==='setup'||state.screen==='animals'||state.screen==='forest'||state.screen==='detectives'||state.screen==='junior'||state.screen==='frog'||state.screen==='meteor'||state.screen==='safari'||state.screen==='number')return state;
     if(action.type==='select'&&state.screen==='home'&&worlds.some(w=>w.id===action.id))return {...state,selected:action.id};
+    if(action.type==='open-world'&&state.screen==='home'&&worlds.some(w=>w.id===action.id)){
+      return transition(transition(state,{type:'select',id:action.id}),{type:'confirm'});
+    }
     if(action.type==='confirm'){
       if(state.screen==='preview')return initial();
       if(state.screen==='home'&&state.selected)return {...state,screen:state.selected==='animal-friends'?'animals':state.selected==='forest-adventure'?'forest':state.selected==='animal-detectives'?'detectives':'junior'};

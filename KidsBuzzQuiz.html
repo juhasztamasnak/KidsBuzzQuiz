@@ -4,15 +4,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KidsBuzzQuiz – Játékok</title>
 <link rel="stylesheet" href="style.css">
-<script src="buzz.js" defer></script><script src="menu.js" defer></script><script src="animal-friends.js" defer></script><script src="animal-media.js" defer></script><script src="farm-bg-1.js" defer></script><script src="farm-bg-2.js" defer></script><script src="farm-bg-3.js" defer></script><script src="farm-bg-4.js" defer></script><script src="farm-ui.js" defer></script><script src="forest-adventure.js" defer></script><script src="forest-ui.js" defer></script><script src="animal-detectives.js" defer></script><script src="detective-ui.js" defer></script><script src="junior-explorers.js" defer></script><script src="junior-ui.js" defer></script><script src="frog-race.js" defer></script><script src="frog-ui.js" defer></script><script src="meteor-game.js" defer></script><script src="meteor-ui.js" defer></script><script src="safari-game.js" defer></script><script src="safari-ui.js" defer></script><script src="app.js" defer></script>
+<script src="buzz.js" defer></script><script src="menu.js" defer></script><script src="animal-friends.js" defer></script><script src="animal-media.js" defer></script><script src="farm-bg-1.js" defer></script><script src="farm-bg-2.js" defer></script><script src="farm-bg-3.js" defer></script><script src="farm-bg-4.js" defer></script><script src="farm-ui.js" defer></script><script src="forest-adventure.js" defer></script><script src="forest-ui.js" defer></script><script src="animal-detectives.js" defer></script><script src="detective-ui.js" defer></script><script src="junior-explorers.js" defer></script><script src="junior-ui.js" defer></script><script src="frog-race.js" defer></script><script src="frog-ui.js" defer></script><script src="meteor-game.js" defer></script><script src="meteor-ui.js" defer></script><script src="safari-game.js" defer></script><script src="safari-ui.js" defer></script><script src="number-guess.js" defer></script><script src="number-ui.js" defer></script><script src="app.js" defer></script>
 </head>
 <body>
 <main>
 <header><div class="brand"><span class="logo" aria-hidden="true">★</span><h1>Kids<span>Buzz</span>Quiz</h1></div><div class="header-actions"><button id="open-setup" class="secondary">🎮 Kontroller beállítása</button><button id="fullscreen" class="secondary">Teljes képernyő</button></div></header>
 <section id="home-screen" aria-labelledby="home-title">
-  <div class="menu-intro"><div><h2 id="home-title">Melyik kalandra indulsz?</h2><p>Válassz korosztályt a színes gombokkal, majd erősítsd meg a piros Buzz gombbal! Vagy válassz egy ügyességi minijátékot!</p></div><span class="menu-mascot" aria-hidden="true">🐾</span></div>
+  <div class="menu-intro"><div><h2 id="home-title">Melyik kalandra indulsz?</h2><p>Kattints a korosztályodra vagy egy minijátékra! Buzz kontrollerrel válassz színt, majd nyomd meg a piros gombot.</p></div><span class="menu-mascot" aria-hidden="true">🐾</span></div>
   <div id="worlds" class="world-grid"></div>
-  <button id="frog-launch" class="frog-launch" type="button"><span class="frog-launch-icon" aria-hidden="true">🐸</span><span class="frog-launch-text"><strong>Békaugrás</strong><span>3–7 év · Ügyességi verseny · 1–4 játékos</span></span></button><button id="meteor-launch" class="frog-launch meteor-launch" type="button"><span class="frog-launch-icon" aria-hidden="true">🚀</span><span class="frog-launch-text"><strong>Meteorvadász</strong><span>4–9 év · Űrhajós ügyességi játék · 1–4 játékos</span></span></button><button id="safari-launch" class="frog-launch safari-launch" type="button"><span class="frog-launch-icon" aria-hidden="true">🦒</span><span class="frog-launch-text"><strong>Szafari kaland</strong><span>3–7 év · Állatfotózás · 1–4 játékos</span></span></button><div class="menu-footer"><p id="menu-status" role="status">Válassz egy kalandot!</p><button id="confirm-world" class="confirm" disabled>🔴 Buzz – Tovább</button></div>
+  <button id="frog-launch" class="frog-launch" type="button"><span class="frog-launch-icon" aria-hidden="true">🐸</span><span class="frog-launch-text"><strong>Békaugrás</strong><span>3–7 év · Ügyességi verseny · 1–4 játékos</span></span></button><button id="meteor-launch" class="frog-launch meteor-launch" type="button"><span class="frog-launch-icon" aria-hidden="true">🚀</span><span class="frog-launch-text"><strong>Meteorvadász</strong><span>4–9 év · Űrhajós ügyességi játék · 1–4 játékos</span></span></button><button id="safari-launch" class="frog-launch safari-launch" type="button"><span class="frog-launch-icon" aria-hidden="true">🦒</span><span class="frog-launch-text"><strong>Szafari kaland</strong><span>3–7 év · Állatfotózás · 1–4 játékos</span></span></button><button id="number-launch" class="frog-launch number-launch" type="button"><span class="frog-launch-icon" aria-hidden="true">💎</span><span class="frog-launch-text"><strong>Számkincsvadászat</strong><span>5–9 év · Számtippelés · 1–4 játékos</span></span></button><div class="menu-footer"><p id="menu-status" role="status">Válassz egy kalandot!</p><button id="confirm-world" class="confirm" disabled>🔴 Buzz – Tovább</button></div>
   <p class="keyboard-hint">Az 1. játékos vezérli a menüt. Egérrel vagy az 1–5 billentyűkkel is választhatsz.</p>
 </section>
 <section id="preview-screen" class="preview-screen" hidden aria-labelledby="preview-title">
@@ -127,8 +127,8 @@
   </div>
 </section>
 <section id="arcade-screen" hidden aria-labelledby="arcade-title">
-  <div class="intro"><div><h2 id="arcade-title" tabindex="-1">Válassz minijátékot!</h2><p>Nyomd meg a kék, narancs vagy zöld gombot.</p></div><button id="arcade-back" class="frog-red">🔴 Vissza</button></div>
-  <div class="arcade-grid"><button id="arcade-frog" class="arcade-card blue"><span>🐸</span><strong>Békaugrás</strong><small>● Kék</small></button><button id="arcade-meteor" class="arcade-card orange"><span>🚀</span><strong>Meteorvadász</strong><small>◆ Narancs</small></button><button id="arcade-safari" class="arcade-card green"><span>🦒</span><strong>Szafari kaland</strong><small>▲ Zöld</small></button></div>
+  <div class="intro"><div><h2 id="arcade-title" tabindex="-1">Válassz minijátékot!</h2><p>Nyomd meg a választott játék színes gombját.</p></div><button id="arcade-back" class="frog-red">🔴 Vissza</button></div>
+  <div class="arcade-grid"><button id="arcade-frog" class="arcade-card blue"><span>🐸</span><strong>Békaugrás</strong><small>● Kék</small></button><button id="arcade-meteor" class="arcade-card orange"><span>🚀</span><strong>Meteorvadász</strong><small>◆ Narancs</small></button><button id="arcade-safari" class="arcade-card green"><span>🦒</span><strong>Szafari kaland</strong><small>▲ Zöld</small></button><button id="arcade-number" class="arcade-card yellow"><span>💎</span><strong>Számkincsvadászat</strong><small>■ Sárga</small></button></div>
 </section>
 <section id="meteor-screen" hidden aria-labelledby="meteor-title">
   <div class="meteor-stage">
@@ -159,6 +159,27 @@
       <p id="safari-status" role="status">Készülj fel!</p>
       <div class="frog-board safari-board"><canvas id="safari-canvas" aria-label="Terepjárók és színes keretű szafariállatok"></canvas><div id="safari-countdown" class="frog-countdown" hidden></div><div id="safari-finish" class="frog-finish" hidden><div class="frog-cup" aria-hidden="true">🏆</div><h3 id="safari-result-title"></h3><ol id="safari-results"></ol><button id="safari-replay" class="frog-red">🔴 Új szafari</button></div></div>
       <div id="safari-controls" class="frog-controls" aria-label="Játékosok színes gombjai"></div>
+    </div>
+  </div>
+</section>
+<section id="number-screen" hidden aria-labelledby="number-title">
+  <div class="number-stage">
+    <div class="frog-top"><h2 id="number-title" tabindex="-1">💎 Számkincsvadászat</h2><button id="number-home" class="frog-home" aria-label="Vissza a főmenübe">🏠</button></div>
+    <div id="number-intro" class="frog-intro number-intro">
+      <div class="number-art" aria-hidden="true">🗺️ 💎 🪙 💎 🧭</div>
+      <h3>Ki találja el a kincsek számát?</h3>
+      <div class="frog-rules"><div><div class="number-demo">💎 💎 💎 💎</div><p>Becsüld meg a drágakövek számát, majd nyomd meg a megfelelő színű gombot!</p></div><div><div class="number-demo">⭐ ⭐</div><p>Pontos tipp: 2 csillag. Ha senki sem találja el, a legközelebbi tipp 1 csillag. Egyedül a közeli tipp is ér 1 csillagot.</p></div></div>
+      <div class="frog-start-row"><label>Játékosok <select id="number-count"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Nehézség <select id="number-mode"><option value="easy">Kis kincsek (1–10)</option><option value="normal">Kincsvadász (11–25)</option><option value="hard">Kincsmester (26–50)</option></select></label><button id="number-start" class="frog-red">🔴 Indítás!</button></div>
+    </div>
+    <div id="number-play" hidden>
+      <div class="number-heading"><h3 id="number-prompt"></h3><span id="number-progress"></span></div>
+      <div class="number-treasure"><div id="number-gems" class="number-gems" role="img"></div></div>
+      <div id="number-choices" class="number-choices" aria-label="Választható számok"></div>
+      <div id="number-players" class="number-players"></div>
+      <div class="number-bottom"><p id="number-status" role="status"></p><button id="number-next" class="frog-red" hidden>🔴 Tovább</button></div>
+    </div>
+    <div id="number-finish" class="frog-intro number-intro" hidden>
+      <div class="number-art" aria-hidden="true">🏆 💎 🏆</div><h3 id="number-winner"></h3><div id="number-results" class="number-players"></div><button id="number-replay" class="frog-red">🔴 Új kincsvadászat</button>
     </div>
   </div>
 </section>

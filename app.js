@@ -64,6 +64,7 @@ function onPress(event,source){
   if(menu.screen==='frog'){frog.input(event);return;}
   if(menu.screen==='meteor'){meteor.input(event);return;}
   if(menu.screen==='safari'){safari.input(event);return;}
+  if(menu.screen==='number'){numberGame.input(event);return;}
   if(menu.screen!=='setup'){
     navigate({type:'input',...event});return;
   }
@@ -162,10 +163,11 @@ function navigate(action){
   if(previous.screen!=='meteor'&&menu.screen==='meteor')meteor.reset();
   if(previous.screen==='safari'&&menu.screen!=='safari')safari.stop();
   if(previous.screen!=='safari'&&menu.screen==='safari')safari.reset();
+  if(previous.screen!=='number'&&menu.screen==='number')numberGame.reset();
   renderMenu(previous.screen!==menu.screen);
 }
 function renderMenu(focus=false){
-  for(const screen of ['home','preview','setup','animals','forest','detectives','junior','frog','arcade','meteor','safari'])$(screen+'-screen').hidden=menu.screen!==screen;
+  for(const screen of ['home','preview','setup','animals','forest','detectives','junior','frog','arcade','meteor','safari','number'])$(screen+'-screen').hidden=menu.screen!==screen;
   $('open-setup').hidden=menu.screen==='setup';
   const world=KidsMenu.worlds.find(w=>w.id===menu.selected);
   for(const card of $('worlds').children){
@@ -190,6 +192,7 @@ function renderMenu(focus=false){
     else if(menu.screen==='frog')$('frog-title').focus();
     else if(menu.screen==='meteor')$('meteor-title').focus();
     else if(menu.screen==='safari')$('safari-title').focus();
+    else if(menu.screen==='number')$('number-title').focus();
     else if(menu.screen==='arcade')$('arcade-title').focus();
     else if(menu.screen==='detectives')$('detective-title').focus();
     else $('worlds').firstElementChild?.focus();
@@ -205,7 +208,7 @@ function buildMenu(){
       if(cls==='world-icon')span.setAttribute('aria-hidden','true');
       card.append(span);
     }
-    card.addEventListener('click',()=>navigate({type:'select',id:world.id}));
+    card.addEventListener('click',()=>navigate({type:'open-world',id:world.id}));
     $('worlds').append(card);
   }
   $('frog-launch').addEventListener('click',()=>navigate({type:'frog'}));
@@ -214,6 +217,8 @@ function buildMenu(){
   $('arcade-meteor').addEventListener('click',()=>navigate({type:'meteor'}));
   $('safari-launch').addEventListener('click',()=>navigate({type:'safari'}));
   $('arcade-safari').addEventListener('click',()=>navigate({type:'safari'}));
+  $('number-launch').addEventListener('click',()=>navigate({type:'number'}));
+  $('arcade-number').addEventListener('click',()=>navigate({type:'number'}));
   $('arcade-back').addEventListener('click',()=>navigate({type:'home'}));
   $('confirm-world').addEventListener('click',()=>navigate({type:'input',player:0,color:'red'}));
   $('preview-back').addEventListener('click',()=>navigate({type:'home'}));
@@ -233,5 +238,6 @@ const junior=JuniorUI.create({count,onHome:()=>navigate({type:'home'})});
 const frog=FrogUI.create({count,setCount:n=>{$('count').value=String(n);resetTest();renderStatus();},onHome:()=>navigate({type:'home'})});
 const meteor=MeteorUI.create({count,setCount:n=>{$('count').value=String(n);resetTest();renderStatus();},onHome:()=>navigate({type:'home'})});
 const safari=SafariUI.create({count,setCount:n=>{$('count').value=String(n);resetTest();renderStatus();},onHome:()=>navigate({type:'home'})});
+const numberGame=NumberUI.create({count,setCount:n=>{$('count').value=String(n);resetTest();renderStatus();},onHome:()=>navigate({type:'home'})});
 buildMenu();renderPlayers();poll();
 
