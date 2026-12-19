@@ -6,7 +6,7 @@ const correctColor=r=>colors[r.choices.findIndex(o=>o.id===r.correct)];
 test('seven varied rounds, four distinct options and exactly one correct answer',()=>{
   for(let i=0;i<200;i++){
     const rounds=makeRounds();
-    assert.deepEqual(rounds.map(r=>r.type),['recognize','food','home','color','shape','count','group']);
+    assert.deepEqual(rounds.map(r=>r.type),['recognize','food','home','color','shape','count','group','pattern','weather','size','group']);
     for(const r of rounds){
       assert.equal(r.choices.length,4);assert.equal(new Set(r.choices.map(o=>o.id)).size,4);
       assert.equal(r.choices.filter(o=>o.id===r.correct).length,1);assert.ok(r.prompt);
@@ -29,11 +29,11 @@ test('incorrect answer rewards nothing; retry and independent players',()=>{
 test('one to four players complete and replay all rounds',()=>{
   for(let players=1;players<=4;players++){
     let state=newGame(players);
-    for(let i=0;i<7;i++){
+    for(let i=0;i<state.rounds.length;i++){
       for(let p=0;p<players;p++)state=answer(state,p,correctColor(state.rounds[i]));
       assert.equal(state.phase,'celebrate');state=next(state);
     }
-    assert.equal(state.phase,'finished');assert.deepEqual(state.stars,Array(players).fill(7));
+    assert.equal(state.phase,'finished');assert.deepEqual(state.stars,Array(players).fill(11));
     assert.equal(next(state),state);assert.deepEqual(newGame(players).stars,Array(players).fill(0));
   }
   assert.throws(()=>newGame(0));assert.throws(()=>newGame(5));

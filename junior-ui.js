@@ -5,10 +5,11 @@
   function create({count,onHome}){
     const api=root.JuniorExplorers,choices=$('junior-choices'),feedback=$('junior-feedback');
     let game=null,allowedAt=0,timer=0;
-    function stopAudio(){clearTimeout(timer);try{root.speechSynthesis?.cancel();}catch{}}
+    function stopAudio(){root.QuizNarration?.stop();clearTimeout(timer);try{root.speechSynthesis?.cancel();}catch{}}
     function speak(report=false){
       if(!game||game.phase==='finished')return;
       $('junior-audio-note').hidden=true;
+      if(root.QuizNarration){root.QuizNarration.play(root.QuizNarration.parts(game.rounds[game.index],game.phase),{onMissing:()=>{$('junior-audio-note').hidden=false;}});return;}
       try{
         const synth=root.speechSynthesis,voice=synth?.getVoices().find(v=>/^hu(?:[-_]|$)/i.test(v.lang));
         if(!voice){if(report)$('junior-audio-note').hidden=false;return;}
@@ -20,7 +21,7 @@
     function reset(){
       stopAudio();game=null;allowedAt=0;$('junior-intro').hidden=false;$('junior-play').hidden=true;$('junior-finish').hidden=true;
     }
-    function start(){if(game)return;game=api.newGame(count());render();speak();}
+    function start(mode='full'){if(game)return;game=api.newGame(count(),Math.random,mode);render();speak();}
     function players(){
       $('junior-players').replaceChildren(...game.stars.map((n,i)=>el('span','junior-player'+(game.solved[i]?' solved':''),(i+1)+'. játékos · ★ '+n+(game.solved[i]?' ✓':''))));
     }
@@ -64,12 +65,12 @@
       game=api.next(game);stopAudio();render();speak();
     }
     function input({player,color}){
-      if(!game){if(player===0&&color==='red')start();return;}
+      if(!game){if(player===0&&color==='red')start();else if(player===0&&color==='blue')start('short');else if(player===0&&color==='green')start('theme');return;}
       if(color!=='red'){choose(player,color);return;}
       if(game.phase==='reveal')go();else if(game.phase==='question')speak(true);
       else if(game.phase==='finished'&&player===0)reset();
     }
-    $('junior-start').onclick=start;$('junior-home').onclick=onHome;$('junior-replay').onclick=reset;
+    $('junior-start').onclick=()=>start();$('junior-short').onclick=()=>start('short');$('junior-theme').onclick=()=>start('theme');$('junior-home').onclick=onHome;$('junior-replay').onclick=reset;
     $('junior-speak').onclick=()=>speak(true);$('junior-next').onclick=go;
     reset();return {reset,input,stopAudio};
   }

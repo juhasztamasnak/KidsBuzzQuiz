@@ -13,10 +13,11 @@
   function create({count,onHome}){
     const api=root.AnimalDetectives,scene=$('detective-scene'),choices=$('detective-choices'),feedback=$('detective-feedback');
     let game=null,allowedAt=0,feedbackTimer=0;
-    function stopAudio(){clearTimeout(feedbackTimer);try{root.speechSynthesis?.cancel();}catch{}}
+    function stopAudio(){root.QuizNarration?.stop();clearTimeout(feedbackTimer);try{root.speechSynthesis?.cancel();}catch{}}
     function speak(report=false){
       if(!game||!['study','question'].includes(game.phase))return;
       $('detective-audio-note').hidden=true;
+      if(root.QuizNarration){root.QuizNarration.play(root.QuizNarration.parts(game.rounds[game.index],game.phase),{onMissing:()=>{$('detective-audio-note').hidden=false;}});return;}
       try{
         const synth=root.speechSynthesis,voice=synth?.getVoices().find(v=>/^hu(?:[-_]|$)/i.test(v.lang));
         if(!voice){if(report)$('detective-audio-note').hidden=false;return;}
@@ -27,7 +28,7 @@
     function reset(){
       stopAudio();game=null;allowedAt=0;$('detective-intro').hidden=false;$('detective-play').hidden=true;$('detective-finish').hidden=true;
     }
-    function start(){if(game)return;game=api.newGame(count());render();speak();}
+    function start(mode='full'){if(game)return;game=api.newGame(count(),Math.random,mode);render();speak();}
     function players(){
       $('detective-players').replaceChildren(...game.stars.map((n,i)=>el('span','detective-player'+(game.solved[i]?' solved':''),(i+1)+'. játékos · ★ '+n+(game.solved[i]?' ✓':''))));
     }
@@ -119,13 +120,13 @@
       }
     }
     function input({player,color}){
-      if(!game){if(player===0&&color==='red')start();return;}
+      if(!game){if(player===0&&color==='red')start();else if(player===0&&color==='blue')start('short');else if(player===0&&color==='green')start('theme');return;}
       if(color!=='red'){choose(player,color);return;}
       if(game.phase==='study'||game.phase==='celebrate')go();
       else if(game.phase==='question')speak(true);
       else if(game.phase==='finished'&&player===0)reset();
     }
-    $('detective-start').onclick=start;$('detective-home').onclick=onHome;$('detective-replay').onclick=reset;
+    $('detective-start').onclick=()=>start();$('detective-short').onclick=()=>start('short');$('detective-theme').onclick=()=>start('theme');$('detective-home').onclick=onHome;$('detective-replay').onclick=reset;
     $('detective-speak').onclick=()=>speak(true);$('detective-next').onclick=go;
     reset();return {reset,input,stopAudio};
   }
