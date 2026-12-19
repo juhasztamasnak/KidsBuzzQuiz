@@ -338,3 +338,72 @@ main:has(#safari-screen:not([hidden]) #safari-play:not([hidden])){max-width:none
 @media(max-width:650px){.safari-stage{padding:10px 6px}.safari-target{font-size:.72rem}.arcade-grid{gap:8px}main:has(#safari-screen:not([hidden]) #safari-play:not([hidden])){min-height:650px;padding:5px}main:has(#safari-screen:not([hidden]) #safari-play:not([hidden])) .logo{display:none}}
 
 .safari-album{height:27px;overflow:hidden;font-size:clamp(.65rem,1.3vw,1.1rem);margin-top:5px;line-height:1.35;white-space:nowrap;background:#f1edcf;border-radius:6px;padding:3px}.arcade-grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:650px){.arcade-grid{grid-template-columns:1fr}.safari-album{height:22px}}
+
+/* Sprint 10: Horgászverseny */
+.fish-launch{background:linear-gradient(112deg,#096f82,#148852);color:white;box-shadow:0 6px #085d59}
+.arcade-card.yellow{color:#382900;background:#ffd455}
+@media(min-width:651px){.arcade-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#fish-screen{margin-top:16px}
+.fish-stage{min-width:0;background:#d7f4e3;color:#004750;border:4px solid #fff;border-radius:26px;padding:12px 16px;box-shadow:0 7px #94cbbb}
+.fish-stage .frog-top h2{color:#004750}
+.fish-intro{background:#f5fff0;box-shadow:0 5px #a5d6b8}
+.fish-art{font-size:clamp(2rem,7vw,5.2rem);background:linear-gradient(#dcf8c6 32%,#8fe6dc 32%,#5fcece);border-radius:24px;padding:.18em}
+.fish-example{display:block;font-size:clamp(1.5rem,4vw,2.25rem)}
+.fish-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fish-lanes[data-players="1"]{grid-template-columns:minmax(0,1fr);max-width:900px;margin-inline:auto}
+.fish-player{border:3px solid white;border-radius:18px;background:#fff9dd;padding:7px;min-width:0}
+.fish-player-head{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 3px 4px;font-size:clamp(.86rem,1.65vw,1.3rem)}
+.fish-round,.fish-score{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fish-score{color:#6b4000;font-weight:900}
+.fish-lake{isolation:isolate;position:relative;overflow:hidden;height:clamp(122px,24vh,240px);border-radius:13px;border:2px solid #1d8d85;
+  background:radial-gradient(ellipse at 91% 21%,#fff5b0 0 3%,transparent 3.4%),
+  radial-gradient(ellipse at 0% 40%,#83bd59 0 18%,transparent 18.5%),
+  radial-gradient(ellipse at 99% 38%,#71b459 0 16%,transparent 16.5%),
+  linear-gradient(#bdf3f2 37%,#49c9cb 37%,#107497 97%)}
+.fish-lanes[data-players="1"] .fish-lake{height:clamp(188px,47vh,460px)}
+.fish-lanes[data-players="2"] .fish-lake{height:clamp(165px,43vh,400px)}
+.fish-lake::before{content:"";position:absolute;inset:41% 0 0;opacity:.5;
+  background:repeating-linear-gradient(165deg,transparent 0 22px,#cbfff875 23px 26px,transparent 27px 43px)}
+.fish-line,.fish-bobber,.fish-ripples,.fish-swimmer{position:absolute;left:45%;pointer-events:none}
+.fish-line{top:0;width:2px;height:53%;background:#fffaf0;box-shadow:0 0 2px #184955}
+.fish-bobber{top:49%;width:18px;height:27px;border:2px solid white;border-radius:50%;background:linear-gradient(#fff 45%,#e42848 46%);transform:translateX(-45%)}
+.fish-ripples{top:60%;width:54px;height:15px;transform:translateX(-46%);border:2px solid #d6fffc;border-radius:50%;opacity:.6}
+.fish-swimmer{top:50%;font-size:clamp(2rem,5vw,4.5rem);line-height:1;text-shadow:0 2px 6px #053c61;transform:translateX(-34%);z-index:1}
+.fish-lake[data-phase="wait"] .fish-bobber{animation:fish-float 1.65s ease-in-out infinite alternate}
+.fish-lake[data-phase="bite"] .fish-bobber{animation:fish-splash .25s ease-in-out infinite alternate}
+.fish-lake[data-phase="bite"] .fish-ripples{border:4px solid white;animation:fish-ripple .5s ease-out infinite}
+.fish-lake[data-phase="reel"] .fish-bobber,.fish-lake[data-phase="caught"] .fish-bobber{visibility:hidden}
+.fish-lake[data-phase="reel"] .fish-swimmer{animation:fish-reel .45s ease-in-out infinite alternate}
+.fish-lake[data-phase="caught"] .fish-swimmer{top:15%;animation:fish-catch .34s ease-out}
+.fish-lake[data-phase="lost"] .fish-swimmer{opacity:0;animation:fish-away .55s ease-in}
+.fish-cue{position:absolute;inset:auto 0 8px;display:grid;gap:4px;justify-items:center;z-index:2;pointer-events:none}
+.fish-badge,.fish-hint{background:#003e51;color:white;border:2px solid #fff;border-radius:12px;padding:2px 8px;font-weight:900}
+.fish-badge{font-size:clamp(1.25rem,3vw,2.35rem);min-width:2em;text-align:center;line-height:1.04}
+.fish-hint{font-size:clamp(.73rem,1.6vw,1.12rem);text-align:center;max-width:100%}
+.fish-lake[data-phase="bite"] .fish-badge{background:#a91d35}
+.fish-lake[data-target="blue"] .fish-badge{background:#1660cb}
+.fish-lake[data-target="orange"] .fish-badge{background:#ffb054;color:#342300}
+.fish-lake[data-target="green"] .fish-badge{background:#86e192;color:#113e1c}
+.fish-lake[data-target="yellow"] .fish-badge{background:#ffdf4a;color:#402900}
+.fish-meter{position:absolute;inset:auto 0 0;height:6px;background:#002f4390;z-index:2}
+.fish-fill{display:block;height:100%;background:#fff98a;transform:scaleX(0);transform-origin:left}
+.fish-buttons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:5px}
+.fish-buttons button{padding:3px 0;min-height:36px;min-width:0;line-height:1.1}
+.fish-buttons button:disabled{opacity:.42}
+.fish-buttons .fish-ready{outline:2px solid #004450;outline-offset:1px}
+.fish-basket{margin-top:3px;white-space:nowrap;min-height:1.25em;text-align:center}
+.fish-finish{min-height:260px;display:grid;justify-items:center;align-content:center;gap:10px;background:#fff9de;border-radius:18px;padding:12px;text-align:center}
+.fish-finish ol{list-style:none;padding:0;margin:0;font-weight:800}
+.fish-finish h3{margin:0;color:#004750}
+@keyframes fish-float{to{transform:translate(-45%,5px)}}
+@keyframes fish-splash{to{transform:translate(-45%,12px) rotate(23deg)}}
+@keyframes fish-ripple{to{scale:1.45;opacity:.2}}
+@keyframes fish-reel{to{transform:translate(-35%,-14px) rotate(16deg)}}
+@keyframes fish-catch{from{transform:translate(-34%,70%) rotate(-20deg)}}
+@keyframes fish-away{from{opacity:1}to{opacity:0;transform:translate(200%,60%)}}
+@media(max-width:620px){
+  .fish-lanes{gap:4px}.fish-player{padding:3px}.fish-stage{padding:8px 4px}
+  .fish-buttons{gap:2px}.fish-player-head{flex-wrap:wrap;gap:3px}.fish-round{order:3}
+  .fish-swimmer{left:58%}
+}
+@media(prefers-reduced-motion:reduce){.fish-bobber,.fish-ripples,.fish-swimmer{animation:none!important}}

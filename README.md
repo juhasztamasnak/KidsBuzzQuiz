@@ -6,6 +6,13 @@ Magyar nyelvű, offline PC-s játékgyűjtemény gyerekeknek, PS2 Buzz kontrolle
 
 A KidsBuzzQuiz nem pusztán gyerekkvíz, hanem **Buzz kontrollerrel játszható, színes, interaktív minijáték-gyűjtemény**. Minden későbbi sprintnél és gyermekjáték-projektnél ezt a célt részesítsük előnyben: animált, látványos, cselekvésen alapuló játékmechanika; nagy, jól elkülöníthető elemek; életkorhoz igazított kihívás; olvasás nélkül is érthető visszajelzések; többjátékos, Buzz-barát vezérlés.
 
+## Sprint 10 – Horgászverseny (3–7 évesek)
+
+- A főmenüben kattints a **Horgászverseny** kártyára, vagy nyomd meg a piros Buzz gombot, majd a sárgát a minijátékok választóján. A piros Buzz indítja a versenyt.
+- Ha megrándul az úszó, a **piros Buzz** gombbal vágj be. Utána a jelzett színeket egyenként megnyomva húzd ki a halat. A színeket alakzatok is jelölik. Hibáért nincs pontlevonás, a rendelkezésre álló időn belül próbálkozhatsz.
+- 1–4 játékos, hat kapás fejenként, külön időzítéssel, de azonos pontértékű halakkal. A ritkább halak több pontot érnek; azonos pontszámnál döntetlen. A Nyugodt tó két, a Fürge halak három színt kér, és kevesebb időt ad.
+- Egérrel, a megszokott billentyűkiosztással és a beállított Buzz kontrollerrel játszható. Nem kell internet; a háttérbe tett böngészőfülnél megáll. A piros Buzz vagy az **Új verseny** gomb az eredmény után újrakezdi a játékot.
+
 ## Sprint 9 - Szafari kaland (3–7 évesek)
 
 - 1–4 játékos saját terepjáróval, három másodperces rajttal, önálló állat-, szín- és időzítési sorrenddel. Mindenkinek 15 közönséges (+1 pont) és 3 ritkább (+2 pont) állat jut.
