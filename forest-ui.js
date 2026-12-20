@@ -21,7 +21,7 @@
         if(!voice){if(report)$('forest-audio-note').hidden=false;return;}
         synth.cancel();
         const u=new SpeechSynthesisUtterance(game.rounds[game.index].prompt);
-        u.voice=voice;u.lang='hu-HU';u.rate=.85;u.pitch=1.08;u.volume=.9;synth.speak(u);
+        u.voice=voice;u.lang='hu-HU';u.rate=.85;u.pitch=1.08;u.volume=root.KidsAudio?.get('narration')??.9;synth.speak(u);
       }catch{if(report)$('forest-audio-note').hidden=false;}
     }
     function reset(){
@@ -85,7 +85,7 @@
         const C=root.AudioContext||root.webkitAudioContext;if(!C)return;const ctx=new C();
         if(ctx.state!=='running'){void ctx.close().catch(()=>{});return;}
         [523.25,659.25,783.99].forEach((freq,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.095;
-          o.frequency.value=freq;g.gain.setValueAtTime(.055,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);
+          o.frequency.value=freq;if(root.KidsAudio)root.KidsAudio.envelope(g.gain,.14,t,.2);else{g.gain.setValueAtTime(.055,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);}
           o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.21);});
         setTimeout(()=>void ctx.close().catch(()=>{}),480);
       }catch{}
@@ -131,7 +131,7 @@
     $('forest-next').addEventListener('click',advance);
     $('forest-replay').addEventListener('click',reset);
     reset();
-    return {reset,input,stopAudio};
+    return {reset,start,input,stopAudio,resume:()=>speak(true)};
   }
   root.ForestUI={create};
 })(globalThis);

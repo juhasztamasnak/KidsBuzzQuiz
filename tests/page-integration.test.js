@@ -51,6 +51,7 @@ test('complete HTML initializes and all nine games plus setup open in a real bro
       const $=id=>document.getElementById(id);
       const check=(condition,message)=>{if(!condition)throw Error(message);};
       const visible=id=>$(id)&&!$(id).hidden;
+      const checkPlayerMenu=()=>{const cards=[...document.querySelectorAll('.child-panel .child-card')];check(cards.length===4,'four player selection cards missing');const first=cards[0].getBoundingClientRect();for(const c of cards){const r=c.getBoundingClientRect();check(Math.abs(r.top-first.top)<2&&Math.abs(r.width-first.width)<2&&Math.abs(r.height-first.height)<2,'player cards not in one equal row');for(const el of c.children){const b=el.getBoundingClientRect();check(b.top>=r.top-2&&b.bottom<=r.bottom+2&&b.left>=r.left-2&&b.right<=r.right+2,'card content overflow');}}for(const c of cards){const r=c.getBoundingClientRect();check(r.top>=0&&r.bottom<=innerHeight+1,'player card outside screen');}check(document.documentElement.scrollHeight<=innerHeight+1,'selection screen needs scrolling');const guide=document.querySelector('section:not([hidden]) .child-game-guide');check(guide&&guide.getBoundingClientRect().width>0,'illustrated instructions missing');const box=guide.getBoundingClientRect();check(box.bottom<=first.top,'rules must be above the player row');const preview=guide.querySelector('.guide-preview img');check(preview&&preview.naturalWidth>0,'gameplay example image missing');check(box.height>first.height*1.5,'rule area should be substantially larger than player cards');const windows=[...guide.querySelectorAll(':scope>.guide-card,:scope>.frog-rules')];check(windows.length===2,'two rule windows missing');const one=windows[0].getBoundingClientRect(),two=windows[1].getBoundingClientRect();check(Math.abs(one.top-two.top)<2&&Math.abs(one.width-two.width)<2,'rule windows not aligned');for(const el of guide.querySelectorAll('h3,p,[aria-hidden="true"],img,.frog-rule-pads,.frog-rule-fly,.number-demo')){const r=el.getBoundingClientRect();check(r.width>0&&r.height>0,'guide content hidden');check(r.top>=box.top-2&&r.bottom<=box.bottom+2&&r.left>=box.left-2&&r.right<=box.right+2,'guide content outside its panel: '+el.textContent);}};
       try{
         check($('worlds').children.length===4,'menu not built');
         check(!visible('setup-screen'),'setup visible on home');
@@ -62,7 +63,7 @@ test('complete HTML initializes and all nine games plus setup open in a real bro
         ]){
           const card=document.querySelector('[data-world="'+world+'"]');
           card.querySelector('.world-icon').click();
-          check(visible(screen+'-screen'),screen+' did not open on icon click');
+          check(visible(screen+'-screen'),screen+' did not open on icon click');checkPlayerMenu();
           $(home).click();
           card.querySelector('.world-age').click();
           check(visible(screen+'-screen'),screen+' did not open on age click');
@@ -74,14 +75,19 @@ test('complete HTML initializes and all nine games plus setup open in a real bro
           check(visible(prefix+'-play'),prefix+' did not start');
           $(home).click();check(visible('home-screen'),prefix+' did not return');
         }
-        $('home-screen').dispatchEvent(new KeyboardEvent('keydown',{key:'1',bubbles:true}));
-        check(visible('home-screen'),'keyboard selection should not open immediately');
-        $('home-screen').dispatchEvent(new KeyboardEvent('keydown',{key:'5',bubbles:true}));
-        check(visible('animals-screen'),'keyboard selection and confirmation failed');
+        const child=(color)=>document.querySelector('.child-panel [data-child-color="'+color+'"]').click();
+        child('blue');child('blue');check(visible('animals-screen'),'direct quiz menu failed');
+        const cards=[...document.querySelectorAll('.child-panel .child-card')];
+        check(cards.length===4,'four player selection cards missing');
+        for(const c of cards){const r=c.getBoundingClientRect();check(r.top>=0&&r.bottom<=innerHeight+1,'player card outside screen');}
+        check(document.documentElement.scrollHeight<=innerHeight+1,'selection screen needs scrolling');
+        $('narration-volume').value='25';$('narration-volume').dispatchEvent(new Event('input'));
+        $('game-volume').value='70';$('game-volume').dispatchEvent(new Event('input'));
+        check(KidsAudio.get('narration')===.25&&KidsAudio.get('game')===.7,'independent slider settings failed');
         $('farm-count').value='1';$('farm-count').dispatchEvent(new Event('change'));
         $('animal-home').click();
         for(const game of ['frog','meteor','safari','number','fishing']){
-          $(game+'-launch').click();check(visible(game+'-screen'),game+' did not open');
+          $(game+'-launch').click();check(visible(game+'-screen'),game+' did not open');checkPlayerMenu();
           $(game+'-start').click();check(visible(game+'-play'),game+' did not start');
           if(game==='number'){
             check($('number-choices').children.length===4,'four choices missing');
@@ -92,14 +98,18 @@ test('complete HTML initializes and all nine games plus setup open in a real bro
         }
         $('open-setup').click();check(visible('setup-screen'),'setup did not open');
         $('setup-back').click();check(visible('home-screen'),'setup did not return');
-        $('confirm-world').click();check(visible('arcade-screen'),'arcade did not open');
-        $('arcade-number').click();check(visible('number-screen'),'yellow arcade card failed');
-        $('number-home').click();
-        $('confirm-world').click();
-        $('home-screen').dispatchEvent(new KeyboardEvent('keydown',{key:'5',bubbles:true}));
-        check(visible('arcade-more-screen'),'red did not open second arcade page');
-        $('home-screen').dispatchEvent(new KeyboardEvent('keydown',{key:'1',bubbles:true}));
-        check(visible('fishing-screen'),'blue did not open fishing');
+        child('yellow');child('orange');check(visible('number-screen'),'more menu failed');
+        child('green');child('orange');check($('number-count').value==='3','three player selection failed');
+        child('blue');check(visible('number-play'),'configured game did not start');
+        check($('number-players').children.length===3,'configured player count not applied');
+        check($('number-mode').value==='normal','difficulty not applied');
+        $('child-pause').click();check(visible('child-pause-overlay'),'pause did not open');
+        child('blue');check(!visible('child-pause-overlay'),'continue did not resume');
+        $('child-pause').click();child('orange');check(visible('number-play'),'replay did not start');
+        $('child-pause').click();child('green');check(visible('home-screen'),'pause home failed');
+        child('yellow');child('green');child('yellow');child('green');child('blue');
+        check(visible('fishing-play'),'fishing menu path failed');check($('fishing-mode').value==='fast','fishing speed failed');
+        check($('fishing-controls').children.length===4,'four-player fishing did not start');
         $('fishing-home').click();
         check(!smokeErrors.length,smokeErrors.join('; '));
         document.body.setAttribute('data-smoke-result','PASS');
@@ -108,7 +118,7 @@ test('complete HTML initializes and all nine games plus setup open in a real bro
   </script>`;
   fs.writeFileSync(fixture,html.replace('<head>','<head><base href="'+pathToFileURL(root+path.sep).href+'">'+harness));
   const result=spawnSync(process.env.KIDSBUZZ_BROWSER,[
-    '--headless','--disable-gpu','--no-first-run','--disable-extensions',
+    '--headless','--window-size='+(process.env.KIDSBUZZ_BROWSER_SIZE||'1280,720'),'--disable-gpu','--no-first-run','--disable-extensions',
     '--user-data-dir='+path.join(tmp,'profile'),'--dump-dom','--virtual-time-budget=5000',
     pathToFileURL(fixture).href
   ],{encoding:'utf8',timeout:45000,maxBuffer:32*1024*1024,windowsHide:true});

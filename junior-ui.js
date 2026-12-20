@@ -15,7 +15,7 @@
         if(!voice){if(report)$('junior-audio-note').hidden=false;return;}
         const r=game.rounds[game.index];synth.cancel();
         const text=game.phase==='reveal'?r.explanation:r.prompt+' '+r.choices.map((c,i)=>api.names[api.colors[i]]+': '+c).join('. ');
-        const u=new SpeechSynthesisUtterance(text);u.lang='hu-HU';u.voice=voice;u.rate=.95;synth.speak(u);
+        const u=new SpeechSynthesisUtterance(text);u.lang='hu-HU';u.voice=voice;u.rate=.95;u.volume=root.KidsAudio?.get('narration')??1;synth.speak(u);
       }catch{if(report)$('junior-audio-note').hidden=false;}
     }
     function reset(){
@@ -73,7 +73,7 @@
     }
     $('junior-start').onclick=()=>start();$('junior-short').onclick=()=>start('short');$('junior-theme').onclick=()=>start('theme');$('junior-home').onclick=onHome;$('junior-replay').onclick=reset;
     $('junior-speak').onclick=()=>speak(true);$('junior-next').onclick=go;
-    reset();return {reset,input,stopAudio};
+    reset();return {reset,start,input,stopAudio,resume:()=>speak(true)};
   }
   root.JuniorUI={create};
 })(globalThis);

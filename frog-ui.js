@@ -219,7 +219,7 @@
       try{
         const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;
         o.type='sine';o.frequency.setValueAtTime(type==='catch'?740:260,t);o.frequency.exponentialRampToValueAtTime(type==='catch'?1040:570,t+.11);
-        g.gain.setValueAtTime(.055,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.17);
+        if(root.KidsAudio)root.KidsAudio.envelope(g.gain,.14,t,.16);else{g.gain.setValueAtTime(.055,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);}o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.17);
       }catch{}
     }
     function unlockAudio(){try{const Audio=root.AudioContext||root.webkitAudioContext;if(Audio){audio??=new Audio();void audio.resume().catch(()=>{});}}catch{}}
@@ -269,7 +269,7 @@
     function resume(){if(race&&pausedAt!==null){pausedTime+=performance.now()-pausedAt;pausedAt=null;unlockAudio();tick();}}
     $('frog-count').onchange=()=>setCount(Number($('frog-count').value));
     $('frog-start').onclick=start;$('frog-home').onclick=onHome;$('frog-replay').onclick=reset;
-    reset();return {reset,stop,input,pause,resume};
+    reset();return {reset,start,stop,input,pause,resume};
   }
   root.FrogUI={create};
 })(globalThis);

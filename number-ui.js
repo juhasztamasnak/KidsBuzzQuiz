@@ -78,7 +78,7 @@
     }
     $('number-start').onclick=start;$('number-home').onclick=onHome;$('number-next').onclick=next;
     $('number-replay').onclick=()=>{reset();start();};
-    reset();return {reset,input};
+    reset();return {reset,start,input};
   }
   root.NumberUI={create};
 })(globalThis);

@@ -80,7 +80,7 @@
       }
     }
     function tick(){frame=0;if(!game)return;const t=now();draw(t);refresh(t);if(pauseAt===null&&api.phase(game,t)!=='finished')frame=requestAnimationFrame(tick);}
-    function sound(color){try{if(!audio||audio.state!=='running')return;const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.setValueAtTime(color==='red'?660:420,t);o.frequency.exponentialRampToValueAtTime(color==='red'?1100:810,t+.13);g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g);g.connect(audio.destination);o.start();o.stop(t+.2);}catch{}}
+    function sound(color){try{if(!audio||audio.state!=='running')return;const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.setValueAtTime(color==='red'?660:420,t);o.frequency.exponentialRampToValueAtTime(color==='red'?1100:810,t+.13);if(root.KidsAudio)root.KidsAudio.envelope(g.gain,.10,t,.18);else{g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);}o.connect(g);g.connect(audio.destination);o.start();o.stop(t+.2);}catch{}}
     function unlock(){try{const Audio=root.AudioContext||root.webkitAudioContext;if(Audio){audio??=new Audio();void audio.resume().catch(()=>{});}}catch{}}
     function build(){controls.replaceChildren();controls.style.setProperty('--frog-count',game.players.length);
       game.players.forEach((p,i)=>{const card=el('article','frog-player meteor-player');card.style.setProperty('--frog-player',ships[i]);
@@ -95,7 +95,7 @@
     function pause(){if(game&&pauseAt===null){pauseAt=performance.now();if(frame)cancelAnimationFrame(frame);frame=0;if(audio?.state==='running')void audio.suspend().catch(()=>{});}}
     function resume(){if(game&&pauseAt!==null){pausedTime+=performance.now()-pauseAt;pauseAt=null;unlock();tick();}}
     $('meteor-count').onchange=()=>setCount(Number($('meteor-count').value));$('meteor-start').onclick=start;$('meteor-home').onclick=onHome;$('meteor-replay').onclick=reset;
-    reset();return {reset,stop,input,pause,resume};
+    reset();return {reset,start,stop,input,pause,resume};
   }
   root.MeteorUI={create};
 })(globalThis);

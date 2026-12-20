@@ -75,7 +75,7 @@
     }
     function tick(){frame=0;if(!game)return;const t=now();draw(t);refresh(t);if(pauseAt===null&&finishedAt===null)frame=requestAnimationFrame(tick);}
     function unlock(){try{const Audio=root.AudioContext||root.webkitAudioContext;if(Audio){audio??=new Audio();void audio.resume().catch(()=>{});}}catch{}}
-    function sound(){try{if(!audio||audio.state!=='running')return;const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(1000,t+.15);g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(audio.destination);o.start();o.stop(t+.21);}catch{}}
+    function sound(){try{if(!audio||audio.state!=='running')return;const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(1000,t+.15);if(root.KidsAudio)root.KidsAudio.envelope(g.gain,.10,t,.2);else{g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);}o.connect(g);g.connect(audio.destination);o.start();o.stop(t+.21);}catch{}}
     function build(){controls.replaceChildren();controls.style.setProperty('--frog-count',game.players.length);
       game.players.forEach((p,i)=>{const card=el('article','frog-player fishing-player');card.style.setProperty('--frog-player',playerPaint[i]);
         const head=el('div','frog-player-heading');head.append(el('strong','',(i+1)+'. játékos'),el('span','frog-steps','0/'+api.ROUNDS),el('span','fishing-catch','🐟 0'));
@@ -89,7 +89,7 @@
     function pause(){if(game&&pauseAt===null){pauseAt=performance.now();if(frame)cancelAnimationFrame(frame);frame=0;if(audio?.state==='running')void audio.suspend().catch(()=>{});}}
     function resume(){if(game&&pauseAt!==null){pausedTime+=performance.now()-pauseAt;pauseAt=null;unlock();tick();}}
     $('fishing-count').onchange=()=>setCount(Number($('fishing-count').value));$('fishing-start').onclick=start;$('fishing-home').onclick=onHome;$('fishing-replay').onclick=reset;
-    reset();return {reset,stop,input,pause,resume};
+    reset();return {reset,start,stop,input,pause,resume};
   }
   root.FishingUI={create};
 })(globalThis);

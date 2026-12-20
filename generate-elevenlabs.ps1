@@ -1,4 +1,4 @@
-param([switch]$Estimate)
+param([switch]$Estimate,[switch]$Navigation)
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 Add-Type -AssemblyName System.Web.Extensions
@@ -30,6 +30,8 @@ function Test-Mp3($file) {
 }
 $index = Read-Index 'quiz-audio-index.js' 'QuizAudioIndex'
 $sprint14 = Read-Index 'sprint14-phrases.js' 'Sprint14Phrases'
+$navPhrases = $json.DeserializeObject([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'child-nav-phrases.json'), $utf8))
+$navCount = ($navPhrases.Values | ForEach-Object { $_['text'].Length } | Measure-Object -Sum).Sum
 $sprint14Count = ($sprint14.Values | ForEach-Object { $_['text'].Length } | Measure-Object -Sum).Sum
 $samples = Read-Index 'quiz-voice-samples.js' 'QuizVoiceSamples'
 $seen = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::Ordinal)
@@ -39,13 +41,15 @@ $sampleCount = ($sampleTexts | ForEach-Object Length | Measure-Object -Sum).Sum
 $fullCount = ($index.Keys | ForEach-Object Length | Measure-Object -Sum).Sum
 Write-Host "Sample: $($sampleTexts.Count) clips, $sampleCount characters. Full: $($index.Count) clips, $fullCount characters."
 Write-Host "Sprint 14: $($sprint14.Count) clips, $sprint14Count characters."
+Write-Host "Gyerekmenu: $($navPhrases.Count) clips, $navCount characters."
 if ($Estimate) { exit 0 }
 Write-Host '1 - Hangproba (negy korosztaly)'
 Write-Host '2 - Teljes hangbank (csak meghallgatott es jovahagyott hanghoz)'
 Write-Host '3 - Sprint 14: jatekszabalyok es dicseretek (Maria, csak a 8 uj hang)'
-$mode = Read-Host 'Valassz 1, 2 vagy 3'
-if ($mode -notin @('1','2','3')) { throw 'Ervenytelen valasztas' }
-$voice = if ($mode -eq '3') { 'WNxHBFUm0NC5fojx98kr' } else { (Read-Host 'ElevenLabs Voice ID (Enter = Maria)').Trim() }
+Write-Host '4 - Gyerekmenu: Maria navigacios hangok'
+$mode = if ($Navigation) { '4' } else { Read-Host 'Valassz 1, 2, 3 vagy 4' }
+if ($mode -notin @('1','2','3','4')) { throw 'Ervenytelen valasztas' }
+$voice = if ($mode -in @('3','4')) { 'WNxHBFUm0NC5fojx98kr' } else { (Read-Host 'ElevenLabs Voice ID (Enter = Maria)').Trim() }
 if (!$voice) { $voice = 'WNxHBFUm0NC5fojx98kr' }
 if ($voice -notmatch '^[A-Za-z0-9]{20,40}$') { throw 'Ervenytelen Voice ID' }
 if ($mode -eq '2') {
@@ -54,7 +58,7 @@ if ($mode -eq '2') {
     }
     if ((Read-Host 'Meghallgattad es elfogadod a hangot? Ird be: IGEN') -ne 'IGEN') { exit }
 }
-$phrases = if ($mode -eq '1') { $sampleTexts } elseif ($mode -eq '3') { @($sprint14.Keys) } else { @($index.Keys) }
+$phrases = if ($mode -eq '1') { $sampleTexts } elseif ($mode -eq '3') { @($sprint14.Keys) } elseif ($mode -eq '4') { @($navPhrases.Keys) } else { @($index.Keys) }
 $previews = Read-Index 'quiz-voice-preview-index.js' 'QuizVoicePreviewIndex'
 $secret = Read-Host 'ElevenLabs API key (nem jelenik meg es nem kerul fajlba)' -AsSecureString
 $ptr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secret)
@@ -66,8 +70,8 @@ try {
     $url = "https://api.elevenlabs.io/v1/text-to-speech/${voice}?output_format=mp3_44100_128"
     $done = 0
     foreach ($phrase in $phrases) {
-        $text = if ($mode -eq '3') { $sprint14[$phrase]['text'] } else { $phrase }
-        $sourceFile = if ($mode -eq '3') { $sprint14[$phrase]['file'] } else { $index[$phrase] }
+        $text = if ($mode -eq '3') { $sprint14[$phrase]['text'] } elseif ($mode -eq '4') { $navPhrases[$phrase]['text'] } else { $phrase }
+        $sourceFile = if ($mode -eq '3') { $sprint14[$phrase]['file'] } elseif ($mode -eq '4') { $navPhrases[$phrase]['file'] } else { $index[$phrase] }
         $file = Join-Path $PSScriptRoot (Get-Clip $voice $sourceFile)
         if (!(Test-Mp3 $file)) {
             [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($file)) | Out-Null
@@ -89,6 +93,17 @@ try {
         if ($done % 25 -eq 0 -or $done -eq $phrases.Count) { Write-Host "$done / $($phrases.Count)" }
     }
     Write-Progress -Activity 'ElevenLabs hanggeneralas' -Completed
+    if ($mode -eq '4') {
+        $newIndex = New-Object 'System.Collections.Generic.Dictionary[string,object]' ([StringComparer]::Ordinal)
+        foreach ($id in $navPhrases.Keys) {
+            $relative = Get-Clip $voice $navPhrases[$id]['file']
+            if (!(Test-Mp3 (Join-Path $PSScriptRoot $relative))) { throw 'Incomplete child navigation pack; original remains active.' }
+            $newIndex[$id] = $relative
+        }
+        Save-Index 'child-nav-index.js' 'ChildNavNeuralIndex' $newIndex
+        Write-Host 'Maria navigacios hangok aktivalva. Nyisd meg ujra a KidsBuzzQuiz.html fajlt.'
+        return
+    }
     if ($mode -eq '3') {
         $newIndex = New-Object 'System.Collections.Generic.Dictionary[string,object]' ([StringComparer]::Ordinal)
         foreach ($id in $sprint14.Keys) {

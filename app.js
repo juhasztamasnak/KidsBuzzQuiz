@@ -4,6 +4,7 @@ const $=id=>document.getElementById(id);
 const input=new BuzzInput();
 const storage='kidsbuzzquiz.controls.v1';
 let menu=KidsMenu.initial();
+let childNav=null, menuLight=false, pendingRedKey=null, pendingRedPad=null;
 let mapping=[], calibration=null, hits=[], flashes=new Map(), lastDevice='', lastStatus='', storageWarning='';
 try{
   const saved=JSON.parse(localStorage.getItem(storage)||'[]');
@@ -12,7 +13,7 @@ try{
 input.setMapping(mapping);
 if(mapping.length) $('count').value=String(mapping.length/5);
 const count=()=>Number($('count').value);
-const quizCountIds=['farm-count','forest-count','detective-count','junior-count'];
+const quizCountIds=['farm-count','forest-count','detective-count','junior-count','frog-count','meteor-count','safari-count','number-count','fishing-count'];
 function syncQuizCounts(){for(const id of quizCountIds)$(id).value=String(count());}
 function setCount(n){
   if(!Number.isInteger(n)||n<1||n>4)return;
@@ -56,13 +57,14 @@ function displayHit(player,color,source){
 }
 function updateLights(){
   const now=performance.now();
-  void lights.set(mapping,[...flashes].filter(([p,until])=>p<count()&&until>now).map(([p])=>p));
+  void lights.set(mapping,[...new Set([...flashes].filter(([p,until])=>p<count()&&until>now).map(([p])=>p).concat(menuLight?[0]:[]))]);
 }
 function onPress(event,source){
   if(calibration||event.player>=count())return;
   if(event.color==='red' && source==='Buzz'){
     flashes.set(event.player,performance.now()+900);updateLights();
   }
+  if(childNav?.press(event))return;
   if(menu.screen==='animals'){farm.input(event);return;}
   if(menu.screen==='forest'){forest.input(event);return;}
   if(menu.screen==='detectives'){detectives.input(event);return;}
@@ -102,7 +104,7 @@ function resetTest(){
   flashes.clear();updateLights();renderPlayers();
 }
 $('count').addEventListener('change',()=>setCount(count()));
-for(const id of quizCountIds)$(id).addEventListener('change',()=>setCount(Number($(id).value)));
+for(const id of quizCountIds.slice(0,4))$(id).addEventListener('change',()=>setCount(Number($(id).value)));
 syncQuizCounts();
 $('calibrate').addEventListener('click',()=>{
   resetTest();calibration=[];$('count').disabled=true;$('calibrate').disabled=true;
@@ -115,6 +117,8 @@ $('lights').addEventListener('click',async()=>{
   if(await lights.connect()){await lights.clear();}
   $('lights').disabled=Boolean(lights.device);
 });
+for(const [kind,id] of [['narration','narration-volume'],['game','game-volume']]){const slider=$(id),label=$(id+'-value');const update=()=>{label.textContent=Math.round(KidsAudio.get(kind)*100)+'%';};slider.value=String(Math.round(KidsAudio.get(kind)*100));update();slider.addEventListener('input',()=>{KidsAudio.set(kind,Number(slider.value)/100);update();});}
+document.addEventListener('pointerdown',e=>{const box=$('audio-settings');if(box.open&&!box.contains(e.target))box.open=false;});
 $('fullscreen').addEventListener('click',async()=>{
   try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{}
 });
@@ -122,8 +126,9 @@ document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=do
 document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.target.matches('input,select,textarea'))return;
   const event=keyboardInput(e.key);
-  if(event&&!calibration){e.preventDefault();onPress(event,'Billentyűzet');}
+  if(event&&!calibration){e.preventDefault();if(event.player===0&&event.color==='red'&&childNav?.active()){pendingRedKey=e.key.toLowerCase();redHold.down(performance.now(),childNav.context());}else onPress(event,'Billentyűzet');}
 });
+document.addEventListener('keyup',e=>{if(pendingRedKey===e.key.toLowerCase()){pendingRedKey=null;redHold.up(performance.now());}});
 function poll(){
   const {edges,wasHeld,held}=input.sample();
   if(calibration){
@@ -144,15 +149,17 @@ function poll(){
       }
     }
   }else{
-    for(const x of edges){const event=lookup(mapping,x);if(event)onPress(event,'Buzz');}
+    for(const x of edges){const event=lookup(mapping,x);if(!event)continue;if(event.player===0&&event.color==='red'&&childNav?.active()){pendingRedPad=x;redHold.down(performance.now(),childNav.context());flashes.set(0,performance.now()+900);updateLights();}else onPress(event,'Buzz');}
+    if(pendingRedPad){const p=pendingRedPad;const key=p.pad+':'+p.id+':'+p.button;if(!input.connected(p)){pendingRedPad=null;redHold.cancel();}else if(!held.has(key)){pendingRedPad=null;redHold.up(performance.now());}}
+    redHold.tick(performance.now());
   }
   let changed=false;
   for(const [p,until] of flashes){if(until<=performance.now()){flashes.delete(p);changed=true;}}
   if(changed)updateLights();
-  renderStatus();requestAnimationFrame(poll);
+  childNav?.refresh();renderStatus();requestAnimationFrame(poll);
 }
 window.addEventListener('pagehide',()=>{if(lights.device)void lights.device.sendReport(0,new Uint8Array(7)).catch(()=>{});});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){flashes.clear();void lights.clear();farm.stopAudio();forest.stopAudio();detectives.stopAudio();junior.stopAudio();frog.pause();meteor.pause();safari.pause();fishing.pause();}else if(menu.screen==='frog'){frog.resume();}else if(menu.screen==='meteor'){meteor.resume();}else if(menu.screen==='safari'){safari.resume();}else if(menu.screen==='fishing'){fishing.resume();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){redHold.cancel();pendingRedKey=null;pendingRedPad=null;flashes.clear();void lights.clear();farm.stopAudio();forest.stopAudio();detectives.stopAudio();junior.stopAudio();frog.pause();meteor.pause();safari.pause();fishing.pause();}else if(childNav?.paused()){}else if(menu.screen==='frog'){frog.resume();}else if(menu.screen==='meteor'){meteor.resume();}else if(menu.screen==='safari'){safari.resume();}else if(menu.screen==='fishing'){fishing.resume();}});
 const narratedMinigames=['frog','meteor','safari','number','fishing'];
 function speakRules(id){
   const note=$(id+'-rules-note');note.hidden=true;
@@ -182,7 +189,7 @@ function navigate(action){
   if(previous.screen==='fishing'&&menu.screen!=='fishing')fishing.stop();
   if(previous.screen!=='fishing'&&menu.screen==='fishing')fishing.reset();
   renderMenu(previous.screen!==menu.screen);
-  if(previous.screen!==menu.screen&&narratedMinigames.includes(menu.screen))speakRules(menu.screen);
+  childNav?.refresh();
 }
 function renderMenu(focus=false){
   for(const screen of ['home','preview','setup','animals','forest','detectives','junior','frog','arcade','arcade-more','meteor','safari','number','fishing'])$(screen+'-screen').hidden=menu.screen!==screen;
@@ -265,6 +272,12 @@ const meteor=MeteorUI.create({count,setCount,onHome:()=>navigate({type:'home'})}
 const safari=SafariUI.create({count,setCount,onHome:()=>navigate({type:'home'})});
 const numberGame=NumberUI.create({count,setCount,onHome:()=>navigate({type:'home'})});
 const fishing=FishingUI.create({count,setCount,onHome:()=>navigate({type:'home'})});
-buildMenu();renderPlayers();poll();
+buildMenu();renderPlayers();
+const gameUIs={animals:farm,forest,detectives,junior,frog,meteor,safari,number:numberGame,fishing};
+childNav=ChildNavUI.create({getScreen:()=>menu.screen,getGame:id=>gameUIs[id],navigate,count,setCount,lights:on=>{if(menuLight!==on){menuLight=on;updateLights();}}});
+const redHold=ChildNav.createHold({short:context=>{if(childNav.context()===context)onPress({player:0,color:'red'},'Billentyűzet');},long:context=>{if(childNav.context()===context)childNav.pause();},progress:r=>childNav.progress(r)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)redHold.cancel();});
+window.addEventListener('blur',()=>{redHold.cancel();pendingRedKey=null;pendingRedPad=null;});
+childNav.refresh();poll();
 if(Object.keys(globalThis.QuizNeuralIndex||{}).length) $('neural-attribution').hidden=false;
 

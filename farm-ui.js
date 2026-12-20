@@ -7,12 +7,12 @@
   };
   const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
   function create({count,onHome}){
-    let game=null,audio=null,audioToken=0,advanceAt=0,feedbackTimer=0;
+    let game=null,audio=null,detachAudio=null,audioToken=0,advanceAt=0,feedbackTimer=0;
     const stage=$('farm-stage'),scene=$('farm-scene'),choices=$('farm-choices');
     if(root.FarmBackdrop)stage.style.backgroundImage='url("'+root.FarmBackdrop+'")';
     function stopAudio(){
       audioToken++;root.QuizNarration?.stop();
-      if(audio){audio.pause();audio=null;}
+      if(audio){audio.pause();audio=null;}detachAudio?.();detachAudio=null;
       try{root.speechSynthesis?.cancel();}catch{}
     }
     function clearAudioNotice(){
@@ -25,7 +25,7 @@
       stopAudio();clearAudioNotice();const token=audioToken;
       const fail=()=>{if(token===audioToken)notice('A hang nem indult el – kattints a hangszóróra!');};
       try{
-        audio=new Audio(AnimalMedia[id].sound);audio.volume=.65;
+        audio=new Audio(AnimalMedia[id].sound);detachAudio=root.KidsAudio?.attach(audio,'game');if(!detachAudio)audio.volume=.65;
         audio.addEventListener('error',fail,{once:true});const result=audio.play();result?.catch?.(fail);
       }catch{fail();}
     }
@@ -35,7 +35,7 @@
         const synth=root.speechSynthesis;
         const voice=synth?.getVoices().find(v=>/^hu(?:[-_]|$)/i.test(v.lang));
         if(!voice){if(report)notice('Magyar felolvasóhang nincs telepítve. Az állathangok ettől még működnek.');return;}
-        const u=new SpeechSynthesisUtterance(text);u.lang='hu-HU';u.voice=voice;u.rate=.88;u.pitch=1.1;u.volume=.85;synth.speak(u);
+        const u=new SpeechSynthesisUtterance(text);u.lang='hu-HU';u.voice=voice;u.rate=.88;u.pitch=1.1;u.volume=root.KidsAudio?.get('narration')??.85;synth.speak(u);
       }catch{if(report)notice('A felolvasás nem érhető el.');}
     }
     function playPrompt(report=false){
@@ -44,7 +44,7 @@
       if(root.QuizNarration){
         stopAudio();clearAudioNotice();
         const parts=root.QuizNarration.parts(r);
-        if(r.type==='sound'||r.type==='egg')parts.splice(1,0,{src:AnimalMedia[r.animal].sound});
+        if(r.type==='sound'||r.type==='egg')parts.splice(1,0,{src:AnimalMedia[r.animal].sound,channel:'game'});
         root.QuizNarration.play(parts,{onMissing:()=>notice('A hang nem indult el – kattints a hangszóróra!')});
       }else if(r.type==='sound'||r.type==='egg')playSound(r.animal);
       else speak(r.prompt,report);
@@ -175,7 +175,7 @@
       try{
         const C=root.AudioContext||root.webkitAudioContext;if(!C)return;
         const ctx=new C();if(ctx.state!=='running'){void ctx.close().catch(()=>{});return;}
-        const gain=ctx.createGain();gain.gain.setValueAtTime(.055,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.38);gain.connect(ctx.destination);
+        const gain=ctx.createGain();if(root.KidsAudio)root.KidsAudio.envelope(gain.gain,.14,ctx.currentTime,.38);else{gain.gain.setValueAtTime(.055,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.38);}gain.connect(ctx.destination);
         [523.25,783.99].forEach((f,i)=>{const o=ctx.createOscillator();o.type='sine';o.frequency.value=f;o.connect(gain);o.start(ctx.currentTime+i*.12);o.stop(ctx.currentTime+.28+i*.1);});
         setTimeout(()=>void ctx.close().catch(()=>{}),450);
       }catch{}
@@ -223,7 +223,7 @@
     $('farm-replay').addEventListener('click',reset);
     $('animal-home').addEventListener('click',onHome);
     reset();
-    return {reset,input,stopAudio};
+    return {reset,start,input,stopAudio,resume:()=>playPrompt(true)};
   }
   root.FarmUI={create};
 })(globalThis);

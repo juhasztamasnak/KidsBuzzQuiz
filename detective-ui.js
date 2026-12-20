@@ -22,7 +22,7 @@
         const synth=root.speechSynthesis,voice=synth?.getVoices().find(v=>/^hu(?:[-_]|$)/i.test(v.lang));
         if(!voice){if(report)$('detective-audio-note').hidden=false;return;}
         synth.cancel();const r=game.rounds[game.index],u=new SpeechSynthesisUtterance(game.phase==='study'?r.studyPrompt:r.prompt);
-        u.voice=voice;u.lang='hu-HU';u.rate=.88;synth.speak(u);
+        u.voice=voice;u.lang='hu-HU';u.rate=.88;u.volume=root.KidsAudio?.get('narration')??1;synth.speak(u);
       }catch{if(report)$('detective-audio-note').hidden=false;}
     }
     function reset(){
@@ -129,7 +129,7 @@
     }
     $('detective-start').onclick=()=>start();$('detective-short').onclick=()=>start('short');$('detective-theme').onclick=()=>start('theme');$('detective-home').onclick=onHome;$('detective-replay').onclick=reset;
     $('detective-speak').onclick=()=>speak(true);$('detective-next').onclick=go;
-    reset();return {reset,input,stopAudio};
+    reset();return {reset,start,input,stopAudio,resume:()=>speak(true)};
   }
   root.DetectiveUI={create};
 })(globalThis);

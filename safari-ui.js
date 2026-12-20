@@ -104,10 +104,10 @@
       try{if(!audio||audio.state!=='running')return;
         const calls={'Oroszlán':[125,65],'Elefánt':[330,540],'Zsiráf':[195,125],'Zebra':[420,620],'Víziló':[115,72],'Majom':[680,360],'Varacskos disznó':[180,85],'Krokodil':[105,60],'Rinocérosz':[155,88],'Leopárd':[240,100],'Gorilla':[190,95]};
         const [a,b]=calls[name]??[200,140],o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;
-        o.type='triangle';o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+.18);g.gain.setValueAtTime(.016,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(audio.destination);o.start();o.stop(t+.26);
+        o.type='triangle';o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+.18);if(root.KidsAudio)root.KidsAudio.envelope(g.gain,.045,t,.25);else{g.gain.setValueAtTime(.016,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);}o.connect(g);g.connect(audio.destination);o.start();o.stop(t+.26);
       }catch{}
     }
-    function sound(color){try{if(!audio||audio.state!=='running')return;const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.setValueAtTime(color==='red'?660:420,t);o.frequency.exponentialRampToValueAtTime(color==='red'?1100:810,t+.13);g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g);g.connect(audio.destination);o.start();o.stop(t+.2);}catch{}}
+    function sound(color){try{if(!audio||audio.state!=='running')return;const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.setValueAtTime(color==='red'?660:420,t);o.frequency.exponentialRampToValueAtTime(color==='red'?1100:810,t+.13);if(root.KidsAudio)root.KidsAudio.envelope(g.gain,.10,t,.18);else{g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);}o.connect(g);g.connect(audio.destination);o.start();o.stop(t+.2);}catch{}}
     function unlock(){try{const Audio=root.AudioContext||root.webkitAudioContext;if(Audio){audio??=new Audio();void audio.resume().catch(()=>{});}}catch{}}
     function build(){controls.replaceChildren();controls.style.setProperty('--frog-count',game.players.length);
       game.players.forEach((p,i)=>{const card=el('article','frog-player safari-player');card.style.setProperty('--frog-player',jeeps[i]);
@@ -122,7 +122,7 @@
     function pause(){if(game&&pauseAt===null){pauseAt=performance.now();if(frame)cancelAnimationFrame(frame);frame=0;if(audio?.state==='running')void audio.suspend().catch(()=>{});}}
     function resume(){if(game&&pauseAt!==null){pausedTime+=performance.now()-pauseAt;pauseAt=null;unlock();tick();}}
     $('safari-count').onchange=()=>setCount(Number($('safari-count').value));$('safari-start').onclick=start;$('safari-home').onclick=onHome;$('safari-replay').onclick=reset;
-    reset();return {reset,stop,input,pause,resume};
+    reset();return {reset,start,stop,input,pause,resume};
   }
   root.SafariUI={create};
 })(globalThis);

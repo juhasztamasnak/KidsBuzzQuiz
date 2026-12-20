@@ -1,0 +1,94 @@
+{
+  "hold": {
+    "text": "Ha szünetet szeretnél, tartsd nyomva a piros gombot két másodpercig.",
+    "file": "59adbe5f577c3270466c.mp3"
+  },
+  "home": {
+    "text": "Melyik játékkal szeretnél játszani? A kék gomb: Kvíz. A narancssárga gomb: Békaugrás. A zöld gomb: Meteorvadász. A sárga gomb: További játékok. A piros gombbal újra meghallgathatod a menüt.",
+    "file": "3f69efb226ed15b6be31.mp3"
+  },
+  "quiz": {
+    "text": "Hány éves vagy? A kék gomb: 2–4 év – Állatbarátok. A narancssárga gomb: 3–5 év – Erdei kaland. A zöld gomb: 5–7 év – Állati detektívek. A sárga gomb: 7–9 év – Junior felfedezők. A piros gombbal visszaléphetsz.",
+    "file": "81cf483fc4726aa09a20.mp3"
+  },
+  "more": {
+    "text": "Válassz minijátékot! A kék gomb: Szafari kaland. A narancssárga gomb: Számkincsvadászat. A zöld gomb: Horgászverseny. A piros gombbal visszaléphetsz.",
+    "file": "05f7f2da1b423876494c.mp3"
+  },
+  "count": {
+    "text": "Hányan játszotok? A kék gomb: Egy játékos. A narancssárga gomb: Két játékos. A zöld gomb: Három játékos. A sárga gomb: Négy játékos. A piros gombbal visszaléphetsz.",
+    "file": "54aa10544137404a3995.mp3"
+  },
+  "ready": {
+    "text": "Készen állsz? A kék gomb: Induljon a játék!. A narancssárga gomb: Hallgasd meg a szabályokat!. A piros gombbal visszaléphetsz.",
+    "file": "4158690b218be755ddb6.mp3"
+  },
+  "pause": {
+    "text": "Szünet A kék gomb: Folytatás. A narancssárga gomb: Újrakezdés. A zöld gomb: Főmenü. A piros gomb: folytatás.",
+    "file": "2eac4ee5d96e34da66f8.mp3"
+  },
+  "finish": {
+    "text": "Mit szeretnél most? A kék gomb: Újrajátszás. A narancssárga gomb: Másik játék. A zöld gomb: Beállítások módosítása. A piros gomb: főmenü.",
+    "file": "89d7180f77684d166287.mp3"
+  },
+  "mode-animals": {
+    "text": "Milyen kalandot szeretnél? A kék gomb: Teljes kaland. A narancssárga gomb: Rövid kaland. A zöld gomb: Állatbarátok. A piros gombbal visszaléphetsz.",
+    "file": "329254a215c2204e7fa4.mp3"
+  },
+  "mode-forest": {
+    "text": "Milyen kalandot szeretnél? A kék gomb: Teljes kaland. A narancssárga gomb: Rövid kaland. A zöld gomb: Erdei és vízi világ. A piros gombbal visszaléphetsz.",
+    "file": "039b2b0d354b102f1138.mp3"
+  },
+  "mode-detectives": {
+    "text": "Milyen kalandot szeretnél? A kék gomb: Teljes nyomozás. A narancssárga gomb: Rövid kaland. A zöld gomb: Memória és minták. A piros gombbal visszaléphetsz.",
+    "file": "65ba13e83dee2feefff0.mp3"
+  },
+  "mode-junior": {
+    "text": "Milyen kalandot szeretnél? A kék gomb: Teljes kaland. A narancssárga gomb: Rövid kaland. A zöld gomb: Matek és logika. A piros gombbal visszaléphetsz.",
+    "file": "ac06d2377e4f87a610f5.mp3"
+  },
+  "mode-frog": {
+    "text": "Melyik pályán ugráljunk? A kék gomb: Véletlen pálya. A narancssárga gomb: Hullámzó patak. A zöld gomb: Nádas öböl. A sárga gomb: Tavi örvény. A piros gombbal visszaléphetsz.",
+    "file": "813349210853a8ff8709.mp3"
+  },
+  "mode-meteor": {
+    "text": "Milyen gyorsan repüljünk? A kék gomb: Lassú. A narancssárga gomb: Normál. A zöld gomb: Gyors. A piros gombbal visszaléphetsz.",
+    "file": "4faeaaba2a33e7bc0653.mp3"
+  },
+  "mode-safari": {
+    "text": "Milyen gyorsan menjünk? A kék gomb: Lassú. A narancssárga gomb: Normál. A zöld gomb: Gyors. A piros gombbal visszaléphetsz.",
+    "file": "432094f023fad87dd47d.mp3"
+  },
+  "mode-number": {
+    "text": "Milyen nehéz legyen? A kék gomb: Könnyű, egytől tízig. A narancssárga gomb: Közepes, tizenegytől huszonötig. A zöld gomb: Nehéz, huszonhattól ötvenig. A piros gombbal visszaléphetsz.",
+    "file": "e75913dbc95ca1955943.mp3"
+  },
+  "mode-fishing": {
+    "text": "Milyen nehéz legyen? A kék gomb: Könnyű. A narancssárga gomb: Közepes. A zöld gomb: Nehéz. A piros gombbal visszaléphetsz.",
+    "file": "6b87931c65d5879be25a.mp3"
+  },
+  "rules-frog": {
+    "text": "Ugorj át a tavon a békáddal! Nyomd meg a következő tavirózsa színének megfelelő gombot. Ha szúnyogot látsz, a piros Buzz gombbal kapd el!",
+    "file": "cd70eb341b9b539fe4ca.mp3"
+  },
+  "rules-meteor": {
+    "text": "Irány az űr! Figyeld a közeledő meteort, és nyomd meg a színének megfelelő gombot, mielőtt odaér. A csillagokat a piros Buzz gombbal gyűjtheted össze.",
+    "file": "0ece6878e8ec0219cfcd.mp3"
+  },
+  "rules-safari": {
+    "text": "Induljunk a szafarira! Amikor megjelenik egy állat, nyomd meg a kerete színének megfelelő gombot, hogy lefényképezd. A ritka állatokat a piros Buzz gombbal fotózd le.",
+    "file": "8482a359240fe5624bbc.mp3"
+  },
+  "rules-number": {
+    "text": "Keresd a kincseket! Számold meg vagy becsüld meg a drágaköveket, majd nyomd meg a választott szám színének megfelelő gombot. A következő körhöz nyomd meg a piros gombot.",
+    "file": "dbe43c5aba8c90fdabab.mp3"
+  },
+  "rules-fishing": {
+    "text": "Fogj ki tizenkét halat! Nyomd meg a bekeretezett hal színének megfelelő gombot. Várj, amíg kapás van, aztán nyomd meg a piros Buzz gombot, hogy kifogd a halat.",
+    "file": "1516556ed97e14921526.mp3"
+  },
+  "rules-quiz": {
+    "text": "Figyelj a kérdésre, majd válaszd ki a helyes válasz színét! A piros gombbal hallhatod újra a kérdést, vagy léphetsz tovább.",
+    "file": "c0815a23fcf479768035.mp3"
+  }
+}

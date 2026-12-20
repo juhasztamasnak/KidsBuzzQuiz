@@ -199,3 +199,21 @@ A gombok sorrendje és WebHID jelentésformátuma a saját [BuzzQuiz](https://gi
 
 A legkisebbeknél nincs olvasás, időnyomás vagy pontlevonás. A feladatokhoz szükséges hangok már a megfelelő játék sprintjében elkészülnek. A végső cél a Buzz kontrollerrel végigjátszható játékgyűjtemény.
 
+
+## Mid-sprint – Önálló Buzz-navigáció
+
+Egyszeri szülői beállítás: csatlakoztasd és kalibráld a használni kívánt Buzz kézivezérlőket a Kontroller beállítása menüben. A mentett gombkiosztást követően a gyermeknek nem kell egeret használnia. Az első játékos vezérli a közös menüket.
+
+- A főmenüben a kék gomb a korosztályos kvízekhez, a narancssárga a békaugráshoz, a zöld a meteorvadászhoz, a sárga a többi minijátékhoz vezet. A kvíz korosztályát is szín alapján lehet választani. A főmenüben (ahol nincs hová visszalépni) a piros gomb megismétli Mária útmutatását.
+- Minden játékban választható 1–4 játékos, utána a játék saját módja, pályája, sebessége vagy nehézsége. A kék gomb indít, a narancssárga megismétli a szabályokat. A piros visszalép az előző menübe.
+- Játék közben a rövid piros gombnyomás megtartja a játékfunkciót (az első játékosnál felengedéskor hajtódik végre). A piros gomb két másodpercig nyomva tartva szüneteltet. A szünetből kék: folytatás, narancs: újrakezdés, zöld: főmenü. Egérrel a fejléc Szünet gombja is működik.
+- Eredményhirdetésnél kék: újrajátszás azonos beállításokkal, narancs: másik játék, zöld: beállítások, piros: főmenü.
+- Billentyűzettel az 1–5 gomb pontosan ugyanazokat a színeket jelenti; az 5 nyomva tartásával a szünet is kipróbálható. A színes kártyák egérrel is kattinthatók.
+
+### Mária új menühangjai
+
+Futtasd a `Maria-menuhangok.cmd` fájlt. Csak az új 23 hangrészlet készül el (3384 karakter), a jelenlegi kérdés- és visszajelzéshangokat nem generálja újra. Az API-kulcsot helyben, rejtetten kell megadni. Megszakítás után ugyanazt a parancsot futtasd újra: a valid MP3 fájlokat kihagyja, a teljes csomagot egyben aktiválja. Utána nyisd meg újra a `KidsBuzzQuiz.html` fájlt. A menühangok offline működnek; generálás előtt a vizuális navigáció használható, de az új hangutasítások hiányoznak. Ha a böngésző blokkolja az első automatikus lejátszást, a hangszóró gombbal ismételhető a menü.
+
+Tesztelés: `node --test`. A `tests/child-nav.test.js` ellenőrzi mind a kilenc játékhoz a színes menüutat, a beállításokat, a szünetet és a hosszú piros gomb kezelését. A valódi Buzz készüléket és a hanganyagok lejátszását külön érdemes kipróbálni.
+
+A fejléc **Hangerő** gombja alatt a Mária hangja és a Játékhangok külön, 0–100%-os csúszkán állíthatók. Alapértelmezés: Mária 40%, játékhangok 100%. A beállításokat a böngésző megjegyzi; az állathangokat és az effekteket a játékhangok csúszkája vezérli. A gyermekmenük PC-n a rendelkezésre álló képernyőterületet töltik ki, teljes képernyőn és normál ablakban is.

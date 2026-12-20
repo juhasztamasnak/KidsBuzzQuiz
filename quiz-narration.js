@@ -10,21 +10,22 @@
     if(phase==='reveal')return [round.explanation];
     return [round.prompt,...round.choices.flatMap((o,i)=>[names[Object.keys(names)[i]],clean(typeof o==='string'?o:o.label)])].filter(Boolean);
   }
-  let token=0,audio=null,retryActive=false;
+  let token=0,audio=null,retryActive=false,detach=null;
+  function clearAudio(){if(audio)audio.pause();audio=null;detach?.();detach=null;}
   function stop(){
-    token++;retryActive=false;if(audio){audio.pause();audio=null;}
+    token++;retryActive=false;clearAudio();
     try{root.speechSynthesis?.cancel();}catch{}
   }
   function play(list,{onMissing=()=>{},onEnd=()=>{}}={}){
     stop();const current=token;let index=0;
     function next(){
       if(current!==token)return;
-      if(index===list.length){audio=null;onEnd();return;}
+      if(index===list.length){clearAudio();onEnd();return;}
       const text=list[index++],src=typeof text==='object'?text.src:root.QuizNeuralIndex?.[text];
       if(src){
         try{
-          const a=new Audio(src);audio=a;
-          a.onended=()=>{if(current===token&&audio===a)next();};a.onerror=()=>{if(current===token&&audio===a)fallback(text);};
+          const a=new Audio(src);audio=a;detach=root.KidsAudio?.attach(a,text?.channel==='game'?'game':'narration');
+          a.onended=()=>{if(current===token&&audio===a){clearAudio();next();}};a.onerror=()=>{if(current===token&&audio===a)fallback(text);};
           const p=a.play();p?.catch(()=>{if(current===token&&audio===a)fallback(text);});return;
         }catch{}
       }
@@ -32,7 +33,7 @@
     }
     function fallback(text){
       if(current!==token)return;
-      if(audio){audio.pause();audio=null;}
+      clearAudio();
       onMissing();next();
     }
     next();
