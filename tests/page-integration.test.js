@@ -83,7 +83,8 @@ test('complete HTML initializes and all nine games plus setup open in a real bro
         check(document.documentElement.scrollHeight<=innerHeight+1,'selection screen needs scrolling');
         $('narration-volume').value='25';$('narration-volume').dispatchEvent(new Event('input'));
         $('game-volume').value='70';$('game-volume').dispatchEvent(new Event('input'));
-        check(KidsAudio.get('narration')===.25&&KidsAudio.get('game')===.7,'independent slider settings failed');
+        $('music-volume').value='35';$('music-volume').dispatchEvent(new Event('input'));
+        check(KidsAudio.get('narration')===.25&&KidsAudio.get('game')===.7&&KidsAudio.get('music')===.35,'independent slider settings failed');
         $('farm-count').value='1';$('farm-count').dispatchEvent(new Event('change'));
         $('animal-home').click();
         for(const game of ['frog','meteor','safari','number','fishing']){

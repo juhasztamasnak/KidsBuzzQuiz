@@ -62,7 +62,7 @@
     function choose(player,color){
       const before=game;game=api.answer(game,player,color);
       if(game===before)return;
-      if(game.phase==='reveal'){allowedAt=performance.now()+600;render();}
+      if(game.phase==='reveal'){root.KidsSoundscape?.effect('number');root.KidsMotion?.hit();allowedAt=performance.now()+600;render();}
       else players();
     }
     function next(){

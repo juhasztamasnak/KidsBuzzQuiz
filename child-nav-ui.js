@@ -26,6 +26,7 @@
       const current=getScreen();if(current!==screen){if(paused){pauseBox.hidden=true;$(screen+'-screen').inert=false;paused=false;}screen=current;stage=screen==='home'?'home':N.games[screen]?'count':'';homePage='home';mode='full';last='';}
       if(N.games[screen]&&!paused){if(!finish().hidden)stage='finish';else if(!intro().hidden){if(!config())stage='count';}else stage='play';}
       const k=screen+'|'+stage+'|'+homePage;if(!force&&k===last)return;last=k;
+      root.KidsSoundscape?.scene(screen,stage||screen);root.KidsMotion?.scene(screen,stage||screen);
       pauseButton.hidden=stage!=='play';if(!['home','count','mode','ready','finish','pause'].includes(stage)){panel.remove();lights(false);return;}
       const target=stage==='home'?$('home-screen'):stage==='pause'?pauseBox:stage==='finish'?finish():intro();
       const ids=stage==='count'?[rulesId(),'count']:stage==='ready'?['ready','hold']:[announcement()];draw(target,announce?ids:null);

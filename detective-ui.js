@@ -101,7 +101,7 @@
       const b=[...choices.children].find(x=>x.dataset.color===color);
       for(const c of choices.children)c.classList.remove('try-again','found');
       if(game.phase==='celebrate'){
-        stopAudio();b.classList.add('found');for(const c of choices.children)c.disabled=true;
+        root.KidsSoundscape?.effect('success');stopAudio();b.classList.add('found');for(const c of choices.children)c.disabled=true;
         const solved=game.rounds[game.index].choices.find(x=>x.id===game.rounds[game.index].correct);
         const reward=el('div','detective-reward');reward.append(el('span','','⭐'),visual(solved,true),el('span','','⭐'));
         if(game.rounds[game.index].type==='subtract'){

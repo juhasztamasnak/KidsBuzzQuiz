@@ -512,3 +512,21 @@ header{position:relative;z-index:20}
   .child-game-guide~.child-panel[data-layout="menu"] .child-card strong{grid-column:2;grid-row:1;align-self:end;max-width:100%}
   .child-game-guide~.child-panel[data-layout="menu"] .child-card small{grid-column:2;grid-row:2;align-self:start;max-width:100%}
 }
+
+/* Sprint 15: gentle feedback, without changing layout or game timing. */
+.child-card .child-icon{animation:kbq-icon-arrive .45s ease-out both}
+.child-card:nth-child(2) .child-icon{animation-delay:45ms}
+.child-card:nth-child(3) .child-icon{animation-delay:90ms}
+.child-card:nth-child(4) .child-icon{animation-delay:135ms}
+.child-card:active .child-icon{transform:scale(.92)}
+.child-panel h2{animation:kbq-fade .32s ease-out}
+.farm-pressed,.forest-hit,.detective-choices .found,.junior-choices .found,.number-choice.correct{animation:kbq-good .42s ease-out}
+.sprint15-particles{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
+.sprint15-particles span{position:absolute;left:50%;top:46%;font-size:clamp(15px,2.4vw,36px);line-height:1;color:hsl(var(--hue) 87% 48%);text-shadow:0 1px 3px #fff9;opacity:0;animation:kbq-particle .7s ease-out var(--delay) both}
+.sprint15-particles:not(.full) span{top:22%;font-size:clamp(12px,1.8vw,25px)}
+.sprint15-particles.full span{font-size:clamp(22px,3.8vw,60px);animation-duration:1.28s}
+@keyframes kbq-icon-arrive{0%{transform:scale(.86);opacity:.65}65%{transform:scale(1.055)}100%{transform:scale(1);opacity:1}}
+@keyframes kbq-fade{from{opacity:.55}to{opacity:1}}
+@keyframes kbq-good{0%,100%{filter:brightness(1)}45%{filter:brightness(1.18)}}
+@keyframes kbq-particle{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}18%{opacity:.9}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(28deg) scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.child-card .child-icon,.child-panel h2,.farm-pressed,.forest-hit,.detective-choices .found,.junior-choices .found,.number-choice.correct{animation:none}.sprint15-particles{display:none}}

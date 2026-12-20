@@ -170,6 +170,7 @@
       animation.onfinish=arrive;
     }
     function feedbackSound(good){
+      if(good&&root.KidsSoundscape?.effect('success'))return;
       // A soft original two-note reward; optional when the browser permits playback.
       if(!good)return;
       try{

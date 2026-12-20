@@ -45,6 +45,7 @@
     if(!src)options?.onMissing?.();
   }
   function feedback(kind,playerCount,tail=[]){
+    if(kind!=='retry')root.KidsMotion?.hit();
     const id=kind==='retry'?'retry':playerCount===1?'praise':'praiseAll';
     const src=root.Sprint14NeuralIndex?.[id];
     if(kind==='retry'){

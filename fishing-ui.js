@@ -6,7 +6,7 @@
   const el=(tag,cls,value)=>{const n=document.createElement(tag);n.className=cls;if(value!==undefined)n.textContent=value;return n;};
   function create({count,setCount,onHome}){
     const canvas=$('fishing-canvas'),ctx=canvas.getContext('2d'),controls=$('fishing-controls');
-    let game=null,frame=0,pauseAt=null,pausedTime=0,signature='',finishedAt=null,audio=null;
+    let game=null,frame=0,pauseAt=null,pausedTime=0,signature='',finishedAt=null,audio=null,lastStates=[];
     const now=()=>(pauseAt??performance.now())-pausedTime;
     const reduced=()=>root.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     function ellipse(x,y,rx,ry,fill,stroke,width=2){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}}
@@ -57,6 +57,7 @@
       const states=game.players.map((_,i)=>api.state(game,i,t)),sec=Math.max(1,Math.ceil((game.start-t)/1000));
       const showResults=api.finished(game)&&game.players.every(p=>t>=p.nextAt);
       const key=[sec,showResults,...states,...game.players.map(p=>p.caught.length)].join('|');if(key===signature)return;signature=key;
+      if(states.some((s,i)=>s==='bite'&&lastStates[i]!=='bite'))root.KidsSoundscape?.effect('fishing-bite');lastStates=states;
       $('fishing-countdown').hidden=t>=game.start;$('fishing-countdown').textContent=String(sec);
       $('fishing-status').textContent=t<game.start?'Készüljetek!':api.finished(game)?'Mindenki befejezte!':'Válaszd a bekeretezett hal színét, kapáskor nyomd meg a piros gombot!';
       game.players.forEach((p,i)=>{const card=controls.children[i],s=states[i],target=p.targets[p.caught.length],indicator=card.querySelector('.fishing-target');
@@ -75,14 +76,14 @@
     }
     function tick(){frame=0;if(!game)return;const t=now();draw(t);refresh(t);if(pauseAt===null&&finishedAt===null)frame=requestAnimationFrame(tick);}
     function unlock(){try{const Audio=root.AudioContext||root.webkitAudioContext;if(Audio){audio??=new Audio();void audio.resume().catch(()=>{});}}catch{}}
-    function sound(){try{if(!audio||audio.state!=='running')return;const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(1000,t+.15);if(root.KidsAudio)root.KidsAudio.envelope(g.gain,.10,t,.2);else{g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);}o.connect(g);g.connect(audio.destination);o.start();o.stop(t+.21);}catch{}}
+    function sound(){root.KidsMotion?.hit();if(root.KidsSoundscape?.effect('fishing'))return;try{if(!audio||audio.state!=='running')return;const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(1000,t+.15);if(root.KidsAudio)root.KidsAudio.envelope(g.gain,.10,t,.2);else{g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);}o.connect(g);g.connect(audio.destination);o.start();o.stop(t+.21);}catch{}}
     function build(){controls.replaceChildren();controls.style.setProperty('--frog-count',game.players.length);
       game.players.forEach((p,i)=>{const card=el('article','frog-player fishing-player');card.style.setProperty('--frog-player',playerPaint[i]);
         const head=el('div','frog-player-heading');head.append(el('strong','',(i+1)+'. játékos'),el('span','frog-steps','0/'+api.ROUNDS),el('span','fishing-catch','🐟 0'));
         const buttons=el('div','frog-buttons');[...api.colors,'red'].forEach((color,k)=>{const b=el('button','frog-key key-'+color);b.type='button';b.dataset.color=color;b.setAttribute('aria-label',(i+1)+'. játékos, '+api.names[color]);b.append(el('span','frog-key-mark',api.marks[color]),el('small','',root.KidsBuzz.keyboard[i][k].toUpperCase()));b.onclick=()=>input({player:i,color});buttons.append(b);});
         card.append(head,el('div','fishing-target','Készülj!'),buttons);controls.append(card);
       });}
-    function start(){if(game)return;root.QuizNarration?.stop();unlock();pausedTime=0;pauseAt=null;signature='';finishedAt=null;game=api.create(count(),$('fishing-mode').value,Math.random,now());build();$('fishing-intro').hidden=true;$('fishing-play').hidden=false;$('fishing-finish').hidden=true;tick();}
+    function start(){if(game)return;root.QuizNarration?.stop();unlock();pausedTime=0;pauseAt=null;signature='';finishedAt=null;lastStates=[];game=api.create(count(),$('fishing-mode').value,Math.random,now());build();$('fishing-intro').hidden=true;$('fishing-play').hidden=false;$('fishing-finish').hidden=true;tick();}
     function stop(){if(frame)cancelAnimationFrame(frame);frame=0;game=null;pauseAt=null;if(audio?.state==='running')void audio.suspend().catch(()=>{});}
     function reset(){stop();$('fishing-count').value=String(count());$('fishing-intro').hidden=false;$('fishing-play').hidden=true;$('fishing-finish').hidden=true;}
     function input({player,color}){if(!game){if(player===0&&color==='red')start();return;}if(pauseAt!==null)return;const t=now();if(api.finished(game)){if(player===0&&color==='red'&&finishedAt!==null&&t-finishedAt>=650)reset();return;}const updated=api.press(game,player,color,t);if(updated!==game){if(updated.players[player].caught.length>game.players[player].caught.length)sound();game=updated;refresh(t);}}

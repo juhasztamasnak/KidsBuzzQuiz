@@ -50,7 +50,7 @@
       for(const b of choices.children)b.classList.remove('try-again');
       const b=[...choices.children].find(x=>x.dataset.color===color);
       if(game.phase==='reveal'){
-        const r=game.rounds[game.index];stopAudio();
+        const r=game.rounds[game.index];root.KidsSoundscape?.effect('success');stopAudio();
         for(const c of choices.children){c.disabled=true;c.classList.toggle('found',c===b);}
         $('junior-explanation').textContent='⭐ '+r.explanation;$('junior-explanation').hidden=false;
         feedback.textContent='Minden felfedező megoldotta!';$('junior-next').hidden=false;allowedAt=performance.now()+500;

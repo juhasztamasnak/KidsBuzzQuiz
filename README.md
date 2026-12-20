@@ -6,6 +6,14 @@ Magyar nyelvű, offline PC-s játékgyűjtemény gyerekeknek, PS2 Buzz kontrolle
 
 A KidsBuzzQuiz nem pusztán gyerekkvíz, hanem **Buzz kontrollerrel játszható, színes, interaktív minijáték-gyűjtemény**. Minden későbbi sprintnél és gyermekjáték-projektnél ezt a célt részesítsük előnyben: animált, látványos, cselekvésen alapuló játékmechanika; nagy, jól elkülöníthető elemek; életkorhoz igazított kihívás; olvasás nélkül is érthető visszajelzések; többjátékos, Buzz-barát vezérlés.
 
+## Sprint 15 - Tematikus zene, hangok és animációk
+
+- A főmenü és mind a kilenc játék eredeti, helyben szintetizált, ismétlődő dallamot kapott. Első kattintásra vagy billentyűnyomásra indul a zene; Buzz használatakor a böngésző hangengedélye szükséges lehet.
+- A Hangerő menüben Mária (40%), játékhangok (100%) és háttérzene (30%) egymástól függetlenül állíthatók és mentődnek. Felolvasás és beágyazott állathang alatt a zene halkul. Játékváltáskor fokozatos átmenet, szünetben és háttérbe tett lapon csend.
+- Egyedi szintetizált ugrás, szúnyogfogás, meteor- és csillaghang, fényképezés, motorindítás, kapás, halfogás és drágakő-csilingelés. A meglévő állathangok és Mária offline hangbankja változatlan.
+- Finom menüanimáció, sikerjelzés és rövid tematikus ünneplés; nincs új dobogó, gyűjthető trófea, vagy módosított pontozás. A rendszer csökkentett mozgás beállítását tiszteletben tartja.
+- Nincs új ElevenLabs API-hívás vagy külső zenei függőség; a szintetizált hangok kipróbálásához nem kell kredit.
+
 ## Sprint 14 - Minijátékok narrációja és bátorító visszajelzések
 
 - Az öt minijáték belépéskor automatikusan felolvassa a szabályokat Mária hangján. A hangszóró gombbal ismételhető; induláskor, visszalépéskor és a böngészőlap elrejtésekor a narráció leáll.
@@ -186,7 +194,7 @@ A gombok sorrendje és WebHID jelentésformátuma a saját [BuzzQuiz](https://gi
 | 12 | Korosztályos kvízek bővítése és offline magyar narráció |
 | 13 | Természetes, gyerekbarát magyar narráció (hangpróbák, jóváhagyás, offline hangfájlok) |
 | 14 | Minijátékok felolvasott játékszabályai és bátorító kvíz-visszajelzések Mária hangján |
-| 15 | Jutalmak, trófeák, zene és győzelmi animációk |
+| 15 | Tematikus zene, játékhangok és animációk (dobogó és új jutalmak nélkül) |
 | 16 | Szülői beállítások |
 | 17 | Tesztelés és kiadás |
 

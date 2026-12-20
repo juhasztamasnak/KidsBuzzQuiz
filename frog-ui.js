@@ -215,6 +215,7 @@
     }
     function stopLoop(){if(frame)cancelAnimationFrame(frame);frame=0;}
     function playSound(type){
+      root.KidsMotion?.hit();if(root.KidsSoundscape?.effect(type==='catch'?'frog-catch':'frog-jump'))return;
       if(!audio||audio.state!=='running')return;
       try{
         const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;

@@ -60,6 +60,7 @@ function updateLights(){
   void lights.set(mapping,[...new Set([...flashes].filter(([p,until])=>p<count()&&until>now).map(([p])=>p).concat(menuLight?[0]:[]))]);
 }
 function onPress(event,source){
+  globalThis.KidsSoundscape?.unlock();
   if(calibration||event.player>=count())return;
   if(event.color==='red' && source==='Buzz'){
     flashes.set(event.player,performance.now()+900);updateLights();
@@ -117,7 +118,7 @@ $('lights').addEventListener('click',async()=>{
   if(await lights.connect()){await lights.clear();}
   $('lights').disabled=Boolean(lights.device);
 });
-for(const [kind,id] of [['narration','narration-volume'],['game','game-volume']]){const slider=$(id),label=$(id+'-value');const update=()=>{label.textContent=Math.round(KidsAudio.get(kind)*100)+'%';};slider.value=String(Math.round(KidsAudio.get(kind)*100));update();slider.addEventListener('input',()=>{KidsAudio.set(kind,Number(slider.value)/100);update();});}
+for(const [kind,id] of [['narration','narration-volume'],['game','game-volume'],['music','music-volume']]){const slider=$(id),label=$(id+'-value');const update=()=>{label.textContent=Math.round(KidsAudio.get(kind)*100)+'%';};slider.value=String(Math.round(KidsAudio.get(kind)*100));update();slider.addEventListener('input',()=>{KidsAudio.set(kind,Number(slider.value)/100);update();});}
 document.addEventListener('pointerdown',e=>{const box=$('audio-settings');if(box.open&&!box.contains(e.target))box.open=false;});
 $('fullscreen').addEventListener('click',async()=>{
   try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{}
@@ -278,6 +279,11 @@ childNav=ChildNavUI.create({getScreen:()=>menu.screen,getGame:id=>gameUIs[id],na
 const redHold=ChildNav.createHold({short:context=>{if(childNav.context()===context)onPress({player:0,color:'red'},'Billentyűzet');},long:context=>{if(childNav.context()===context)childNav.pause();},progress:r=>childNav.progress(r)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)redHold.cancel();});
 window.addEventListener('blur',()=>{redHold.cancel();pendingRedKey=null;pendingRedPad=null;});
+document.addEventListener('pointerdown',()=>globalThis.KidsSoundscape?.unlock());
+document.addEventListener('keydown',()=>globalThis.KidsSoundscape?.unlock());
+document.addEventListener('visibilitychange',()=>globalThis.KidsSoundscape?.visibility(document.hidden));
+window.addEventListener('pagehide',()=>globalThis.KidsSoundscape?.visibility(true));
+window.addEventListener('pageshow',()=>{if(!document.hidden)globalThis.KidsSoundscape?.visibility(false);});
 childNav.refresh();poll();
 if(Object.keys(globalThis.QuizNeuralIndex||{}).length) $('neural-attribution').hidden=false;
 

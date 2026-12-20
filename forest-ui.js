@@ -81,6 +81,7 @@
       }));
     }
     function rewardSound(){
+      if(root.KidsSoundscape?.effect('success'))return;
       try{
         const C=root.AudioContext||root.webkitAudioContext;if(!C)return;const ctx=new C();
         if(ctx.state!=='running'){void ctx.close().catch(()=>{});return;}
