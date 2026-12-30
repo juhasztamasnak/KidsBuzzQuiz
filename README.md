@@ -1,5 +1,7 @@
 # KidsBuzzQuiz
 
+[Terv](ROADMAP.md) · [Változások](CHANGELOG.md) · [Felépítés](docs/architecture.md) · [Tesztek](docs/testing.md) · [Kiadás](docs/release.md)
+
 Magyar nyelvű, offline PC-s játékgyűjtemény gyerekeknek, PS2 Buzz kontrollerekhez.
 
 ## Tartós projektalapelv
